@@ -36,6 +36,15 @@
     "damageMax": 16
   },
   {
+    "id": "dad-joke",
+    "name": "Dad Joke",
+    "levelRequired": 7,
+    "cost": 6,
+    "kind": "damage",
+    "damageMin": 20,
+    "damageMax": 26
+  },
+  {
     "id": "duct-tape-solution",
     "name": "Duct Tape Solution",
     "levelRequired": 9,

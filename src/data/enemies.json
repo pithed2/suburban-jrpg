@@ -487,6 +487,9 @@
   {
     "id": "clogged-toilet",
     "name": "Clogged Toilet",
+    "skillMultiplier": {
+      "dad-joke": 0.75
+    },
     "battleTexture": "clogged-toilet-battle",
     "level": 8,
     "hp": 102,
