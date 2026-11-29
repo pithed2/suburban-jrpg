@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import {
   clearSavedGameState,
   getGameState,
+  jumpToQuestGameState,
   saveGameState,
   startFirstQuestGameState,
 } from "./session";
@@ -23,6 +24,23 @@ export function installDevShortcuts(scene: Phaser.Scene): void {
       event.stopImmediatePropagation();
       startFirstQuestGameState(getGameState().player.name || "DAD");
       scene.scene.start("NeighborhoodScene");
+      return;
+    }
+
+    // Shift+1 to Shift+9: jump to the start of that quest with earlier quests done.
+    const digit = /^Digit([1-9])$/.exec(event.code);
+    if (digit) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const questNumber = Number(digit[1]);
+      if (jumpToQuestGameState(questNumber)) {
+        // eslint-disable-next-line no-console
+        console.info(`Dev shortcut: jumped to quest ${questNumber}`);
+        scene.scene.start("NeighborhoodScene");
+      } else {
+        // eslint-disable-next-line no-console
+        console.info(`Dev shortcut: quest ${questNumber} has no devJump data`);
+      }
       return;
     }
 

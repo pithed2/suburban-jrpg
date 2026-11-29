@@ -26,6 +26,34 @@ export interface QuestDefinition {
    * area's own events with the same key.
    */
   events?: ScriptEvents;
+  /** Dev quest jump data (Shift+1-9, ?quest=N). See src/game/devJump.ts. */
+  devJump?: QuestDevJump;
+}
+
+export interface QuestDevJump {
+  /** Loadout when a dev jump starts this quest. Without it, the quest cannot be a jump target. */
+  start?: {
+    /** Level row from balance.json. Stats, HP, DP and XP come from that row. */
+    level: number;
+    weapon?: string;
+    armor?: string;
+    /** Extra items (consumables, spare gear). Key items from earlier quests come from their "done". */
+    inventory?: string[];
+    cash?: number;
+    /** Flags the quest's own opening sets (for example the intro scene). */
+    flags?: Record<string, boolean>;
+    /** Quest progress at the jump. Match what the previous quest's ending leaves. */
+    completedSteps?: string[];
+    step?: string;
+  };
+  /** What finishing this quest leaves behind. Applied for each quest before the jump target. */
+  done?: {
+    flags?: Record<string, boolean>;
+    /** Fixed-content chests (event chests). Leave loot chests closed. */
+    openChests?: string[];
+    /** Key items this quest gives that later quests keep. */
+    items?: string[];
+  };
 }
 
 /** Story order. Add new quest files here. */

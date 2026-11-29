@@ -2,6 +2,40 @@
   "id": "reclaim-lawn",
   "title": "Reclaim the Lawn",
   "countdownLabel": "10 DAYS UNTIL ARRIVAL",
+  "devJump": {
+    "start": {
+      "level": 8,
+      "weapon": "plunger-of-the-gods",
+      "armor": "tool-belt",
+      "inventory": [
+        "cold-coffee",
+        "cold-coffee"
+      ],
+      "cash": 60,
+      "completedSteps": [
+        "talk-to-wife-lawn"
+      ],
+      "step": "inspect-lawn"
+    },
+    "done": {
+      "flags": {
+        "enteredTunnels": true,
+        "ownsSpade": true,
+        "burrowPlugged1": true,
+        "burrowPlugged2": true,
+        "burrowPlugged3": true,
+        "okaforAsked": true,
+        "foundBiscuit": true,
+        "biscuitReturned": true,
+        "hasCastorOil": true,
+        "moleKingDefeated": true,
+        "lawnFixed": true
+      },
+      "items": [
+        "castor-oil-pellets"
+      ]
+    }
+  },
   "steps": [
     {
       "id": "talk-to-wife-lawn",

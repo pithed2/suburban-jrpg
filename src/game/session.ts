@@ -1,3 +1,4 @@
+import { buildQuestJumpState } from "./devJump";
 import { repairQuestProgress } from "./quests";
 import { createInitialGameState, type GameState } from "./state";
 
@@ -31,6 +32,19 @@ export function startFirstQuestGameState(playerName = "DAD"): GameState {
   currentState.quest.completedStepIds = ["talk-to-wife"];
   saveGameState(currentState);
   return currentState;
+}
+
+/**
+ * Dev: replace the game with a save at the start of quest N (1-based).
+ * Keeps the player name and dev toggles. Returns false when quest N has no
+ * devJump data.
+ */
+export function jumpToQuestGameState(questNumber: number): boolean {
+  const next = buildQuestJumpState(questNumber, currentState.player.name || "DAD", currentState);
+  if (!next) return false;
+  currentState = next;
+  saveGameState(currentState);
+  return true;
 }
 
 export function saveGameState(state: GameState = currentState): void {
