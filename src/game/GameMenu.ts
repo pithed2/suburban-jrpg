@@ -231,7 +231,7 @@ export class GameMenu {
     const player = state.player;
     const armor = items.find((item) => item.id === player.equipment.armorId);
     const totalDefense = player.defense + (armor?.defense ?? 0);
-    const skills = getUnlockedDadSkills(player.level).map((skill) => skill.name).join(", ");
+    const skills = getUnlockedDadSkills(player.level).map((skill) => `${skill.name} ${skill.cost}DP`).join(", ");
     return `${player.name || "DAD"}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
   }
 }

@@ -1,5 +1,5 @@
 import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier } from "./content";
-import { chooseDadSkill, type DadSkillDefinition } from "./dadSkills";
+import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
   applyExperienceAndLevelUps,
   rollDadSkillDamage,
@@ -128,8 +128,12 @@ export class BattleManager {
     return this.resolveHeroAction(state, "fight");
   }
 
-  useDadSkill(state: GameState): BattleTurnResult {
-    const skill = chooseDadSkill(state);
+  /** Uses the chosen skill, or picks one automatically when no id is given (balance sim). */
+  useDadSkill(state: GameState, skillId?: string): BattleTurnResult {
+    const chosen = skillId
+      ? getUnlockedDadSkills(state.player.level).find((candidate) => candidate.id === skillId)
+      : undefined;
+    const skill = chosen ?? chooseDadSkill(state);
 
     if (state.player.dadPoints < skill.cost) {
       return {

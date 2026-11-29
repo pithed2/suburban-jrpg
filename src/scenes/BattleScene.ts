@@ -12,6 +12,7 @@ import Phaser from "phaser";
 import { loadAudioOnce } from "../game/audioAssets";
 import { BattleManager, type BattleSnapshot } from "../game/BattleManager";
 import { getArea, getEnemy, getItem, type EnemyDefinition } from "../game/content";
+import { getUnlockedDadSkills, type DadSkillDefinition } from "../game/dadSkills";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../game/dadVoice";
 import { balance } from "../game/dragonWarriorMath";
 import { DialogueBox } from "../game/DialogueBox";
@@ -32,7 +33,8 @@ export interface BattleSceneData {
 
 type Command = "FIGHT" | "SKILL" | "ITEM" | "RUN";
 const COMMANDS: Command[] = ["FIGHT", "SKILL", "ITEM", "RUN"];
-type Phase = "idle" | "say" | "command" | "item";
+type Phase = "idle" | "say" | "command" | "item" | "skill";
+type Choice = { command: Command; itemId?: string; skillId?: string };
 
 const DEFAULT_BACKDROP = "#1c2630";
 const DEPTH = 40; // under the DialogueBox (70+) so its speaker label stays visible
@@ -61,9 +63,11 @@ export class BattleScene extends Phaser.Scene {
   private selectedCommand = 0;
   private selectedItem = 0;
   private itemChoices: string[] = [];
+  private selectedSkill = 0;
+  private skillChoices: DadSkillDefinition[] = [];
   private queue: DialogueLine[] = [];
   private resolveSay?: () => void;
-  private resolveChoice?: (choice: { command: Command; itemId?: string }) => void;
+  private resolveChoice?: (choice: Choice) => void;
   private pausedSounds: Phaser.Sound.BaseSound[] = [];
   private music?: Phaser.Sound.BaseSound;
 
@@ -120,6 +124,16 @@ export class BattleScene extends Phaser.Scene {
         return;
       }
       if (confirm) this.chooseItem();
+      return;
+    }
+
+    if (this.phase === "skill") {
+      this.navigateSkills();
+      if (Phaser.Input.Keyboard.JustDown(this.cancelKey)) {
+        this.closeSkills();
+        return;
+      }
+      if (confirm) this.chooseSkill();
     }
   }
 
@@ -147,7 +161,7 @@ export class BattleScene extends Phaser.Scene {
     for (;;) {
       const choice = await this.chooseAction();
       const result = choice.command === "FIGHT" ? this.battle.useFight(this.state)
-        : choice.command === "SKILL" ? this.battle.useDadSkill(this.state)
+        : choice.command === "SKILL" ? this.battle.useDadSkill(this.state, choice.skillId)
         : choice.command === "ITEM" ? this.battle.useItem(this.state, choice.itemId)
         : this.battle.useRun(this.state);
       this.renderPanels(result);
@@ -253,7 +267,7 @@ export class BattleScene extends Phaser.Scene {
 
   // ── Commands ───────────────────────────────────────────────────────────────
 
-  private chooseAction(): Promise<{ command: Command; itemId?: string }> {
+  private chooseAction(): Promise<Choice> {
     this.phase = "command";
     this.showLine({ speaker: "BATTLE", text: "Command?" });
     this.renderCommands();
@@ -281,10 +295,15 @@ export class BattleScene extends Phaser.Scene {
       }
     }
 
+    if (command === "SKILL") {
+      this.openSkills();
+      return;
+    }
+
     this.submit({ command });
   }
 
-  private submit(choice: { command: Command; itemId?: string }): void {
+  private submit(choice: Choice): void {
     this.phase = "idle";
     this.hideCommands();
     const resolve = this.resolveChoice;
@@ -328,6 +347,81 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     this.submit({ command: "ITEM", itemId: this.itemChoices[this.selectedItem] });
+  }
+
+  // ── Dad Skills picker ──────────────────────────────────────────────────────
+
+  private openSkills(): void {
+    this.skillChoices = getUnlockedDadSkills(this.state.player.level);
+    this.phase = "skill";
+    // Keep the cursor on the last skill used while Dad can still afford it,
+    // otherwise start on the first affordable one.
+    const dp = this.state.player.dadPoints;
+    const last = this.skillChoices[this.selectedSkill];
+    if (!last || last.cost > dp) {
+      this.selectedSkill = Math.max(0, this.skillChoices.findIndex((skill) => skill.cost <= dp));
+    }
+    this.renderSkills();
+  }
+
+  private closeSkills(): void {
+    this.itemBox.setVisible(false);
+    this.itemText.setVisible(false);
+    this.phase = "command";
+    this.renderCommands();
+  }
+
+  private navigateSkills(): void {
+    const count = this.skillChoices.length + 1; // + BACK
+    const before = this.selectedSkill;
+    if (Phaser.Input.Keyboard.JustDown(this.cursors.up)) this.selectedSkill = Phaser.Math.Wrap(this.selectedSkill - 1, 0, count);
+    if (Phaser.Input.Keyboard.JustDown(this.cursors.down)) this.selectedSkill = Phaser.Math.Wrap(this.selectedSkill + 1, 0, count);
+    if (before !== this.selectedSkill) {
+      this.renderSkills();
+    }
+  }
+
+  private chooseSkill(): void {
+    if (this.selectedSkill >= this.skillChoices.length) {
+      this.closeSkills();
+      return;
+    }
+    const skill = this.skillChoices[this.selectedSkill];
+    if (skill.cost > this.state.player.dadPoints) {
+      // Stay in the menu (the footer already says why): a wasted turn on
+      // "not enough DP" just feels bad.
+      return;
+    }
+    this.submit({ command: "SKILL", skillId: skill.id });
+  }
+
+  /** Footer line: what the highlighted skill does, or why Dad can't use it. */
+  private describeSelectedSkill(dp: number): string {
+    const skill = this.skillChoices[this.selectedSkill];
+    if (!skill) return `HAVE ${dp}/${this.state.player.maxDadPoints} DP`;
+    if (skill.cost > dp) return `NEED ${skill.cost} DP, HAVE ${dp}`;
+    if (skill.kind === "heal") return `HEALS ${skill.healMin ?? 10}-${skill.healMax ?? 16} HP`;
+    return `ATTACK, ${skill.multiplier ?? 1}X POWER`;
+  }
+
+  private renderSkills(): void {
+    const dp = this.state.player.dadPoints;
+    // The pixel font is proportional, so the cost goes first to keep a clean
+    // column. Skills Dad can't afford get an "x" instead of a blank margin.
+    const rows = this.skillChoices.map((skill, i) => {
+      const cursor = i === this.selectedSkill ? ">" : skill.cost > dp ? "x" : " ";
+      return `${cursor}${skill.cost}DP ${skill.name}`;
+    });
+    rows.push(`${this.selectedSkill === this.skillChoices.length ? ">" : " "}BACK`);
+    rows.push(` ${this.describeSelectedSkill(dp)}`);
+    const height = rows.length * 7 + 12;
+    this.itemBox.setSize(180, height).setPosition(226, 31 + height / 2).setVisible(true);
+    this.itemBox.setOrigin(0.5, 0.5);
+    this.itemText.setPosition(141, 37);
+    setPixelText(this.itemText, rows.join("\n"));
+    this.itemText.setVisible(true);
+    this.commandBox.setVisible(false);
+    this.commandText.setVisible(false);
   }
 
   // ── Windows ────────────────────────────────────────────────────────────────
