@@ -52,7 +52,7 @@
   {
     "id": "angry-dust-bunny",
     "name": "Angry Dust Bunny",
-    "battleTexture": "angry-dust-bunny",
+    "battleTexture": "dust-bunny",
     "level": 2,
     "hp": 18,
     "attack": 4,
@@ -162,10 +162,7 @@
     },
     "battleStartMood": "spider",
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95
+      "backdrop": "#1a0a2e"
     }
   },
   {
@@ -226,11 +223,6 @@
     "boss": true,
     "music": "mini-boss",
     "banter": "dryerBoss",
-    "battleView": {
-      "width": 48,
-      "height": 42,
-      "y": 95
-    },
     "runChance": 0.38,
     "runMessages": {
       "success": "Dad dives away from the live dryer.\nSomehow, dignity escapes too.",
@@ -372,11 +364,6 @@
       "levelAdvantageBonus": 0.03,
       "maxAmbushChance": 0.38,
       "ambushMessage": "The Olfactory Ninja strikes before Dad even registers the smell."
-    },
-    "battleView": {
-      "width": 44,
-      "height": 44,
-      "y": 93
     }
   },
   {
@@ -485,11 +472,6 @@
       "levelAdvantageBonus": 0.02,
       "maxAmbushChance": 0.14,
       "ambushMessage": "The Mold Patch has been waiting behind the shower curtain the entire time."
-    },
-    "battleView": {
-      "width": 48,
-      "height": 48,
-      "y": 93
     }
   },
   {
@@ -556,10 +538,7 @@
     "music": "mini-boss",
     "banter": "cloggedToilet",
     "battleView": {
-      "backdrop": "#1e3a5f",
-      "width": 48,
-      "height": 42,
-      "y": 95
+      "backdrop": "#1e3a5f"
     }
   },
   {
@@ -606,11 +585,6 @@
       "maxAmbushChance": 0.2,
       "ambushMessage": "A Stink Bug drops from the light fixture onto Dad's neck."
     },
-    "battleView": {
-      "width": 46,
-      "height": 46,
-      "y": 94
-    },
     "drops": [
       {
         "item": "ibuprofen",
@@ -625,7 +599,7 @@
       "status": "itchy",
       "chance": 0.3
     },
-    "battleTexture": "icky-spider",
+    "battleTexture": "rusty-spider",
     "level": 3,
     "hp": 18,
     "attack": 7,
@@ -667,11 +641,7 @@
       "ambushMessage": "Something rust-colored was already on Dad's shoulder."
     },
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95,
-      "tint": "#e07b39"
+      "backdrop": "#1a0a2e"
     },
     "battleStartMood": "spider"
   },
@@ -682,7 +652,7 @@
       "status": "itchy",
       "chance": 0.3
     },
-    "battleTexture": "icky-spider",
+    "battleTexture": "damp-spider",
     "level": 3,
     "hp": 20,
     "attack": 8,
@@ -724,11 +694,7 @@
       "ambushMessage": "A Damp Basement Spider lands in Dad's hair. It is cold."
     },
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95,
-      "tint": "#a8d0f5"
+      "backdrop": "#1a0a2e"
     },
     "drops": [
       {
@@ -741,7 +707,7 @@
   {
     "id": "lint-lord",
     "name": "Lint Lord",
-    "battleTexture": "angry-dust-bunny",
+    "battleTexture": "lint-lord",
     "level": 4,
     "hp": 32,
     "attack": 9,
@@ -782,9 +748,6 @@
       "maxAmbushChance": 0.22,
       "ambushMessage": "The Lint Lord rises from behind the water heater, crowned in dryer fuzz."
     },
-    "battleView": {
-      "tint": "#b388ff"
-    },
     "drops": [
       {
         "item": "ibuprofen",
@@ -799,7 +762,7 @@
       "status": "wobbly",
       "chance": 0.35
     },
-    "battleTexture": "toothpaste-slime",
+    "battleTexture": "sump-slime",
     "level": 5,
     "hp": 44,
     "attack": 11,
@@ -841,8 +804,7 @@
       "ambushMessage": "Something in the sump pit lurches up the wall."
     },
     "battleView": {
-      "backdrop": "#0b2a1a",
-      "tint": "#7cb342"
+      "backdrop": "#0b2a1a"
     },
     "drops": [
       {
@@ -854,7 +816,7 @@
   {
     "id": "black-mold",
     "name": "Black Mold",
-    "battleTexture": "mold-patch",
+    "battleTexture": "black-mold",
     "level": 7,
     "hp": 70,
     "attack": 14,
@@ -896,11 +858,7 @@
       "ambushMessage": "The dark corner of the tub was never grout. It was waiting."
     },
     "battleView": {
-      "tint": "#b8c4cc",
-      "backdrop": "#3a3f45",
-      "width": 48,
-      "height": 48,
-      "y": 93
+      "backdrop": "#3a3f45"
     },
     "drops": [
       {
@@ -917,7 +875,7 @@
     },
     "fleeChance": 0.3,
     "fleeMessage": "The Golden Roll unspools itself down the hall. Gone.",
-    "battleTexture": "single-ply-sam",
+    "battleTexture": "golden-roll",
     "level": 5,
     "hp": 9,
     "attack": 4,
@@ -955,7 +913,6 @@
       "ambushMessage": "The Golden Roll was never in a hurry."
     },
     "battleView": {
-      "tint": "#ffd54a",
       "backdrop": "#3b2f0b"
     }
   },
@@ -1359,9 +1316,6 @@
       "ambushMessage": "Four leaves. Dad has never seen four leaves. It sees Dad back."
     },
     "battleView": {
-      "width": 48,
-      "height": 48,
-      "y": 93,
       "backdrop": "#122b0f"
     }
   },

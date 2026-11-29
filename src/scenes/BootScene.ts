@@ -37,19 +37,27 @@ export class BootScene extends Phaser.Scene {
         frameHeight: 16,
       },
     );
-    this.load.image("heating-coil-battle", "/assets-active/enemies/Heating_Coil.png");
-    this.load.image("dryer-boss", "/assets-active/enemies/Heating_Coil.png");
-    this.load.image("dryer-boss-world", "/assets-active/enemies/dryer_boss_world.png");
-    this.load.image("dryer-fixed", "/assets-active/props/Happy_Dryer.png");
-    this.load.image("dust-bunny", "/assets-active/enemies/Dust_Bunny.png");
-    this.load.image("angry-dust-bunny", "/assets-active/enemies/Angry_Dust_Bunny_battle.png");
-    this.load.image("icky-spider", "/assets-active/enemies/Icky_Spider_Slime.png");
-    this.load.image("single-ply-sam", "/assets-active/enemies/Single_Ply_Sam_battle.png");
-    this.load.image("olfactory-ninja", "/assets-active/enemies/Olfactory_Ninja.png");
-    this.load.image("toothpaste-slime", "/assets-active/enemies/toothpaste_slime.png");
-    this.load.image("mold-patch", "/assets-active/enemies/Mold_Patch.png");
-    this.load.image("clogged-toilet-battle", "/assets-active/enemies/clogged_toilet_boss.png");
-    this.load.image("stink-bug", "/assets-active/enemies/Stink_Bug.png");
+    // Quests 1-2: Andy's v1.4 sprites (48 px regular, 96 px boss, 32 px world), NES palette.
+    // Checked with tools/validate_sprite.py; tint variants from scripts/art/enemy_variants.py.
+    const V14 = "/assets-active/enemies/v14";
+    this.load.image("heating-coil-battle", `${V14}/heating_coil.png`);
+    this.load.image("dryer-boss-world", `${V14}/dryer_boss_world.png`);
+    this.load.image("dryer-fixed", `${V14}/dryer_happy_world.png`);
+    this.load.image("toilet-boss-world", `${V14}/toilet_boss_world.png`);
+    this.load.image("dust-bunny", `${V14}/dust_bunny.png`);
+    this.load.image("lint-lord", `${V14}/lint_lord.png`);
+    this.load.image("icky-spider", `${V14}/icky_spider.png`);
+    this.load.image("rusty-spider", `${V14}/rusty_spider.png`);
+    this.load.image("damp-spider", `${V14}/damp_spider.png`);
+    this.load.image("single-ply-sam", `${V14}/single_ply.png`);
+    this.load.image("golden-roll", `${V14}/golden_roll.png`);
+    this.load.image("olfactory-ninja", `${V14}/olfactory_ninja.png`);
+    this.load.image("toothpaste-slime", `${V14}/toothpaste_slime.png`);
+    this.load.image("sump-slime", `${V14}/sump_slime.png`);
+    this.load.image("mold-patch", `${V14}/mold_patch.png`);
+    this.load.image("black-mold", `${V14}/black_mold.png`);
+    this.load.image("clogged-toilet-battle", `${V14}/clogged_toilet.png`);
+    this.load.image("stink-bug", `${V14}/stink_bug.png`);
     // Quest 3 (original art, made by scripts/art/quest3_art.py)
     this.load.image("crabgrass-creeper", "/assets-active/enemies/Crabgrass_Creeper.png");
     this.load.image("dandelion-puff", "/assets-active/enemies/Dandelion_Puff.png");
@@ -239,13 +247,9 @@ export class BootScene extends Phaser.Scene {
       .get("heating-coil-battle")
       .setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures
-      .get("dryer-boss")
-      .setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures
       .get("dryer-boss-world")
       .setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("dust-bunny").setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures.get("angry-dust-bunny").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("single-ply-sam").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("olfactory-ninja").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("toothpaste-slime").setFilter(Phaser.Textures.FilterMode.NEAREST);
