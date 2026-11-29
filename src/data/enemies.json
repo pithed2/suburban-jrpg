@@ -1314,8 +1314,8 @@
       "ambushMessage": "Four leaves. Dad has never seen four leaves. It sees Dad back."
     },
     "battleView": {
-      "width": 44,
-      "height": 44,
+      "width": 48,
+      "height": 48,
       "y": 93,
       "backdrop": "#122b0f"
     }
