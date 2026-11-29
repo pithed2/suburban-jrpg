@@ -2,7 +2,6 @@ import Phaser from "phaser";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, NPC8_DEF } from "../game/characterDefs";
 import { getArea, items } from "../game/content";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { equipItem } from "../game/engine/script";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
@@ -90,12 +89,7 @@ export class HardwareStoreScene extends Phaser.Scene {
     super("HardwareStoreScene");
   }
 
-  preload(): void {
-    preloadAreaMusic(this, "store");
-  }
-
   create(): void {
-    playAreaMusic(this, "store");
     this.kit = new FieldKit(this, {
       areaId: "homedepot",
       mover: () => this.mover,

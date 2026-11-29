@@ -22,7 +22,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { BATH } from "../game/bathroomTiles";
 import { F, FIXTURES, isGrimy, MAP, PIPE_ROW, W, X } from "../game/maps/bathroom";
 
@@ -46,10 +45,6 @@ export class BathroomScene extends Phaser.Scene {
 
   constructor() { super("BathroomScene"); }
 
-  preload(): void {
-    preloadAreaMusic(this, "bathroom");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, {
       areaId: "bathroom",
@@ -66,8 +61,6 @@ export class BathroomScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "bathroom");
 
     this.kit.enter();
   }

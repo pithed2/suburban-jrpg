@@ -24,7 +24,7 @@ export interface EnemyDefinition {
   initiative: EnemyInitiative;
   /** Bosses get boss music, cannot be skipped by encounter cooldowns, etc. */
   boss?: boolean;
-  /** Audio key played during the battle. Loaded by BattleScene. */
+  /** Track id from src/data/music.json for this fight. Bosses set one; others use the area battle track. */
   music?: string;
   /**
    * Multiplies Dad Skill damage. Keys are skill ids, or "*" for every skill.
@@ -124,6 +124,10 @@ export interface AreaDefinition {
   returnTo: { scene: string; spawn?: string };
   /** Default enemy window color for battles in this area. */
   backdrop?: string;
+  /** Track id from src/data/music.json played while walking here. */
+  music?: string;
+  /** Track for regular (non-boss) fights here. Default "battle". */
+  battleMusic?: string;
   randomEncounters?: RandomEncounterDefinition;
   /** Interaction spots, checked in order. */
   hotspots?: HotspotDefinition[];

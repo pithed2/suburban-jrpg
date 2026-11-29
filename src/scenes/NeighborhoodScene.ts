@@ -19,7 +19,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, WIFE_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { HOUSE, type HouseFrame } from "../game/houseTiles";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
@@ -194,10 +193,6 @@ export class NeighborhoodScene extends Phaser.Scene {
     this.spawn = data?.spawn ?? "default";
   }
 
-  preload(): void {
-    preloadAreaMusic(this, "house");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, { areaId: "house", mover: () => this.mover });
     this.npcTiles.clear();
@@ -209,8 +204,6 @@ export class NeighborhoodScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "house");
 
     this.kit.enter();
   }

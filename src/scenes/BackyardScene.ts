@@ -14,7 +14,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, NPC9_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { LAWN } from "../game/lawnTiles";
 import { COLS, F, H, MAP, MOLEHILLS, PATH_TILES, ROWS, S, SPAWNS, T, W, X } from "../game/maps/backyard";
 import { addPixelText } from "../game/uiText";
@@ -36,10 +35,6 @@ export class BackyardScene extends Phaser.Scene {
     this.spawn = data?.spawn && data.spawn in SPAWNS ? data.spawn : "house";
   }
 
-  preload(): void {
-    preloadAreaMusic(this, "backyard");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, {
       areaId: "backyard",
@@ -55,8 +50,6 @@ export class BackyardScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "backyard");
 
     this.kit.enter();
   }

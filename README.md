@@ -32,9 +32,10 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 - Quest log and character sheet (press **M**)
 - Random encounter toggle dev shortcut (Shift+E)
 
-**Audio** (per-area tracks and volumes: `src/game/music.ts`)
-- Exploration music is kept quiet: home theme in the house and bathroom, comfort music in the garage, basements and tunnels, overworld theme in the backyard and at Dome Hepot
-- Intense music is saved for bosses: the mini-boss track (set per enemy in `enemies.json`) takes over during boss fights
+**Audio**
+- Original NES-style chiptune, synthesized in the browser (no audio downloads). Tracks are note data in `src/data/music.json`.
+- Each area has its own quiet theme. Regular fights have a low-key battle theme. Each boss has a loud variant of the boss theme.
+- Short jingles for victory and defeat. Press **N** to mute or unmute music.
 
 **Controls**
 
@@ -42,6 +43,7 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 |---|---|
 | Arrow keys | Move |
 | Space | Interact / Advance dialogue |
+| N | Mute / unmute music |
 | M | Open menu (quests, items, character, save) |
 | Q (hold) | Show active quest |
 | Shift+D | Dev: reset to first quest |

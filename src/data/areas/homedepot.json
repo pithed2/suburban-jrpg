@@ -1,6 +1,7 @@
 {
   "id": "homedepot",
   "label": "THEE Dome Hepot",
+  "music": "store",
   "hud": "DOME HEPOT",
   "returnTo": {
     "scene": "NeighborhoodScene",

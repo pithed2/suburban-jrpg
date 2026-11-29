@@ -1,6 +1,7 @@
 {
   "id": "bathroom",
   "label": "Bathroom",
+  "music": "bathroom",
   "hud": "BATHROOM",
   "returnTo": {
     "scene": "NeighborhoodScene",

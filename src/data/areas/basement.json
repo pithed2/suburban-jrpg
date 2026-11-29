@@ -1,6 +1,7 @@
 {
   "id": "basement",
   "label": "Basement",
+  "music": "basement",
   "hud": "BASEMENT",
   "returnTo": {
     "scene": "NeighborhoodScene",

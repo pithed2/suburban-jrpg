@@ -2,8 +2,8 @@ import Phaser from "phaser";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { installDevShortcuts } from "../game/devShortcuts";
+import { music } from "../game/music/MusicDirector";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { UTIL } from "../game/utilityTiles";
 import { DialogueBox } from "../game/DialogueBox";
 import { DialogueRunner, type DialogueInput, type DialogueLine } from "../game/DialogueRunner";
@@ -199,12 +199,9 @@ export class TileRoomScene extends Phaser.Scene {
     super("TileRoomScene");
   }
 
-  preload(): void {
-    preloadAreaMusic(this, "utility");
-  }
-
   create(): void {
     installDevShortcuts(this);
+    music.playField(this, "utility");
 
     this.state = getGameState();
     this.mode = "explore";
@@ -220,8 +217,6 @@ export class TileRoomScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "utility");
 
     // First visit only; later visits drop straight into exploring.
     if (!this.state.flags.seenUtilityIntro) {

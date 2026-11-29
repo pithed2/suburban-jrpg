@@ -14,7 +14,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { LAWN } from "../game/lawnTiles";
 import { A, F, MAP, ORNAMENTS, SPAWN, W, X } from "../game/maps/tunnels";
 import { addPixelText } from "../game/uiText";
@@ -40,10 +39,6 @@ export class TunnelScene extends Phaser.Scene {
 
   constructor() { super("TunnelScene"); }
 
-  preload(): void {
-    preloadAreaMusic(this, "tunnels");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, {
       areaId: "tunnels",
@@ -59,8 +54,6 @@ export class TunnelScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "tunnels");
 
     this.kit.enter();
   }

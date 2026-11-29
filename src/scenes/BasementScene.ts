@@ -18,7 +18,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { F, MAP, W, X } from "../game/maps/basement";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
@@ -55,10 +54,6 @@ export class BasementScene extends Phaser.Scene {
     super("BasementScene");
   }
 
-  preload(): void {
-    preloadAreaMusic(this, "basement");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, {
       areaId: "basement",
@@ -75,8 +70,6 @@ export class BasementScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "basement");
 
     this.kit.enter();
   }

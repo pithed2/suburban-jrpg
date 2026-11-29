@@ -19,7 +19,6 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { F, MAP, W, X } from "../game/maps/garage";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
@@ -45,10 +44,6 @@ export class GarageScene extends Phaser.Scene {
 
   constructor() { super("GarageScene"); }
 
-  preload(): void {
-    preloadAreaMusic(this, "garage");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, { areaId: "garage", mover: () => this.mover, statsPanel: true });
 
@@ -59,8 +54,6 @@ export class GarageScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    playAreaMusic(this, "garage");
 
     this.kit.enter();
   }
