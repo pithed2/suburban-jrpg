@@ -380,14 +380,11 @@ export function wifeCheckIn(state: GameState): DialogueLine[] {
   const wasHurt = player.hp < player.maxHp;
   player.hp = player.maxHp;
 
+  // One box, not three: the check-in follows every wife conversation.
   return [
-    { speaker: "WIFE", text: xpLine },
     {
       speaker: "WIFE",
-      text: wasHurt
-        ? "Come here. Kiss. There. Try not to lose a fight to lint."
-        : "You still get a kiss. Preventative maintenance.",
+      text: wasHurt ? `Kiss. Try not to lose a fight to lint. (HP RESTORED) ${xpLine}` : xpLine,
     },
-    { speaker: "SYSTEM", text: `HP RESTORED TO ${player.maxHp}.` },
   ];
 }

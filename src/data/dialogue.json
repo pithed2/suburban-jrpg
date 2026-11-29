@@ -1,23 +1,20 @@
 {
   "wife": [
-    "Hey Hon, the last load of towels are still damp.  Could you check the dryer?  I think it might be broken.",
-    "I checked the lint trap. There's no lint, but the clothes are still damp.  Can you take a look at it?",
-    "Oh, and my mom texted. She wants to know when we're going to have that family dinner.  She said she's open in 2 weeks, but I think we should do it sooner.  Can you check the dryer and then we can talk about the dinner?"
+    "Hey Hon, the last load of towels are still damp. Could you check the dryer? I think it might be broken.",
+    "I checked the lint trap. There's no lint, but the clothes are still damp. Can you take a look at it?",
+    "Oh, and my mom texted. She wants to know when we're going to have that family dinner. She said she's open in 2 weeks, but I think we should do it sooner. Can you check the dryer and then we can talk about the dinner?"
   ],
   "dryer": [
-    "The dryer is letting everyone know it's not working by making a noise like a dying hyena.  It's a very specific noise that only dryers make when they're in distress.",
-    "Jeebuz.  That's loud.  Good sweet baby Jesus.  The dryer is really making its feelings known."
+    "The dryer is making a noise like a dying hyena. Only dryers in distress make that noise."
   ],
   "battleIntro": [
-    "The basement light flickers.",
-    "The Evil Heating Coil emerges from behind the dryer.  Brother, this is going down."
+    "The basement light flickers. The Evil Heating Coil emerges from behind the dryer."
   ],
   "basementIntro": [
-    "You descend into the basement.",
-    "Somewhere in the utility gloom, the dryer waits.  It knows you're coming."
+    "Somewhere in the utility gloom, the dryer waits. It knows you're coming."
   ],
   "basementExit": [
-    "You climb back toward the living room and the comfort of the upstairs.  The dryer is silent now.  It knows it lost.  And your wallet knows the money saved.  You're good, Dad.  You're good.  But you already knew that.  Crack a cold one."
+    "You climb back toward the living room and the comfort of the upstairs. The dryer is silent now. It knows it lost. And your wallet knows the money saved. You're good, Dad. You're good. But you already knew that. Crack a cold one."
   ],
   "victory": [
     "The dryer coughs once, then resumes its sacred duty.",
@@ -27,7 +24,7 @@
     "selfTalk": {
       "victory": [
         "Done. Dad always gets it done.",
-        "That's what happens. You mess with The Dad, you get the horns.  Or in this case, the wrench.  Beeoootch.",
+        "That's what happens. You mess with The Dad, you get the horns. Or in this case, the wrench. Beeoootch.",
         "Dad would like to thank himself for this achievement.",
         "I'll be back. Not you, though. You stay down.",
         "It's not my fault being the biggest and the strongest. I don't even exercise.",
@@ -36,7 +33,7 @@
         "I'm going to make him an offer he can't refuse. Already have. The offer was the wrench."
       ],
       "frustrated": [
-        "Dagnabbit. I'm fine. This is normal.  Crapola! This blows donkeys.",
+        "Dagnabbit. I'm fine. This is normal. Crapola! This blows donkeys.",
         "Good gravy. Whoever designed this house owes me an apology.",
         "Son of a motherless goat, this house is testing The Dad.",
         "Nobody puts Baby in a corner. And yet here Dad is. In a corner. With a crescent wrench."
@@ -59,7 +56,7 @@
       "questReceived": [
         "Is this one of those just listen and nod situations, or do you or do you want me to do something about it?",
         "Consider it handled. The Dad handles things.",
-        "Done. Well, not done yet. But it will be done. By yours truly.  Eventually.",
+        "Done. Well, not done yet. But it will be done. By yours truly. Eventually.",
         "Love you. I'm entering problem-solving mode.",
         "You're gonna need a bigger boat. That is not a complaint. That is a recognition of the scope of what you're describing."
       ]
@@ -76,7 +73,7 @@
       ],
       "battleStart": [
         "Oh, son of a biscuit. Really?",
-        "Shut the front door. You want some of The Dad?  Bring it!",
+        "Shut the front door. You want some of The Dad? Bring it!",
         "Good gravy. Dad did not schedule appliance combat today.",
         "Are you talking to me? Because you should not be talking to me.",
         "I am your father. That doesn't apply here. But Dad wanted to say it.",
@@ -89,12 +86,12 @@
         "Goddamn, brutha!",
         "Crud. Okay. I felt that one.",
         "Mother of pearl, what are you made of?",
-        "Son of Sea Biscuit!  What are they feeding you in the factory, buddy?",
+        "Son of Sea Biscuit! What are they feeding you in the factory, buddy?",
         "Inconceivable! Also, ow."
       ],
       "lowHp": [
         "Sweet 8lb baby Jesus on a cracker, The Dad is in trouble.",
-        "This is fine. The Dad has been through worse. The Dad thinks.  Maybe?",
+        "This is fine. The Dad has been through worse. The Dad thinks. Maybe?",
         "Holy Horacio! The Dad is really in a bind here.",
         "Houston, we have a problem. This is Dad. Houston. Problem. Over.",
         "What we've got here... is failure to communicate. Specifically, my body failing to communicate its limits.",
@@ -105,12 +102,12 @@
       "mentioned": [
         "The kids are perfect angels and absolute hellions. Both things are true.",
         "I loves those kids more than anything, which is why they owe me several apologies.",
-        "Tiny chaos agents. Beautiful, brilliant, sticky chaos agents.  I hate them, my marvelous creations."
+        "Tiny chaos agents. Beautiful, brilliant, sticky chaos agents. I hate them, my marvelous creations."
       ]
     },
     "toInLaws": {
       "mentioned": [
-        "Ah yes. The in-laws. There to let me know everything I did wrong.  Again. And again.  And again.",
+        "Ah yes. The in-laws. There to let me know everything I did wrong. Again. And again. And again.",
         "They mean well. The Dad is choosing to believe that for legal reasons.",
         "Twelve days. The Dad has twelve days to make this house look like The Dad knows what he's doing.",
         "Assume everyone else is a stupid you-know-what who wants to kill you. Someone very wise said that. Might have been Schwarzenegger. Might have been a podcast. Same energy."
@@ -253,22 +250,22 @@
       "Maintain eye contact. Nod. When's the game start again?"
     ],
     "inspectDryer": [
-      "Objective: inspect dryer. Try not to make it worse.  I'm sure there's a YouTube video for this.",
+      "Objective: inspect dryer. Try not to make it worse. I'm sure there's a YouTube video for this.",
       "The Dad knows machines. The Dad also knows he's full of it. Proceed with caution.",
-      "If this is lint, The Dad is a hero. If it is electrical, I'm going to be spending the next half day running all over the place.  Guddammit stupid dryer."
+      "If this is lint, The Dad is a hero. If it is electrical, I'm going to be spending the next half day running all over the place. Guddammit stupid dryer."
     ],
     "findWrench": [
-      "Need wrench. It's in the garage. The garage is a black hole of tools and projects.  Plus everything good in this world.  Minus my wife and kids, of course.",
+      "Need wrench. It's in the garage. The garage is a black hole of tools and projects. Plus everything good in this world. Minus my wife and kids, of course.",
       "The Dad put the wrench somewhere clever. The Dad is the enemy.",
       "The garage waits. The Dad's lower back has filed a complaint and it's not even noon."
     ],
     "defeatHeatingCoil": [
       "Wrench acquired. Appliance diplomacy has failed.",
       "Basement. Dryer. Coil. This is how legends start, apparently.",
-      "Dad should have stretched before hero work.  Holy hog sheet.  I'm getting old."
+      "Dad should have stretched before hero work. Holy hog sheet. I'm getting old."
     ],
     "returnToWife": [
-      "Report success. Minimize details. Accept praise gracefully.  Yessir, you're a stud worthy of a Lifetime Achievement Award.",
+      "Report success. Minimize details. Accept praise gracefully. Yessir, you're a stud worthy of a Lifetime Achievement Award.",
       "The Dad fixed it. Proceed to pretend this was easy.",
       "Return upstairs before the dryer changes its mind."
     ],
@@ -283,9 +280,9 @@
       "Dad found the wrench. Civilization advances."
     ],
     "basement": [
-      "The basement smells like cardboard and consequences.  Probably some mildew too.  The dryer is down here, waiting.",
-      "Proceed carefully. The Dad is brave, not flexible, nor particularly agile.  The basement is a minefield of potential injuries.",
-      "Somewhere down here, an appliance is getting smug.  Get ready to be fixed, dryer.  The Dad is coming for you."
+      "The basement smells like cardboard and consequences. Probably some mildew too. The dryer is down here, waiting.",
+      "Proceed carefully. The Dad is brave, not flexible, nor particularly agile. The basement is a minefield of potential injuries.",
+      "Somewhere down here, an appliance is getting smug. Get ready to be fixed, dryer. The Dad is coming for you."
     ],
     "battle": [
       "Combat stance: hands on hips, confidence completely unearned.",
@@ -293,7 +290,7 @@
       "Remember: righty tighty, lefty loosey, good gravy."
     ],
     "victory": [
-      "The Dad survives. The Dad thrives. The Dad will mention this later.  Probably numerous times.",
+      "The Dad survives. The Dad thrives. The Dad will mention this later. Probably numerous times.",
       "Add one victory to the suburban ledger.",
       "The Dad handled it. No further questions.",
       "I came, I saw, I kicked its ass!",
