@@ -48,10 +48,14 @@ export interface EnemyDefinition {
 export interface BattleView {
   /** Hex color of the enemy window, e.g. "#000000". */
   backdrop?: string;
+  /** Legacy squash-to-fit size. Leave unset for v1.4 sprites, which draw at native size. */
   width?: number;
   height?: number;
   y?: number;
-  /** Hex tint for palette-swapped enemies that share art, e.g. "#ffd54a". */
+  /**
+   * Hex tint for enemies that share art, e.g. "#ffd54a". Tints break the NES palette;
+   * prefer a palette-swapped texture (scripts/art/enemy_variants.py).
+   */
   tint?: string;
 }
 

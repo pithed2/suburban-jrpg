@@ -244,9 +244,9 @@ export class BasementScene extends Phaser.Scene {
     const flags = this.kit.state.flags;
     this.breakerPanel.setFrame(flags.circuitBreakerOff ? BREAKER_OFF_FRAME : BREAKER_ON_FRAME);
     if (flags.bossDefeated) {
-      this.coilSprite.setTexture("dryer-fixed").setDisplaySize(32, 32);
+      this.coilSprite.setTexture("dryer-fixed").setDisplaySize(32, 32); // native 32 px
     } else {
-      this.coilSprite.setTexture("dryer-boss-world").setDisplaySize(30, 30);
+      this.coilSprite.setTexture("dryer-boss-world").setDisplaySize(32, 32); // native 32 px
     }
   }
 

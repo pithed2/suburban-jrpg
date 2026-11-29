@@ -40,6 +40,8 @@ export class BathroomScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
   private toiletSprite!: Phaser.GameObjects.Image;
+  /** Andy's 32 px boss toilet, drawn over the tile while the clog boss is alive. */
+  private bossToilet!: Phaser.GameObjects.Image;
   private readonly solid = new Set<string>();
 
   constructor() { super("BathroomScene"); }
@@ -122,10 +124,16 @@ export class BathroomScene extends Phaser.Scene {
 
   private placeToilet(): void {
     this.toiletSprite = this.tile(TOILET_PX.col, TOILET_PX.row, BATH.toiletClogged);
+    // Bottom edge on the toilet tile's bottom edge, centred on its column.
+    this.bossToilet = this.add.image(
+      TOILET_PX.col * TILE + TILE / 2, (TOILET_PX.row + 1) * TILE, "toilet-boss-world",
+    ).setOrigin(0.5, 1);
   }
 
   private syncToilet(): void {
-    this.toiletSprite.setFrame(this.kit.state.flags.clogBossDefeated ? BATH.toiletClean : BATH.toiletClogged);
+    const defeated = Boolean(this.kit.state.flags.clogBossDefeated);
+    this.toiletSprite.setFrame(defeated ? BATH.toiletClean : BATH.toiletClogged).setVisible(defeated);
+    this.bossToilet.setVisible(!defeated);
   }
 
   private placePlayer(): void {

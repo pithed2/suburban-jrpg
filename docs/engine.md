@@ -149,7 +149,13 @@ Use two tools to make a side quest matter for a boss:
 ```
 
 - Each drop rolls one time after a win. The battle text shows "IT DROPPED X!".
-- `tint` colors the enemy art. Use it to make a new enemy from old art.
+- `tint` colors the enemy art. Do not use it for new enemies: a tint moves the colors off the NES palette. Make a palette-swapped copy instead (add it to `scripts/art/enemy_variants.py`).
+
+## Enemy sprites
+
+- Standard: 48x48 regular, 96x96 boss, 32x32 world object. Indexed PNG-8, NES palette (`tools/nes-palette.json`), alpha 0 or 255 only.
+- Check a sprite: `python3 tools/validate_sprite.py check <png>`. Make a 48/96 sprite from a large render: `python3 tools/validate_sprite.py snap <src> <out> --kind regular`.
+- Do not set `battleView.width`, `height` or `y` for these sprites. The battle window shows them at native size (1 texel = 1 game pixel) and gets taller for a boss. Only the quest 3 art still uses `width`/`height`.
 
 The Evil Heating Coil uses modifiers. With `circuitBreakerOff` its attacks drop from 10-15 to 6-8 and RUN gets easier.
 

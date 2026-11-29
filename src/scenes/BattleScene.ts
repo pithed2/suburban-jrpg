@@ -331,21 +331,48 @@ export class BattleScene extends Phaser.Scene {
 
     const view = this.enemy.battleView ?? {};
     const backdrop = view.backdrop ?? getArea(this.battleData.areaId).backdrop ?? DEFAULT_BACKDROP;
-    this.enemyBox = this.add.rectangle(154, 84, 108, 62, Phaser.Display.Color.HexStringToColor(backdrop).color)
+    // Sprites made to the v1.4 standard (48 px regular, 96 px boss) draw at native size, so
+    // every source pixel is one game pixel. The window keeps its bottom edge (y 115) and grows
+    // upward to fit a boss. Enemies that still set width/height (quest 3 art, 128 px sources)
+    // keep the old squash-to-fit path until their art is redone.
+    // The mobile/portrait layout work will replace this window.
+    const texture = this.enemy.battleTexture ?? "__MISSING";
+    const legacy = view.width !== undefined || view.height !== undefined;
+    const spriteH = !legacy && this.textures.exists(texture)
+      ? this.textures.get(texture).getSourceImage().height
+      : 0;
+    const visibleH = spriteH - this.emptyTopRows(texture, spriteH);
+    const big = visibleH > 48;
+    const boxBottom = big ? 121 : 115; // 121 still clears the message window (top edge y 125)
+    const boxH = Math.max(62, visibleH + (big ? 30 : 18) + 2); // band for up to 3 lines of name/HP text
+    const boxTop = boxBottom - boxH;
+    this.enemyBox = this.add.rectangle(154, boxBottom - boxH / 2, 108, boxH, Phaser.Display.Color.HexStringToColor(backdrop).color)
       .setStrokeStyle(2, 0xf8fafc)
       .setDepth(DEPTH);
-    this.enemySprite = this.add.image(154, view.y ?? 92, this.enemy.battleTexture ?? "__MISSING")
-      .setDisplaySize(view.width ?? 42, view.height ?? 42)
-      .setDepth(DEPTH + 1)
-      .setVisible(Boolean(this.enemy.battleTexture));
+    this.enemySprite = legacy
+      ? this.add.image(154, view.y ?? 92, texture).setDisplaySize(view.width ?? 42, view.height ?? 42)
+      : this.add.image(154, boxBottom - 2, texture).setOrigin(0.5, 1); // scale 1: one texel per game pixel
+    this.enemySprite.setDepth(DEPTH + 1).setVisible(Boolean(this.enemy.battleTexture));
     if (view.tint) this.enemySprite.setTint(Phaser.Display.Color.HexStringToColor(view.tint).color);
-    this.enemyText = addPixelText(this, 108, 56, "", 6).setMaxWidth(96).setDepth(DEPTH + 2);
+    this.enemyText = addPixelText(this, 108, boxTop + 3, "", 6).setMaxWidth(96).setDepth(DEPTH + 2);
 
     this.commandBox = panel(256, 58, 120, 58).setVisible(false);
     this.commandText = addPixelText(this, 204, 38, "", 7).setDepth(DEPTH + 1).setVisible(false);
 
     this.itemBox = panel(256, 58, 120, 58).setDepth(DEPTH + 2).setVisible(false);
     this.itemText = addPixelText(this, 202, 34, "", 6).setDepth(DEPTH + 3).setVisible(false);
+  }
+
+  /** Fully transparent rows at the top of a texture (sprites stand on the bottom edge). */
+  private emptyTopRows(key: string, height: number): number {
+    if (height === 0) return 0;
+    const width = this.textures.get(key).getSourceImage().width;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if ((this.textures.getPixelAlpha(x, y, key) ?? 0) > 0) return y;
+      }
+    }
+    return height;
   }
 
   private renderPanels(snap: BattleSnapshot): void {
