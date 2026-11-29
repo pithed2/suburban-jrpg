@@ -9,7 +9,7 @@ import { DialogueBox } from "../game/DialogueBox";
 import { DialogueRunner, type DialogueInput, type DialogueLine } from "../game/DialogueRunner";
 import { GameMenu } from "../game/GameMenu";
 import { PlayerStatsPanel } from "../game/PlayerStatsPanel";
-import { getGameState } from "../game/session";
+import { getGameState, saveGameState } from "../game/session";
 import { addPixelText, setPixelText } from "../game/uiText";
 import { type GameState } from "../game/state";
 
@@ -218,10 +218,15 @@ export class TileRoomScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
-    this.startDialogue([
-      { speaker: "NARRATOR", text: "The utility basement. It smells like old carpet, regret, and possibility." },
-      { speaker: "DAD'S BRAIN", text: "Don't touch the fridge. You know the rules. You MADE the rules." },
-    ]);
+    // First visit only; later visits drop straight into exploring.
+    if (!this.state.flags.seenUtilityIntro) {
+      this.state.flags.seenUtilityIntro = true;
+      saveGameState(this.state);
+      this.startDialogue([
+        { speaker: "NARRATOR", text: "The utility basement. It smells like old carpet, regret, and possibility." },
+        { speaker: "DAD'S BRAIN", text: "Don't touch the fridge. You know the rules. You MADE the rules." },
+      ]);
+    }
   }
 
   update(_time: number, delta: number): void {

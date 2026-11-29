@@ -401,18 +401,6 @@
             "save": true
           }
         ]
-      },
-      {
-        "do": [
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "Cool, damp dirt. The smell of every spring Dad has ever had."
-              ]
-            ]
-          }
-        ]
       }
     ],
     "default": [

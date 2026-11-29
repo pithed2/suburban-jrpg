@@ -1,3 +1,4 @@
+import { buildQuestJumpState } from "./devQuestJump";
 import { repairQuestProgress } from "./quests";
 import { createInitialGameState, type GameState } from "./state";
 
@@ -33,6 +34,13 @@ export function startFirstQuestGameState(playerName = "DAD"): GameState {
   return currentState;
 }
 
+/** Dev: start quest N (1-based) with matching level, gear and flags. */
+export function startQuestGameState(questNumber: number, playerName = "DAD"): GameState {
+  currentState = buildQuestJumpState(questNumber, playerName, Boolean(currentState.flags.devRandomEncountersDisabled));
+  saveGameState(currentState);
+  return currentState;
+}
+
 export function saveGameState(state: GameState = currentState): void {
   localStorage.setItem(saveKey, JSON.stringify(state));
 }
@@ -56,6 +64,7 @@ function normalizeGameState(state: GameState): GameState {
   state.player.agility ??= fallback.player.agility;
   state.player.defense ??= fallback.player.defense;
   state.player.cash ??= fallback.player.cash;
+  state.player.status ??= [];
   state.player.equipment ??= fallback.player.equipment;
   state.player.equipment.weaponId ??= fallback.player.equipment.weaponId;
   state.player.equipment.armorId ??= fallback.player.equipment.armorId;

@@ -4,7 +4,9 @@ import {
   getGameState,
   saveGameState,
   startFirstQuestGameState,
+  startQuestGameState,
 } from "./session";
+import { devQuestJumpCount } from "./devQuestJump";
 
 export function installDevShortcuts(scene: Phaser.Scene): void {
   const keyboard = scene.input.keyboard;
@@ -31,6 +33,18 @@ export function installDevShortcuts(scene: Phaser.Scene): void {
       event.stopImmediatePropagation();
       clearSavedGameState();
       scene.scene.start("NameEntryScene");
+      return;
+    }
+
+    // Shift+1, Shift+2, Shift+3: jump to the start of quest N with matching level, gear and flags.
+    const questDigit = event.code.startsWith("Digit") ? Number(event.code.slice(5)) : 0;
+    if (questDigit >= 1 && questDigit <= devQuestJumpCount) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      startQuestGameState(questDigit, getGameState().player.name || "DAD");
+      // eslint-disable-next-line no-console
+      console.info(`Dev shortcut: jumped to quest ${questDigit}`);
+      scene.scene.start("NeighborhoodScene");
       return;
     }
 

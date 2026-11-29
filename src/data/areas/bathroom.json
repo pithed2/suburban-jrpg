@@ -321,10 +321,16 @@
       {
         "when": {
           "notFlags": [
-            "toiletInspected"
+            "toiletInspected",
+            "seenBathroomIntro"
           ]
         },
         "do": [
+          {
+            "set": {
+              "seenBathroomIntro": true
+            }
+          },
           {
             "say": [
               [
@@ -336,6 +342,9 @@
                 "The bathroom waits, tiled and unforgiving."
               ]
             ]
+          },
+          {
+            "save": true
           }
         ]
       }

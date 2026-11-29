@@ -28,6 +28,7 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 - Circuit breaker puzzle — turn off power before fighting the coil for better odds
 - Wrench weapon required for the boss
 - XP / leveling / Dad Points / inventory system
+- Lasting status effects (`src/game/status.ts`): spider and ant bites leave Dad ITCHY (drains HP while walking until cured with Calamine Lotion from Dome Hepot or a wife check-in); slimes and sprinklers leave him OFF BALANCE (Fight whiffs more in the next battle, then it wears off)
 - Quest log and character sheet (press **M**)
 - Random encounter toggle dev shortcut (Shift+E)
 
@@ -48,6 +49,7 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 | Shift+D | Dev: reset to first quest |
 | Shift+C | Dev: clear save, restart from name entry |
 | Shift+E | Dev: toggle random encounters |
+| Shift+1 / 2 / 3 | Dev: jump to the start of quest 1 / 2 / 3 with matching level, gear and flags |
 
 ---
 

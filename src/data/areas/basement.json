@@ -332,10 +332,16 @@
       {
         "when": {
           "notFlags": [
-            "bossDefeated"
+            "bossDefeated",
+            "seenBasementIntro"
           ]
         },
         "do": [
+          {
+            "set": {
+              "seenBasementIntro": true
+            }
+          },
           {
             "say": [
               {
@@ -346,6 +352,9 @@
                 "narrate": "basementIntro"
               }
             ]
+          },
+          {
+            "save": true
           }
         ]
       }

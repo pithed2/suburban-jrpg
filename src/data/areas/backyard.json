@@ -87,9 +87,17 @@
     "enter": [
       {
         "when": {
-          "quest": "fix-bathroom"
+          "quest": "fix-bathroom",
+          "notFlags": [
+            "seenBackyardNudge"
+          ]
         },
         "do": [
+          {
+            "set": {
+              "seenBackyardNudge": true
+            }
+          },
           {
             "say": [
               [
@@ -101,6 +109,9 @@
                 "Your wife was looking for you. Something about her mother. Go talk to her first."
               ]
             ]
+          },
+          {
+            "save": true
           }
         ]
       },
@@ -178,10 +189,16 @@
         "when": {
           "quest": "reclaim-lawn",
           "notFlags": [
-            "moleKingDefeated"
+            "moleKingDefeated",
+            "seenLawnWaits"
           ]
         },
         "do": [
+          {
+            "set": {
+              "seenLawnWaits": true
+            }
+          },
           {
             "say": [
               [
@@ -189,11 +206,19 @@
                 "The lawn waits, lumpy and smug."
               ]
             ]
+          },
+          {
+            "save": true
           }
         ]
       },
       {
         "do": [
+          {
+            "set": {
+              "seenBackyardIntro": true
+            }
+          },
           {
             "say": [
               [
@@ -201,8 +226,16 @@
                 "The backyard. Green, mostly. Dad stands and appreciates it."
               ]
             ]
+          },
+          {
+            "save": true
           }
-        ]
+        ],
+        "when": {
+          "notFlags": [
+            "seenBackyardIntro"
+          ]
+        }
       }
     ],
     "default": [

@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import type { GameState } from "./state";
+import { statusLabel } from "./status";
 import { addPixelText, setPixelText } from "./uiText";
 
 export class PlayerStatsPanel {
@@ -36,7 +37,7 @@ export class PlayerStatsPanel {
     const player = state.player;
     setPixelText(
       this.text,
-      `${player.name || "DAD"}\nLV ${player.level}\nHP ${player.hp}\nDP ${player.dadPoints}\nLOVE ${player.cash}\nXP ${player.xp}`,
+      `${player.name || "DAD"}\nLV ${player.level}\nHP ${player.hp}\nDP ${player.dadPoints}\nLOVE ${player.cash}\nXP ${player.xp}${statusLabel(state) ? `\n${statusLabel(state, "\n")}` : ""}`,
     );
     this.setVisible(true);
   }
