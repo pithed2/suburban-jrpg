@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { CharacterSprite } from "../game/CharacterSprite";
-import { DAD_DEF, NPC8_DEF } from "../game/characterDefs";
+import { DAD_DEF, CLERK_DEF } from "../game/characterDefs";
 import { getArea, items } from "../game/content";
 import { equipItem } from "../game/engine/script";
 import { FieldKit } from "../game/FieldKit";
@@ -179,7 +179,7 @@ export class HardwareStoreScene extends Phaser.Scene {
       this,
       CLERK_COL * TILE + TILE / 2,
       CLERK_ROW * TILE + TILE / 2,
-      NPC8_DEF,
+      CLERK_DEF,
     );
     this.clerkChar.face("down");
   }

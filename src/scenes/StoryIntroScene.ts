@@ -140,13 +140,9 @@ export class StoryIntroScene extends Phaser.Scene {
     // Clear title visuals by drawing over them with the dark background
     this.add.rectangle(160, 90, 320, 180, 0x050a0f);
 
-    // Atmospheric header stays visible during dialogue
-    addPixelText(this, 160, 8, "THE IN-LAWS ARE COMING", 6)
-      .setOrigin(0.5, 0)
-      .setTint(0xfacc15);
-
-    // Scene illustration — centered in the gap between header (y≈14) and dialogue box (y≈121)
-    this.add.image(160, 67, "intro-scene").setOrigin(0.5, 0.5);
+    // Living room (Andy's 144x192 portrait scene) at 1x. The canvas is 180 tall, so the
+    // top 12 px (ceiling trim) are cut and the dialogue box covers the rug at the bottom.
+    this.add.image(160, 180, "intro-scene").setOrigin(0.5, 1);
 
     const name = getGameState().player.name || "DAD";
     const lines = this.buildLines(name);
@@ -190,24 +186,26 @@ export class StoryIntroScene extends Phaser.Scene {
     return [
       {
         speaker: "NARRATOR",
-        text: "Saturday afternoon. A man of considerable dad energy inspects the backs of his eyelids. This is a medical necessity.",
+        text: "Saturday night. A man of considerable dad energy watches the game with his eyes closed. This is a medical necessity.",
       },
       { speaker: "WIFE", text: `${name}.` },
-      { speaker: "DAD", text: "[snort] — I was watching that." },
+      { speaker: "DAD", text: "[snort] I was watching that." },
       { speaker: "WIFE", text: "The dryer isn't drying clothes. Since Tuesday." },
       {
         speaker: "DAD'S BRAIN",
         text: "Four days. She waited four days to mention it. This is a political move.",
       },
+      { speaker: "DAD", text: "It's the fourth quarter. I'll look at it first thing tomorrow." },
       { speaker: "WIFE", text: "Also... I invited my parents to stay with us." },
       { speaker: "DAD", text: "..." },
       { speaker: "WIFE", text: "They'll be here in two weeks. The dryer, the basement, the garage. You know how my mother gets." },
       { speaker: "WIFE", text: "I'll make the good lasagna when they're here." },
-      { speaker: "DAD'S BRAIN", text: "We fight for the lasagna." },
+      { speaker: "DAD'S BRAIN", text: "We fight for the lasagna. Tomorrow. After the highlights." },
       {
         speaker: "NARRATOR",
         text: "Fourteen days. One dad. One impossible standard set by someone who does not live here.",
       },
+      { speaker: "NARRATOR", text: "The game goes to overtime. Dad goes to bed. Sunday morning arrives anyway." },
     ];
   }
 }

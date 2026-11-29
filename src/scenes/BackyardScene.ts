@@ -11,7 +11,7 @@
 
 import Phaser from "phaser";
 import { CharacterSprite } from "../game/CharacterSprite";
-import { DAD_DEF, NPC9_DEF } from "../game/characterDefs";
+import { DAD_DEF, OKAFOR_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { LAWN } from "../game/lawnTiles";
@@ -98,7 +98,7 @@ export class BackyardScene extends Phaser.Scene {
   }
 
   private placeCharacters(): void {
-    const neighbor = new CharacterSprite(this, OKAFOR[0] * TILE + TILE / 2, OKAFOR[1] * TILE + TILE / 2, NPC9_DEF);
+    const neighbor = new CharacterSprite(this, OKAFOR[0] * TILE + TILE / 2, OKAFOR[1] * TILE + TILE / 2, OKAFOR_DEF);
     neighbor.face("left");
     const [col, row] = SPAWNS[this.spawn];
     this.mover = new GridMover(this, new CharacterSprite(this, 0, 0, DAD_DEF), TILE, col, row);

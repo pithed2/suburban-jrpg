@@ -72,12 +72,27 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("bathroom-tiles", "/assets-active/tilesets/bathroom_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("lawn-tiles", "/assets-active/tilesets/lawn_16x16.png", { frameWidth: 16, frameHeight: 16 });
-    this.load.image("intro-scene", "/assets-active/props/Intro.png");
-    this.load.image("hd-cutscene", "/assets-active/props/HD_Cut_Scene.png");
-    this.load.image("portrait-dad",        "/assets-active/portraits/dad.png");
-    this.load.image("portrait-wife",       "/assets-active/portraits/wife.png");
-    this.load.image("portrait-narrator",   "/assets-active/portraits/narrator.png");
-    this.load.image("portrait-dads-brain", "/assets-active/portraits/brain.png");
+    // Andy's v1.4 cast (2026-11-29): 32x32 faces, 32x64 walk sheets (2 frames x down/left/right/up).
+    this.load.image("intro-scene", "/assets-active/props/v14/opener_background.png");
+    this.load.image("car-cruiser", "/assets-active/props/v14/car_cutscene.png");
+    this.load.spritesheet("biscuit-idle", "/assets-active/props/v14/biscuit_idle.png", { frameWidth: 16, frameHeight: 16 });
+    for (const [key, file] of [
+      ["portrait-dad", "dad"],
+      ["portrait-wife", "wife"],
+      ["portrait-narrator", "narrator"],
+      ["portrait-dads-brain", "dads_brain"],
+      ["portrait-kid", "kid"],
+      ["portrait-okafor", "mrs_okafor"],
+      ["portrait-clerk", "frank"],
+      ["portrait-dave", "dave"],
+      ["portrait-dave-son", "dave_teen_son"],
+      ["portrait-mom", "mother_in_law"],
+    ]) {
+      this.load.image(key, `/assets-active/portraits/v14/${file}_face.png`);
+    }
+    for (const id of ["dad", "wife", "kid", "mrs_okafor", "frank", "dave", "dave_teen_son"]) {
+      this.load.spritesheet(`walk-${id}`, `/assets-active/characters/v14/${id}_walk.png`, { frameWidth: 16, frameHeight: 16 });
+    }
     this.load.image("circuit-breaker", "/assets-active/props/circuit_breaker.png");
     this.load.image("safety-sticker", "/assets-active/props/safety_sticker.png");
     this.load.image("stairs-up", "/assets-active/props/stairs_up.png");
@@ -255,7 +270,6 @@ export class BootScene extends Phaser.Scene {
     this.textures.get("dryer-fixed").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("icky-spider").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("intro-scene").setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures.get("hd-cutscene").setFilter(Phaser.Textures.FilterMode.NEAREST);
     for (const key of ["portrait-dad", "portrait-wife", "portrait-narrator", "portrait-dads-brain"]) {
       this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
     }
