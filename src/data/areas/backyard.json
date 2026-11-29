@@ -172,36 +172,6 @@
             "save": true
           }
         ]
-      },
-      {
-        "when": {
-          "quest": "reclaim-lawn",
-          "notFlags": [
-            "moleKingDefeated"
-          ]
-        },
-        "do": [
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "The lawn waits, lumpy and smug."
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "do": [
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "The backyard. Green, mostly. Dad stands and appreciates it."
-              ]
-            ]
-          }
-        ]
       }
     ],
     "default": [

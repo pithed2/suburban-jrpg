@@ -323,10 +323,16 @@
       {
         "when": {
           "notFlags": [
-            "foundWrench"
+            "foundWrench",
+            "seenGarageIntro"
           ]
         },
         "do": [
+          {
+            "set": {
+              "seenGarageIntro": true
+            }
+          },
           {
             "say": [
               {

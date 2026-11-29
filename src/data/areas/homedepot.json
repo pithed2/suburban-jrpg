@@ -68,7 +68,12 @@
               ]
             ]
           }
-        ]
+        ],
+        "when": {
+          "notFlags": [
+            "visitedHomeDepot"
+          ]
+        }
       }
     ],
     "default": [

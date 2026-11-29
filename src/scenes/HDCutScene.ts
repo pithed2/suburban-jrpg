@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { getGameState } from "../game/session";
 import { addPixelText } from "../game/uiText";
 
 const LINES = [
@@ -64,6 +65,12 @@ export class HDCutScene extends Phaser.Scene {
       .setAlpha(0)
       .setOrigin(1, 1);
 
+    // The drive text plays on the first trip only. Later trips show the picture briefly.
+    if (getGameState().flags.visitedHomeDepot) {
+      this.lineIndex = LINES.length - 1;
+      this.time.delayedCall(900, () => this.advance());
+      return;
+    }
     this.showLine(0);
   }
 

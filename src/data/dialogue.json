@@ -1,4 +1,11 @@
 {
+  "pacing": {
+    "_doc": "How often optional quips play around random fights (0 = never, 1 = every time). Boss banter is not affected.",
+    "battleStartQuipChance": 0.33,
+    "enemyTurnQuipChance": 0.25,
+    "victoryQuipChance": 0.33,
+    "combatMovieQuoteMaxLength": 90
+  },
   "wife": [
     "Hey Hon, the last load of towels are still damp.  Could you check the dryer?  I think it might be broken.",
     "I checked the lint trap. There's no lint, but the clothes are still damp.  Can you take a look at it?",
