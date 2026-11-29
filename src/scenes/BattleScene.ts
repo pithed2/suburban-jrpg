@@ -9,12 +9,12 @@
  * BattleManager. All enemy look, music and banter comes from enemies.json.
  */
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { BattleManager, type BattleSnapshot } from "../game/BattleManager";
 import { getArea, getEnemy, getItem, type EnemyDefinition } from "../game/content";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../game/dadVoice";
 import { balance } from "../game/dragonWarriorMath";
 import { DialogueBox } from "../game/DialogueBox";
+import { music } from "../game/music/MusicDirector";
 import type { BattleOutcome, DialogueLine } from "../game/engine/script";
 import { getGameState, saveGameState } from "../game/session";
 import type { GameState } from "../game/state";
@@ -64,8 +64,6 @@ export class BattleScene extends Phaser.Scene {
   private queue: DialogueLine[] = [];
   private resolveSay?: () => void;
   private resolveChoice?: (choice: { command: Command; itemId?: string }) => void;
-  private pausedSounds: Phaser.Sound.BaseSound[] = [];
-  private music?: Phaser.Sound.BaseSound;
 
   constructor() {
     super("BattleScene");
@@ -78,12 +76,6 @@ export class BattleScene extends Phaser.Scene {
     this.phase = "idle";
     this.selectedCommand = 0;
     this.queue = [];
-  }
-
-  preload(): void {
-    if (this.enemy.music) {
-      loadAudioOnce(this, this.enemy.music, `/assets-active/audio/${this.enemy.music}.mp3`);
-    }
   }
 
   create(): void {
@@ -153,6 +145,7 @@ export class BattleScene extends Phaser.Scene {
       this.renderPanels(result);
 
       if (result.victory) {
+        music.playJingle(this, "victory");
         await this.say([
           { speaker: "BATTLE", text: result.message },
           { speaker: "DAD'S BRAIN", text: getDadBrainLine("victory") },
@@ -189,6 +182,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async defeat(message: string): Promise<void> {
+    music.playJingle(this, "defeat");
     await this.say([
       { speaker: "BATTLE", text: message },
       { speaker: "NARRATOR", text: "Everything goes white, then beige, then suspiciously recliner-shaped." },
@@ -390,18 +384,11 @@ export class BattleScene extends Phaser.Scene {
   // ── Music ──────────────────────────────────────────────────────────────────
 
   private startMusic(): void {
-    if (!this.enemy.music || !this.cache.audio.exists(this.enemy.music)) return;
-    this.pausedSounds = this.sound.getAllPlaying();
-    this.pausedSounds.forEach((sound) => sound.pause());
-    this.music = this.sound.add(this.enemy.music, { loop: true, volume: 0.45 });
-    this.music.play();
+    const track = this.enemy.music ?? getArea(this.battleData.areaId).battleMusic ?? "battle";
+    music.playBattle(this, track);
   }
 
   private stopMusic(): void {
-    this.music?.stop();
-    this.music?.destroy();
-    this.music = undefined;
-    this.pausedSounds.forEach((sound) => sound.resume());
-    this.pausedSounds = [];
+    music.endBattle(this);
   }
 }

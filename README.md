@@ -32,10 +32,9 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 - Random encounter toggle dev shortcut (Shift+E)
 
 **Audio**
-- Opening story: gentle home theme
-- House / tile room: cozy 8-bit comfort music
-- Garage / basement exploration: dramatic dungeon track
-- Dryer boss fight: dedicated mini-boss track that kicks in when the coil appears
+- Original NES-style chiptune, synthesized in the browser (no audio downloads). Tracks are note data in `src/data/music.json`.
+- Each area has its own quiet theme. Regular fights have a low-key battle theme. Each boss has a loud variant of the boss theme.
+- Short jingles for victory and defeat. Press **N** to mute or unmute music.
 
 **Controls**
 
@@ -43,6 +42,7 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 |---|---|
 | Arrow keys | Move |
 | Space | Interact / Advance dialogue |
+| N | Mute / unmute music |
 | M | Open menu (quests, items, character, save) |
 | Q (hold) | Show active quest |
 | Shift+D | Dev: reset to first quest |

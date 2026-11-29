@@ -18,6 +18,7 @@ import { getArea, type AreaDefinition } from "./content";
 import { installDevShortcuts } from "./devShortcuts";
 import { DialogueBox } from "./DialogueBox";
 import { matches } from "./engine/conditions";
+import { music } from "./music/MusicDirector";
 import {
   expandLines,
   hasEvent,
@@ -95,6 +96,7 @@ export class FieldKit implements ScriptHost {
   create(): void {
     const scene = this.scene;
     installDevShortcuts(scene);
+    music.playField(scene, this.area.music);
     this.state = getGameState();
     this.busy = 0;
     this.inBattle = false;

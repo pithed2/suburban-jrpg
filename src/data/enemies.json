@@ -220,7 +220,7 @@
       "ambushMessage": "The Evil Heating Coil glows before you can brace yourself."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-coil",
     "banter": "dryerBoss",
     "battleView": {
       "width": 48,
@@ -542,7 +542,7 @@
       "ambushMessage": "The Clogged Toilet groans ominously before Dad can brace himself."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-toilet",
     "banter": "cloggedToilet",
     "battleView": {
       "backdrop": "#1e3a5f",
@@ -1379,7 +1379,7 @@
       "ambushMessage": "The floor of the throne room bulges. The Mole King rises."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-mole",
     "banter": "moleKing",
     "modifiers": [
       {

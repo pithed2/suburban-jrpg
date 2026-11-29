@@ -16,12 +16,12 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { DialogueBox } from "../game/DialogueBox";
 import { DialogueRunner, type DialogueInput } from "../game/DialogueRunner";
 import { getGameState, saveGameState } from "../game/session";
 import { completeQuestStep, setActiveQuestStep } from "../game/state";
+import { music } from "../game/music/MusicDirector";
 import { addPixelText } from "../game/uiText";
 
 // ── Phase ─────────────────────────────────────────────────────────────────
@@ -35,10 +35,6 @@ export class StoryIntroScene extends Phaser.Scene {
 
   constructor() {
     super("StoryIntroScene");
-  }
-
-  preload(): void {
-    loadAudioOnce(this, "home-bg", "/assets-active/audio/home-bg.mp3");
   }
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
@@ -139,9 +135,7 @@ export class StoryIntroScene extends Phaser.Scene {
   private beginDialogue(): void {
     this.phase = "dialogue";
 
-    const bgMusic = this.sound.add("home-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    music.playField(this, "home");
 
     // Clear title visuals by drawing over them with the dark background
     this.add.rectangle(160, 90, 320, 180, 0x050a0f);

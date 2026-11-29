@@ -10,7 +10,6 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, NPC9_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -36,10 +35,6 @@ export class BackyardScene extends Phaser.Scene {
     this.spawn = data?.spawn && data.spawn in SPAWNS ? data.spawn : "house";
   }
 
-  preload(): void {
-    loadAudioOnce(this, "home-bg", "/assets-active/audio/home-bg.mp3");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, {
       areaId: "backyard",
@@ -55,10 +50,6 @@ export class BackyardScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("home-bg", { loop: true, volume: 0.35 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.kit.enter();
   }

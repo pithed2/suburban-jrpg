@@ -1,6 +1,7 @@
 {
   "id": "tunnels",
   "label": "Mole Tunnels",
+  "music": "tunnels",
   "hud": "MOLE TUNNELS",
   "returnTo": {
     "scene": "BackyardScene",

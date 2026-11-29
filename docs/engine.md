@@ -13,6 +13,7 @@ Content is in JSON. You do not change TypeScript to add a normal quest beat.
 | `src/data/items.json` | Weapons, armor, consumables, prices. |
 | `src/data/skills.json` | Dad Skills and the level that unlocks each one. |
 | `src/data/balance.json` | Level curve, defeat penalty, run chance, tuning targets per area. |
+| `src/data/music.json` | Chiptune tracks (or audio file paths) for areas, battles, bosses and jingles. |
 | `src/data/dialogue.json` | Random line pools (`brain:`, `dad:`, `movie:`, `banter:` voices). |
 
 Register a new quest file in `src/game/quests.ts`. Register a new area file in `src/game/areaData.ts`.
@@ -183,6 +184,19 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 
 `npm run check` does a walk test on each map from the spawn tile. It fails when a hotspot cannot be reached or a solid hotspot is not on a floor tile.
 
+## Music
+
+- `src/game/music/MusicDirector.ts` selects the music. Do not play music from a scene directly.
+- An area sets its track with `"music"` in `src/data/areas/<id>.json`. FieldKit starts it when the scene starts. When the next area uses the same track, the track continues and does not restart.
+- Regular fights use the area `"battleMusic"`, or `"battle"` if the area does not set one. A boss sets `"music"` in `enemies.json`.
+- After a fight, the area track starts again from the beginning. A win plays `"victory"`. A loss plays `"defeat"`.
+- Tracks are note data for four NES channels (pulse 1, pulse 2, triangle, noise). The notation is at the top of `src/game/music/notation.ts`. A track can use `"base"` to copy another track and change the tempo, key (`"transpose"`), mode (`"minor"`) or voices.
+- To use an audio file for a track, replace its patterns with `"file": "/assets-active/audio/<name>.mp3"`.
+- Volume targets (rendered loudness): area tracks about -23 dB, regular battle about -21 dB, bosses about -13 dB.
+- `npm run music`: compiles every track and checks that every area and boss names a track that exists.
+- `node tools/music/render.mjs <outDir> [trackId...]`: renders tracks to MP3 in headless Chromium, so you can listen without playing the game.
+- Press N in game to mute or unmute. The setting is kept in localStorage.
+
 ## Checks and tuning
 
 - `npm run check`: validates every id in the data (also loot tables, drops and textures), checks the maps, then plays quests 1 to 3 headless through the real scripts. Run it after each content change.
@@ -191,4 +205,4 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 ## Dev shortcuts
 
 - Shift+D: start quest 1 fresh. Shift+C: clear the save. Shift+E: toggle random encounters.
-- In `npm run dev`, `window.__game` is the Phaser game.
+- In `npm run dev`, `window.__game` is the Phaser game and `window.__music` is the music director.

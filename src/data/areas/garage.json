@@ -1,6 +1,7 @@
 {
   "id": "garage",
   "label": "Garage",
+  "music": "utility",
   "hud": "GARAGE",
   "returnTo": {
     "scene": "NeighborhoodScene",

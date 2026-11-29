@@ -64,10 +64,6 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("bathroom-tiles", "/assets-active/tilesets/bathroom_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("lawn-tiles", "/assets-active/tilesets/lawn_16x16.png", { frameWidth: 16, frameHeight: 16 });
-    this.load.audio("dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    this.load.audio("home-bg", "/assets-active/audio/home-bg.mp3");
-    this.load.audio("comfort-bg", "/assets-active/audio/comfort-bg.mp3");
-    this.load.audio("mini-boss", "/assets-active/audio/mini-boss.mp3");
     this.load.image("intro-scene", "/assets-active/props/Intro.png");
     this.load.image("hd-cutscene", "/assets-active/props/HD_Cut_Scene.png");
     this.load.image("portrait-dad",        "/assets-active/portraits/dad.png");

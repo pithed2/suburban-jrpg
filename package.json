@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "check": "esbuild scripts/check-quests.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/check-quests.mjs && node node_modules/.cache/check-quests.mjs",
-    "balance": "esbuild scripts/balance-report.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/balance-report.mjs && node node_modules/.cache/balance-report.mjs"
+    "balance": "esbuild scripts/balance-report.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/balance-report.mjs && node node_modules/.cache/balance-report.mjs",
+    "music": "esbuild scripts/check-music.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/check-music.mjs && node node_modules/.cache/check-music.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

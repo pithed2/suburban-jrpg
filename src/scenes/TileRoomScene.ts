@@ -1,8 +1,8 @@
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { installDevShortcuts } from "../game/devShortcuts";
+import { music } from "../game/music/MusicDirector";
 import { GridMover } from "../game/GridMover";
 import { UTIL } from "../game/utilityTiles";
 import { DialogueBox } from "../game/DialogueBox";
@@ -199,12 +199,9 @@ export class TileRoomScene extends Phaser.Scene {
     super("TileRoomScene");
   }
 
-  preload(): void {
-    loadAudioOnce(this, "comfort-bg", "/assets-active/audio/comfort-bg.mp3");
-  }
-
   create(): void {
     installDevShortcuts(this);
+    music.playField(this, "utility");
 
     this.state = getGameState();
     this.mode = "explore";
@@ -220,10 +217,6 @@ export class TileRoomScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("comfort-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.startDialogue([
       { speaker: "NARRATOR", text: "The utility basement. It smells like old carpet, regret, and possibility." },

@@ -1,6 +1,7 @@
 {
   "id": "house",
   "label": "House",
+  "music": "home",
   "hud": "countdown",
   "returnTo": {
     "scene": "NeighborhoodScene"

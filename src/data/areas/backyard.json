@@ -1,6 +1,7 @@
 {
   "id": "backyard",
   "label": "Backyard",
+  "music": "backyard",
   "hud": "BACKYARD",
   "returnTo": {
     "scene": "NeighborhoodScene",
