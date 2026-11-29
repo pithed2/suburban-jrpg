@@ -34,6 +34,8 @@ export interface BattleTurnResult extends BattleSnapshot {
 export interface EnemyTurnResult extends BattleSnapshot {
   message: string;
   defeated: boolean;
+  /** The enemy ran off. The battle ends with no reward. */
+  fled?: boolean;
 }
 
 export interface BattleStartResult extends BattleSnapshot {
@@ -189,6 +191,16 @@ export class BattleManager {
 
   useEnemyTurn(state: GameState): EnemyTurnResult {
     const enemy = this.requireEnemy();
+
+    if (enemy.fleeChance && random() < enemy.fleeChance) {
+      return {
+        ...this.getSnapshot(state),
+        message: enemy.fleeMessage ?? `${enemy.name} slips away.`,
+        defeated: false,
+        fled: true,
+      };
+    }
+
     const attack = pick(this.requireResolved().attackPattern);
     const damage = this.applyEnemyAttack(state, enemy, attack);
 
@@ -278,7 +290,7 @@ export class BattleManager {
     // For skills the label reports the real weakness/resistance; the old flavor
     // labels ("resisted", "vulnerable") no longer matched the damage.
     const label = action !== "dadSkill" ? response.effectLabel
-      : weakness > 1 ? "weak to it!" : weakness < 1 ? "resisted" : undefined;
+      : weakness > 1 ? "weak to it!" : weakness === 0 ? "no effect" : weakness < 1 ? "resisted" : undefined;
     const effect = label ? ` (${label})` : "";
     return `${message}\n${damage} damage${effect}.`;
   }
@@ -316,7 +328,9 @@ export class BattleManager {
     // Skills hit for their fixed range (times any weakness); no level scaling
     // and no per-enemy floor, so a skill is exactly as strong as it says.
     return {
-      amount: skill ? scale(rollDadSkillDamage(skill, enemy)) : scale(response.damage),
+      amount: !skill ? scale(response.damage)
+        : getSkillMultiplier(skill, enemy) === 0 ? 0
+        : scale(rollDadSkillDamage(skill, enemy)),
       dodged: false,
     };
   }

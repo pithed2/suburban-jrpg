@@ -32,6 +32,9 @@ export interface EnemyDefinition {
    * (lucky clover vs everything: 0.25). Omitted means 1.
    */
   skillMultiplier?: Record<string, number>;
+  /** Chance per enemy turn that it runs off instead of attacking (no reward). */
+  fleeChance?: number;
+  fleeMessage?: string;
   /** dialogue.json enemyBanter key used after the enemy's turn. */
   banter?: string;
   /** dialogue.json dad.toEnemy mood used when the battle starts. */

@@ -190,6 +190,12 @@ export class BattleScene extends Phaser.Scene {
       const enemyTurn = this.battle.useEnemyTurn(this.state);
       this.renderPanels(enemyTurn);
 
+      if (enemyTurn.fled) {
+        await this.say([{ speaker: "BATTLE", text: enemyTurn.message }]);
+        this.finish("escape");
+        return;
+      }
+
       if (enemyTurn.defeated) {
         await this.defeat(enemyTurn.message);
         return;

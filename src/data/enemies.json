@@ -890,8 +890,10 @@
     "id": "golden-roll",
     "name": "Golden Roll",
     "skillMultiplier": {
-      "*": 0.25
+      "*": 0
     },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Golden Roll unspools itself down the hall. Gone.",
     "battleTexture": "single-ply-sam",
     "level": 5,
     "hp": 9,
@@ -1284,8 +1286,10 @@
     "id": "lucky-clover",
     "name": "Lucky Clover",
     "skillMultiplier": {
-      "*": 0.25
+      "*": 0
     },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Lucky Clover blows away on a breeze only it can feel.",
     "battleTexture": "lucky-clover",
     "level": 9,
     "hp": 12,

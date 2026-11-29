@@ -66,7 +66,8 @@ export function rollHeroDamage(state: GameState, enemy: EnemyDefinition, defense
 /** Fixed-range skill damage, times the enemy's weakness to that skill. */
 export function rollDadSkillDamage(skill: DadSkillDefinition, enemy: EnemyDefinition): number {
   const base = randomInt(skill.damageMin ?? 5, skill.damageMax ?? 8);
-  return Math.max(1, Math.round(base * getSkillMultiplier(skill, enemy)));
+  const multiplier = getSkillMultiplier(skill, enemy);
+  return multiplier === 0 ? 0 : Math.max(1, Math.round(base * multiplier));
 }
 
 export function getSkillMultiplier(skill: DadSkillDefinition, enemy: EnemyDefinition): number {
