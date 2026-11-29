@@ -10,11 +10,11 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, NPC9_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
+import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { LAWN } from "../game/lawnTiles";
 import { COLS, F, H, MAP, MOLEHILLS, PATH_TILES, ROWS, S, SPAWNS, T, W, X } from "../game/maps/backyard";
 import { addPixelText } from "../game/uiText";
@@ -37,7 +37,7 @@ export class BackyardScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadAudioOnce(this, "home-bg", "/assets-active/audio/home-bg.mp3");
+    preloadAreaMusic(this, "backyard");
   }
 
   create(): void {
@@ -56,9 +56,7 @@ export class BackyardScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
-    const bgMusic = this.sound.add("home-bg", { loop: true, volume: 0.35 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    playAreaMusic(this, "backyard");
 
     this.kit.enter();
   }

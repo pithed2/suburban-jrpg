@@ -16,7 +16,7 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
+import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { DialogueBox } from "../game/DialogueBox";
 import { DialogueRunner, type DialogueInput } from "../game/DialogueRunner";
@@ -38,7 +38,7 @@ export class StoryIntroScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadAudioOnce(this, "home-bg", "/assets-active/audio/home-bg.mp3");
+    preloadAreaMusic(this, "intro");
   }
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
@@ -139,9 +139,7 @@ export class StoryIntroScene extends Phaser.Scene {
   private beginDialogue(): void {
     this.phase = "dialogue";
 
-    const bgMusic = this.sound.add("home-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    playAreaMusic(this, "intro");
 
     // Clear title visuals by drawing over them with the dark background
     this.add.rectangle(160, 90, 320, 180, 0x050a0f);
