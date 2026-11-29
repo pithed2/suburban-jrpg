@@ -138,3 +138,17 @@ export function applyExperienceAndLevelUps(state: GameState, xpReward: number): 
     ].join("\n"),
   };
 }
+
+/**
+ * Applies the loss penalty from balance.defeat: heal up and drop a share of
+ * cash. XP, level and items are kept. Returns the cash lost.
+ */
+export function applyDefeatPenalty(state: GameState): number {
+  const penalty = balance.defeat;
+  const player = state.player;
+  if (penalty.restoreHp) player.hp = player.maxHp;
+  if (penalty.restoreDadPoints) player.dadPoints = player.maxDadPoints;
+  const lost = Math.floor(player.cash * penalty.cashLossFraction);
+  player.cash -= lost;
+  return lost;
+}

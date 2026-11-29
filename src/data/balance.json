@@ -203,7 +203,8 @@
     }
   ],
   "defeat": {
-    "cashLoss": 2,
+    "_doc": "Dragon Warrior rule: a loss costs a share of your cash (rounded down). XP and items are kept. Dad wakes at the area's home spot.",
+    "cashLossFraction": 0.5,
     "restoreHp": true,
     "restoreDadPoints": true
   },

@@ -8,6 +8,8 @@ import { areas } from "../src/game/areaData";
 import { enemies, items } from "../src/game/content";
 import type { Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
+import { applyDefeatPenalty } from "../src/game/dragonWarriorMath";
+import { usableItemIds, useConsumable } from "../src/game/itemUse";
 import { quests, repairQuestProgress } from "../src/game/quests";
 import { createInitialGameState, type GameState } from "../src/game/state";
 import { checkMaps } from "./check-maps";
@@ -256,6 +258,27 @@ async function main(): Promise<void> {
   check("store sets step find-plunger", step() === "find-plunger");
   await at("homedepot", "buy:plumbing-snake");
   check("snake also counts as a plunger (original behavior)", state.flags.ownsPlunger && step() === "inspect-toilet");
+
+  console.log("Defeat penalty and field items");
+  {
+    const s2 = createInitialGameState();
+    s2.player.cash = 101;
+    s2.player.xp = 40;
+    s2.player.hp = 0;
+    s2.player.inventory = ["cold-coffee"];
+    const lost = applyDefeatPenalty(s2);
+    check("loss halves cash, rounds down", lost === 50 && s2.player.cash === 51, `lost=${lost} cash=${s2.player.cash}`);
+    check("loss keeps XP and items, heals", s2.player.xp === 40 && s2.player.inventory.length === 1 && s2.player.hp === s2.player.maxHp);
+    s2.player.cash = 1;
+    check("1 cash loses nothing", applyDefeatPenalty(s2) === 0 && s2.player.cash === 1);
+
+    s2.player.hp = 5;
+    s2.player.inventory = ["cold-coffee", "cold-coffee", "energy-drink", "adjustable-wrench"];
+    check("only consumables are usable", usableItemIds(s2).join() === "cold-coffee,energy-drink");
+    const msg = useConsumable(s2, "cold-coffee");
+    check("coffee heals and is used up", s2.player.hp > 5 && s2.player.hp <= s2.player.maxHp && s2.player.inventory.filter((i) => i === "cold-coffee").length === 1 && Boolean(msg));
+    check("missing item returns null", useConsumable(s2, "leftover-pizza") === null);
+  }
 
   console.log(failures === 0 ? "\nAll checks passed." : `\n${failures} check(s) failed.`);
   process.exitCode = failures === 0 ? 0 : 1;

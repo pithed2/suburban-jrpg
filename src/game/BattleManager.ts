@@ -10,6 +10,7 @@ import {
 } from "./dragonWarriorMath";
 import { matches } from "./engine/conditions";
 import { clamp, pick, random, randomInt } from "./engine/rng";
+import { useConsumable } from "./itemUse";
 import type { GameState } from "./state";
 
 export interface BattleSnapshot {
@@ -154,35 +155,10 @@ export class BattleManager {
   }
 
   useItem(state: GameState, itemId: string | undefined): BattleTurnResult {
-    const itemIndex = itemId ? state.player.inventory.indexOf(itemId) : -1;
-
-    if (!itemId || itemIndex === -1) {
-      return {
-        ...this.getSnapshot(state),
-        message: "You pat every cargo pocket.\nNo useful items answer the call.",
-        victory: false,
-      };
-    }
-
-    state.player.inventory.splice(itemIndex, 1);
-    const item = getItem(itemId);
-
-    if (item?.restoreDp) {
-      const restored = Math.min(state.player.maxDadPoints - state.player.dadPoints, item.restoreDp);
-      state.player.dadPoints = Math.min(state.player.maxDadPoints, state.player.dadPoints + item.restoreDp);
-      return {
-        ...this.getSnapshot(state),
-        message: `You use ${item.name}.\nDad Points recover by ${restored}.`,
-        victory: false,
-      };
-    }
-
-    const healing = item?.heal ? rollHealing(Math.max(1, item.heal - 3), item.heal + 4) : rollHealing();
-    state.player.hp = Math.min(state.player.maxHp, state.player.hp + healing);
-
+    const message = itemId ? useConsumable(state, itemId) : null;
     return {
       ...this.getSnapshot(state),
-      message: `You use ${item?.name ?? "Ibuprofen"}.\nHP recovers by ${healing}.`,
+      message: message ?? "You pat every cargo pocket.\nNo useful items answer the call.",
       victory: false,
     };
   }

@@ -13,9 +13,10 @@ import { loadAudioOnce } from "../game/audioAssets";
 import { BattleManager, type BattleSnapshot } from "../game/BattleManager";
 import { getArea, getEnemy, getItem, type EnemyDefinition } from "../game/content";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../game/dadVoice";
-import { balance } from "../game/dragonWarriorMath";
+import { applyDefeatPenalty } from "../game/dragonWarriorMath";
 import { DialogueBox } from "../game/DialogueBox";
 import type { BattleOutcome, DialogueLine } from "../game/engine/script";
+import { usableItemIds } from "../game/itemUse";
 import { getGameState, saveGameState } from "../game/session";
 import type { GameState } from "../game/state";
 import { addPixelText, setPixelText } from "../game/uiText";
@@ -189,18 +190,14 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async defeat(message: string): Promise<void> {
+    const lost = applyDefeatPenalty(this.state);
+    saveGameState(this.state);
     await this.say([
       { speaker: "BATTLE", text: message },
       { speaker: "NARRATOR", text: "Everything goes white, then beige, then suspiciously recliner-shaped." },
+      ...(lost > 0 ? [{ speaker: "NARRATOR", text: `Somewhere in the confusion, Dad dropped ${lost} DAD LOVE.` }] : []),
       ...this.battleData.defeatLines,
     ]);
-
-    const penalty = balance.defeat;
-    const player = this.state.player;
-    if (penalty.restoreHp) player.hp = player.maxHp;
-    if (penalty.restoreDadPoints) player.dadPoints = player.maxDadPoints;
-    player.cash = Math.max(0, player.cash - penalty.cashLoss);
-    saveGameState(this.state);
     this.finish("defeat");
   }
 
@@ -264,7 +261,7 @@ export class BattleScene extends Phaser.Scene {
     const command = COMMANDS[this.selectedCommand];
 
     if (command === "ITEM") {
-      this.itemChoices = this.usableItems();
+      this.itemChoices = usableItemIds(this.state);
       if (this.itemChoices.length > 0) {
         this.openItems();
         return;
@@ -280,15 +277,6 @@ export class BattleScene extends Phaser.Scene {
     const resolve = this.resolveChoice;
     this.resolveChoice = undefined;
     resolve?.(choice);
-  }
-
-  private usableItems(): string[] {
-    const seen = new Set<string>();
-    for (const itemId of this.state.player.inventory) {
-      const item = getItem(itemId);
-      if (item?.kind === "consumable") seen.add(itemId);
-    }
-    return [...seen];
   }
 
   private openItems(): void {
