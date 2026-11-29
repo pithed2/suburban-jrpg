@@ -18,6 +18,7 @@ import { balance } from "../game/dragonWarriorMath";
 import { DialogueBox } from "../game/DialogueBox";
 import type { BattleOutcome, DialogueLine } from "../game/engine/script";
 import { getGameState, saveGameState } from "../game/session";
+import { clearStatuses, removeStatus, statusLabel } from "../game/status";
 import type { GameState } from "../game/state";
 import { addPixelText, setPixelText } from "../game/uiText";
 
@@ -217,6 +218,7 @@ export class BattleScene extends Phaser.Scene {
     player.cash -= lovePointsLost;
     if (penalty.restoreHp) player.hp = player.maxHp;
     if (penalty.restoreDadPoints) player.dadPoints = player.maxDadPoints;
+    clearStatuses(this.state); // Dad wakes up in the recliner, good as new
     saveGameState(this.state);
 
     await this.say([
@@ -235,6 +237,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private finish(outcome: BattleOutcome): void {
+    // Off balance lasts one fight: the one Dad started wobbly.
+    if (this.battle.startedWobbly) removeStatus(this.state, "wobbly");
+    saveGameState(this.state);
     this.phase = "idle";
     this.stopMusic();
     const { onDone, returnScene } = this.battleData;
@@ -460,7 +465,8 @@ export class BattleScene extends Phaser.Scene {
 
   private renderPanels(snap: BattleSnapshot): void {
     const p = this.state.player;
-    setPixelText(this.statusText, `${p.name || "DAD"}\nLV ${p.level}\nHP ${snap.heroHp}/${snap.heroMaxHp}\nDP ${p.dadPoints}/${p.maxDadPoints}\nCASH ${p.cash}\nXP ${p.xp}`);
+    const status = statusLabel(this.state, "\n");
+    setPixelText(this.statusText, `${p.name || "DAD"}\nLV ${p.level}\nHP ${snap.heroHp}/${snap.heroMaxHp}\nDP ${p.dadPoints}/${p.maxDadPoints}\nCASH ${p.cash}\nXP ${p.xp}${status ? `\n${status}` : ""}`);
     setPixelText(this.enemyText, `${snap.enemy.name}\nHP ${snap.enemyHp}/${snap.enemyMaxHp}`);
     this.enemySprite.setAlpha(snap.enemyHp <= 0 ? 0.25 : 1);
   }

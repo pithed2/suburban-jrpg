@@ -1,5 +1,6 @@
 import { getItem, type ItemDefinition } from "./content";
 import { rollHealing } from "./dragonWarriorMath";
+import { removeStatus, type StatusId } from "./status";
 import type { GameState } from "./state";
 
 export interface ItemUseResult {
@@ -30,6 +31,16 @@ export function useConsumable(state: GameState, itemId: string, inBattle: boolea
 
   if (itemIndex === -1 || item?.kind !== "consumable") {
     return { used: false, message: "You pat every cargo pocket.\nNo useful items answer the call." };
+  }
+
+  if (item.cures?.length) {
+    const cured = item.cures.filter((id) => state.player.status.includes(id));
+    if (cured.length === 0) {
+      return { used: false, message: `Nothing to treat right now.\nSave the ${item.name}.` };
+    }
+    state.player.inventory.splice(itemIndex, 1);
+    cured.forEach((id) => removeStatus(state, id as StatusId));
+    return { used: true, message: `You use ${item.name}.\n${item.cureMessage ?? "Dad feels like himself again."}` };
   }
 
   if (!inBattle) {

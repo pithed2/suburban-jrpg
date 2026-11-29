@@ -14,6 +14,7 @@ import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEne
 import { applyExperienceAndLevelUps, getNextLevelXp } from "../dragonWarriorMath";
 import { getQuest } from "../quests";
 import { completeQuestStep, setActiveQuestStep, type GameState } from "../state";
+import { clearStatuses } from "../status";
 import { matches, type Condition } from "./conditions";
 import { random, randomInt } from "./rng";
 
@@ -379,12 +380,16 @@ export function wifeCheckIn(state: GameState): DialogueLine[] {
 
   const wasHurt = player.hp < player.maxHp;
   player.hp = player.maxHp;
+  const wasItchy = player.status.includes("itchy");
+  const hadStatus = clearStatuses(state);
+  const care = wasItchy ? " Hold still, calamine. There."
+    : hadStatus ? " And sit down a second, you're wobbling." : "";
 
   // One box, not three: the check-in follows every wife conversation.
   return [
     {
       speaker: "WIFE",
-      text: wasHurt ? `Kiss. Try not to lose a fight to lint. (HP RESTORED) ${xpLine}` : xpLine,
+      text: `${wasHurt ? "Kiss. Try not to lose a fight to lint. (HP RESTORED)" : ""}${care}${wasHurt || care ? " " : ""}${xpLine}`.trim(),
     },
   ];
 }

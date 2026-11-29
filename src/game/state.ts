@@ -20,6 +20,8 @@ export interface PlayerState {
   cash: number;
   xp: number;
   inventory: string[];
+  /** Lasting status effects (see status.ts), e.g. "itchy". */
+  status: string[];
   equipment: {
     weaponId: string;
     armorId: string;
@@ -55,6 +57,7 @@ export function createInitialGameState(): GameState {
       cash: 12,
       xp: 0,
       inventory: [],
+      status: [],
       equipment: {
         weaponId: "two-hands",
         armorId: "dads-cardigan",

@@ -4,6 +4,7 @@ import { getUnlockedDadSkills } from "./dadSkills";
 import { getUsableItems, useConsumable } from "./itemUse";
 import { getQuest, getQuestStepLabel } from "./quests";
 import { saveGameState } from "./session";
+import { statusLabel } from "./status";
 import type { GameState } from "./state";
 import { addPixelText, setPixelText } from "./uiText";
 
@@ -232,6 +233,7 @@ export class GameMenu {
     const armor = items.find((item) => item.id === player.equipment.armorId);
     const totalDefense = player.defense + (armor?.defense ?? 0);
     const skills = getUnlockedDadSkills(player.level).map((skill) => `${skill.name} ${skill.cost}DP`).join(", ");
-    return `${player.name || "DAD"}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
+    const status = statusLabel(state);
+    return `${player.name || "DAD"}${status ? `  [${status}]` : ""}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
   }
 }

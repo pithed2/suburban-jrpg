@@ -34,6 +34,8 @@ export interface EnemyDefinition {
   skillMultiplier?: Record<string, number>;
   /** Chance per enemy turn that it runs off instead of attacking (no reward). */
   fleeChance?: number;
+  /** A hit from this enemy can leave a lasting status (see status.ts). */
+  inflicts?: { status: string; chance: number };
   fleeMessage?: string;
   /** dialogue.json enemyBanter key used after the enemy's turn. */
   banter?: string;
@@ -164,6 +166,9 @@ export interface ItemDefinition {
   price?: number;
   battleMessage?: string;
   battleMessages?: string[];
+  /** Consumables: status ids this item cures, e.g. ["itchy"]. */
+  cures?: string[];
+  cureMessage?: string;
   description: string;
 }
 

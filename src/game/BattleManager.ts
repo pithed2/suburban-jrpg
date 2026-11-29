@@ -12,6 +12,7 @@ import {
 import { matches } from "./engine/conditions";
 import { clamp, pick, random, randomInt } from "./engine/rng";
 import { useConsumable } from "./itemUse";
+import { addStatus, hasStatus, STATUSES, WOBBLY_WHIFF_CHANCE, type StatusId } from "./status";
 import type { GameState } from "./state";
 
 export interface BattleSnapshot {
@@ -97,9 +98,17 @@ export class BattleManager {
   private enemy?: EnemyDefinition;
   private resolved?: ResolvedEnemy;
   private enemyHp = 0;
+  /** Wobbly at the start of this fight: it applies now and wears off after. */
+  private wobblyThisFight = false;
+
+  /** True when Dad entered this fight off balance (BattleScene clears it after). */
+  get startedWobbly(): boolean {
+    return this.wobblyThisFight;
+  }
 
   start(enemy: EnemyDefinition, state: GameState): BattleStartResult {
     this.enemy = enemy;
+    this.wobblyThisFight = hasStatus(state, "wobbly");
     this.enemyHp = enemy.hp;
     this.resolved = resolveEnemy(enemy, state);
     const modifierMessages = this.resolved.startMessages;
@@ -203,12 +212,22 @@ export class BattleManager {
 
     const attack = pick(this.requireResolved().attackPattern);
     const damage = this.applyEnemyAttack(state, enemy, attack);
+    const inflicted = this.rollInflict(state);
 
     return {
       ...this.getSnapshot(state),
-      message: `${enemy.name} ${attack.message}.\n${damage} damage.`,
+      message: `${enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}`,
       defeated: state.player.hp <= 0,
     };
+  }
+
+  /** Maybe leave a lasting status after a hit. Returns the message, if any. */
+  private rollInflict(state: GameState): string | undefined {
+    const inflicts = this.requireEnemy().inflicts;
+    if (!inflicts || state.player.hp <= 0 || random() >= inflicts.chance) return undefined;
+    const status = STATUSES[inflicts.status as StatusId];
+    if (!status || !addStatus(state, status.id)) return undefined;
+    return status.inflictedMessage;
   }
 
   getSnapshot(state?: GameState): BattleSnapshot {
@@ -233,7 +252,9 @@ export class BattleManager {
     const damageRoll = this.getActionDamage(response, action, state, enemy, skill);
     const damage = damageRoll.amount;
     this.enemyHp = Math.max(0, this.enemyHp - damage);
-    const actionMessage = damageRoll.dodged
+    const actionMessage = damageRoll.wobbled
+      ? "Dad is still off balance. The swing goes wide."
+      : damageRoll.dodged
       ? `${enemy.name} dodges the attack.`
       : this.formatActionMessage(response, action, state, damage, skill);
 
@@ -312,11 +333,14 @@ export class BattleManager {
     state: GameState,
     enemy: EnemyDefinition,
     skill?: DadSkillDefinition,
-  ): { amount: number; dodged: boolean } {
+  ): { amount: number; dodged: boolean; wobbled?: boolean } {
     const resolved = this.requireResolved();
     const scale = (amount: number) => Math.max(1, Math.round(amount * resolved.heroDamageScale));
 
     if (action === "fight") {
+      if (this.wobblyThisFight && random() < WOBBLY_WHIFF_CHANCE) {
+        return { amount: 0, dodged: true, wobbled: true };
+      }
       const roll = rollHeroDamage(state, enemy, resolved.defenseScale);
       const tunedDamage = response.damageByWeapon?.[state.player.equipment.weaponId] ?? response.damage;
       return {

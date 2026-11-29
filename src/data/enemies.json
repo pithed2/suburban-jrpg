@@ -106,6 +106,10 @@
   {
     "id": "icky-spider",
     "name": "Freaky Icky Spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.25
+    },
     "battleTexture": "icky-spider",
     "level": 1,
     "hp": 6,
@@ -378,6 +382,10 @@
   {
     "id": "toothpaste-slime",
     "name": "Toothpaste Slime",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.35
+    },
     "battleTexture": "toothpaste-slime",
     "level": 5,
     "hp": 38,
@@ -613,6 +621,10 @@
   {
     "id": "rusty-spider",
     "name": "Rusty Garage Spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.3
+    },
     "battleTexture": "icky-spider",
     "level": 3,
     "hp": 18,
@@ -666,6 +678,10 @@
   {
     "id": "damp-spider",
     "name": "Damp Basement Spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.3
+    },
     "battleTexture": "icky-spider",
     "level": 3,
     "hp": 20,
@@ -779,6 +795,10 @@
   {
     "id": "sump-slime",
     "name": "Sump Slime",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.35
+    },
     "battleTexture": "toothpaste-slime",
     "level": 5,
     "hp": 44,
@@ -1114,6 +1134,10 @@
   {
     "id": "fire-ant-mound",
     "name": "Fire Ant Mound",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.35
+    },
     "battleTexture": "fire-ant-mound",
     "level": 10,
     "hp": 70,
@@ -1168,6 +1192,10 @@
   {
     "id": "rogue-sprinkler",
     "name": "Rogue Sprinkler Head",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.3
+    },
     "battleTexture": "rogue-sprinkler",
     "level": 10,
     "hp": 80,
