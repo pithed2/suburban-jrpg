@@ -10,6 +10,7 @@ import { DialogueRunner, type DialogueInput, type DialogueLine } from "../game/D
 import { GameMenu } from "../game/GameMenu";
 import { PlayerStatsPanel } from "../game/PlayerStatsPanel";
 import { getGameState, saveGameState } from "../game/session";
+import { SCREEN, setFieldBounds } from "../game/screen";
 import { addPixelText, setPixelText } from "../game/uiText";
 import { type GameState } from "../game/state";
 
@@ -215,7 +216,7 @@ export class TileRoomScene extends Phaser.Scene {
     this.createUi();
     this.menu = new GameMenu(this, () => this.state);
 
-    this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
+    setFieldBounds(this.cameras.main, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
     // First visit only; later visits drop straight into exploring.
@@ -415,11 +416,11 @@ export class TileRoomScene extends Phaser.Scene {
   // ── UI ───────────────────────────────────────────────────────────────────────
 
   private createUi(): void {
-    this.questBox = this.add.rectangle(8, 8, 236, 16, 0x1e40af)
+    this.questBox = this.add.rectangle(4, 4, SCREEN.w - 8, 16, 0x1e40af)
       .setOrigin(0, 0)
       .setScrollFactor(0)
       .setVisible(false);
-    this.questText = addPixelText(this, 12, 11, "UTILITY ROOM", 8)
+    this.questText = addPixelText(this, 8, 8, "UTILITY ROOM", 8)
       .setTint(0xfacc15)
       .setScrollFactor(0)
       .setVisible(false);

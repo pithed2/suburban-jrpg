@@ -10,6 +10,7 @@
  */
 
 import Phaser from "phaser";
+import { setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, OKAFOR_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -48,7 +49,7 @@ export class BackyardScene extends Phaser.Scene {
     this.placeCharacters();
     this.kit.create();
 
-    this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
+    setFieldBounds(this.cameras.main, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
     this.kit.enter();

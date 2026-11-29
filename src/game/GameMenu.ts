@@ -6,6 +6,7 @@ import { getQuest, getQuestStepLabel } from "./quests";
 import { saveGameState } from "./session";
 import { statusLabel } from "./status";
 import type { GameState } from "./state";
+import { KEY, SCREEN } from "./screen";
 import { addPixelText, setPixelText } from "./uiText";
 
 type MenuOption = "Save" | "Quests" | "Items" | "Character";
@@ -24,7 +25,7 @@ export class GameMenu {
   private readonly confirmKey: Phaser.Input.Keyboard.Key;
   private selectedIndex = 0;
   private visible = false;
-  private saveMessage = "PRESS SPACE TO SAVE";
+  private saveMessage = `PRESS ${KEY.confirm} TO SAVE`;
   /** Set while picking a consumable on the Items page; index into getUsableItems(). */
   private itemCursor?: number;
   private itemMessage = "";
@@ -38,32 +39,37 @@ export class GameMenu {
     this.escapeKey = scene.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
     this.confirmKey = scene.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
 
-    this.box = scene.add.rectangle(160, 92, 292, 146, 0x050505, 0.97)
+    // Portrait: one tall window. Options on top, details under them.
+    const { w, h } = SCREEN;
+    this.box = scene.add.rectangle(4, 4, w - 8, h - 8, 0x050505, 0.97)
+      .setOrigin(0, 0)
       .setStrokeStyle(2, 0xf8fafc)
       .setDepth(100)
       .setScrollFactor(0)
       .setVisible(false);
-    this.title = addPixelText(scene, 120, 19, "Command", 8)
+    this.title = addPixelText(scene, Math.floor(w / 2), 10, "Command", 8)
+      .setOrigin(0.5, 0)
       .setTint(0xfacc15)
       .setDepth(101)
       .setScrollFactor(0)
       .setVisible(false);
-    this.optionText = addPixelText(scene, 24, 48, "", 7)
+    this.optionText = addPixelText(scene, 12, 24, "", 7)
       .setDepth(101)
       .setScrollFactor(0)
       .setVisible(false);
-    this.detailText = addPixelText(scene, 104, 48, "", 6)
-      .setMaxWidth(190)
+    this.detailText = addPixelText(scene, 12, 24 + options.length * 7 + 8, "", 6)
+      .setMaxWidth(w - 24)
       .setDepth(101)
       .setScrollFactor(0)
       .setVisible(false);
 
-    this.menuHint = addPixelText(scene, 314, 174, "M=MENU", 6)
+    this.menuHint = addPixelText(scene, w - 4, h - 2, `${KEY.menu}=MENU`, 6)
       .setOrigin(1, 1)
       .setTint(0x64748b)
       .setAlpha(0.7)
       .setDepth(50)
-      .setScrollFactor(0);
+      .setScrollFactor(0)
+      .setVisible(!SCREEN.touch); // the on-screen MENU button says it already
   }
 
   isOpen(): boolean {
@@ -111,7 +117,7 @@ export class GameMenu {
     this.title.setVisible(visible);
     this.optionText.setVisible(visible);
     this.detailText.setVisible(visible);
-    this.menuHint.setVisible(!visible);
+    this.menuHint.setVisible(!visible && !SCREEN.touch);
 
     if (visible) {
       this.render();
@@ -209,31 +215,34 @@ export class GameMenu {
         .map(({ item, count }, index) =>
           `${index === this.itemCursor ? ">" : " "}${item.name}${count > 1 ? ` x${count}` : ""}`)
         .join("\n");
-      const footer = this.itemMessage || "SPACE=USE  ESC=BACK";
+      const footer = this.itemMessage || `${KEY.confirm}=USE  ${KEY.cancel}=BACK`;
       return `USE ITEM\nHP ${state.player.hp}/${state.player.maxHp}  DP ${state.player.dadPoints}/${state.player.maxDadPoints}\n\n${usable}\n\n${footer}`;
     }
 
     if (option === "Items") {
       const hasUsable = getUsableItems(state).length > 0;
-      const inventory = state.player.inventory.length === 0
+      // Names with counts. Descriptions do not fit a portrait window.
+      const counts = new Map<string, number>();
+      for (const itemId of state.player.inventory) counts.set(itemId, (counts.get(itemId) ?? 0) + 1);
+      const inventory = counts.size === 0
         ? "EMPTY"
-        : state.player.inventory
-          .map((itemId) => {
+        : [...counts]
+          .map(([itemId, count]) => {
             const item = items.find((candidate) => candidate.id === itemId);
-            return item ? `${item.name}: ${item.description}` : itemId;
+            return `${item?.name ?? itemId}${count > 1 ? ` x${count}` : ""}`;
           })
           .join("\n");
       const weapon = items.find((item) => item.id === state.player.equipment.weaponId);
       const armor  = items.find((item) => item.id === state.player.equipment.armorId);
-      const useHint = this.itemMessage || (hasUsable ? "SPACE=USE AN ITEM" : "");
+      const useHint = this.itemMessage || (hasUsable ? `${KEY.confirm}=USE AN ITEM` : "");
       return `EQUIPPED:\nWPN: ${weapon?.name ?? "NONE"}\nARM: ${armor?.name ?? "NONE"}\n\nBAG:\n${inventory}${useHint ? `\n\n${useHint}` : ""}`;
     }
 
     const player = state.player;
     const armor = items.find((item) => item.id === player.equipment.armorId);
     const totalDefense = player.defense + (armor?.defense ?? 0);
-    const skills = getUnlockedDadSkills(player.level).map((skill) => `${skill.name} ${skill.cost}DP`).join(", ");
+    const skills = getUnlockedDadSkills(player.level).map((skill) => `${skill.name} ${skill.cost}DP`).join("\n");
     const status = statusLabel(state);
-    return `${player.name || "DAD"}${status ? `  [${status}]` : ""}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
+    return `${player.name || "DAD"}${status ? `  [${status}]` : ""}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0})\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
   }
 }
