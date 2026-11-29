@@ -45,28 +45,38 @@
       {
         "do": [
           {
+            "if": {
+              "notFlags": [
+                "seenStoreIntro"
+              ]
+            },
+            "then": [
+              {
+                "set": {
+                  "seenStoreIntro": true
+                }
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The automatic doors part. Fluorescent lights hum. This is Dad's cathedral."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "Talk to the clerk. Aisle 7. He has seen things. All of them."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
             "set": {
               "visitedHomeDepot": true
             }
           },
           {
             "save": true
-          },
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "The automatic doors part. Fluorescent lights hum. Somewhere, a forklift beeps authoritatively."
-              ],
-              [
-                "NARRATOR",
-                "This is Dad's cathedral. He could walk this place blind. He basically already does."
-              ],
-              [
-                "DAD'S BRAIN",
-                "Talk to the clerk. Aisle 7. He has seen things. All of them."
-              ]
-            ]
           }
         ]
       }
