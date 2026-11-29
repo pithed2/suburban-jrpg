@@ -401,7 +401,7 @@ export class BattleScene extends Phaser.Scene {
     if (!skill) return `HAVE ${dp}/${this.state.player.maxDadPoints} DP`;
     if (skill.cost > dp) return `NEED ${skill.cost} DP, HAVE ${dp}`;
     if (skill.kind === "heal") return `HEALS ${skill.healMin ?? 10}-${skill.healMax ?? 16} HP`;
-    return `ATTACK, ${skill.multiplier ?? 1}X POWER`;
+    return `HITS FOR ${skill.damageMin ?? 5}-${skill.damageMax ?? 8}`;
   }
 
   private renderSkills(): void {

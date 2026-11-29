@@ -2,6 +2,7 @@ import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefiniti
 import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
   applyExperienceAndLevelUps,
+  getSkillMultiplier,
   rollDadSkillDamage,
   rollEnemyDamage,
   rollHealing,
@@ -273,7 +274,12 @@ export class BattleManager {
       message = `Dad uses ${skill.name}! ${message}`;
     }
 
-    const effect = response.effectLabel ? ` (${response.effectLabel})` : "";
+    const weakness = action === "dadSkill" && skill ? getSkillMultiplier(skill, this.requireEnemy()) : 1;
+    // For skills the label reports the real weakness/resistance; the old flavor
+    // labels ("resisted", "vulnerable") no longer matched the damage.
+    const label = action !== "dadSkill" ? response.effectLabel
+      : weakness > 1 ? "weak to it!" : weakness < 1 ? "resisted" : undefined;
+    const effect = label ? ` (${label})` : "";
     return `${message}\n${damage} damage${effect}.`;
   }
 
@@ -307,9 +313,10 @@ export class BattleManager {
       };
     }
 
-    const multiplier = skill?.multiplier ?? 1;
+    // Skills hit for their fixed range (times any weakness); no level scaling
+    // and no per-enemy floor, so a skill is exactly as strong as it says.
     return {
-      amount: scale(Math.max(response.damage, Math.round(rollDadSkillDamage(state, enemy) * multiplier))),
+      amount: skill ? scale(rollDadSkillDamage(skill, enemy)) : scale(response.damage),
       dodged: false,
     };
   }

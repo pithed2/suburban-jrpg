@@ -889,6 +889,9 @@
   {
     "id": "golden-roll",
     "name": "Golden Roll",
+    "skillMultiplier": {
+      "*": 0.25
+    },
     "battleTexture": "single-ply-sam",
     "level": 5,
     "hp": 9,
@@ -988,6 +991,10 @@
   {
     "id": "dandelion-puff",
     "name": "Dandelion Puff",
+    "skillMultiplier": {
+      "deep-sigh": 2,
+      "authoritative-sigh": 2
+    },
     "battleTexture": "dandelion-puff",
     "level": 8,
     "hp": 40,
@@ -1276,6 +1283,9 @@
   {
     "id": "lucky-clover",
     "name": "Lucky Clover",
+    "skillMultiplier": {
+      "*": 0.25
+    },
     "battleTexture": "lucky-clover",
     "level": 9,
     "hp": 12,

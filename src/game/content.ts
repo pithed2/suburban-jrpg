@@ -26,6 +26,12 @@ export interface EnemyDefinition {
   boss?: boolean;
   /** Audio key played during the battle. Loaded by BattleScene. */
   music?: string;
+  /**
+   * Multiplies Dad Skill damage. Keys are skill ids, or "*" for every skill.
+   * Above 1 is a weakness (dandelion vs sighs: 2), below 1 a resistance
+   * (lucky clover vs everything: 0.25). Omitted means 1.
+   */
+  skillMultiplier?: Record<string, number>;
   /** dialogue.json enemyBanter key used after the enemy's turn. */
   banter?: string;
   /** dialogue.json dad.toEnemy mood used when the battle starts. */
