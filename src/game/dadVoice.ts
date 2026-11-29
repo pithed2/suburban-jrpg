@@ -11,6 +11,19 @@ const dadBrainDialogue = dialogue.dadBrain as DadBrainDialogue | undefined;
 const movieQuotes = dialogue.movieQuotes as MovieQuotes | undefined;
 const enemyBanter = dialogue.enemyBanter as EnemyBanter | undefined;
 
+export const pacing = dialogue.pacing;
+
+/** True with the given probability. Used to make optional quips occasional. */
+export function chance(probability: number): boolean {
+  return random() < probability;
+}
+
+/** Movie quotes short enough for a battle box. Dead-end lines name the garage, so they stay out. */
+const combatMovieQuotes = Object.entries(movieQuotes ?? {})
+  .filter(([context]) => context !== "deadEnd")
+  .flatMap(([, quotes]) => quotes)
+  .filter((quote) => quote.length <= pacing.combatMovieQuoteMaxLength);
+
 export function getDadLine(context: string, mood: string): string {
   const pool = dadDialogue?.[context]?.[mood];
   if (!pool || pool.length === 0) return "";
@@ -32,14 +45,11 @@ export function getEnemyBanter(enemyKey: string): string {
 
 /**
  * Returns a Dad combat reaction line for the given mood.
- * 30% of the time pulls a movie quote from any context instead,
+ * 30% of the time pulls a short movie quote instead,
  * keeping the battle banter fresh across longer fights.
  */
 export function getDadCombatLine(mood: string): string {
-  if (random() < 0.3) {
-    const allQuotes = Object.values(movieQuotes ?? {}).flat();
-    if (allQuotes.length > 0) return pick(allQuotes);
-  }
+  if (random() < 0.3 && combatMovieQuotes.length > 0) return pick(combatMovieQuotes);
   return getDadLine("toEnemy", mood);
 }
 

@@ -16,8 +16,10 @@
 import Phaser from "phaser";
 import { getArea, type AreaDefinition } from "./content";
 import { installDevShortcuts } from "./devShortcuts";
+import { chance, pacing } from "./dadVoice";
 import { DialogueBox } from "./DialogueBox";
 import { matches } from "./engine/conditions";
+import { pick } from "./engine/rng";
 import {
   expandLines,
   hasEvent,
@@ -231,11 +233,15 @@ export class FieldKit implements ScriptHost {
     void (async () => {
       this.busy += 1;
       try {
-        await this.say([
-          ...encounter.introMessages.map((text) => ({ speaker: "NARRATOR", text })),
-          { speaker: "DAD'S BRAIN", text: voiceLine("brain:battle") },
-          { speaker: "DAD", text: voiceLine(`dad:toEnemy:${mood}`) },
-        ]);
+        // introMessages are alternatives: show one. A quip plays only some of the time.
+        const lines: DialogueLine[] = [];
+        if (encounter.introMessages.length > 0) lines.push({ speaker: "NARRATOR", text: pick(encounter.introMessages) });
+        if (chance(pacing.battleStartQuipChance)) {
+          lines.push(chance(0.5)
+            ? { speaker: "DAD'S BRAIN", text: voiceLine("brain:battle") }
+            : { speaker: "DAD", text: voiceLine(`dad:toEnemy:${mood}`) });
+        }
+        await this.say(lines);
         const outcome = await this.battle(encounter.enemy.id);
         if (outcome === "defeat") {
           this.goto(this.area.returnTo.scene, this.area.returnTo.spawn);

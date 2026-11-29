@@ -12,7 +12,7 @@ import Phaser from "phaser";
 import { loadAudioOnce } from "../game/audioAssets";
 import { BattleManager, type BattleSnapshot } from "../game/BattleManager";
 import { getArea, getEnemy, getItem, type EnemyDefinition } from "../game/content";
-import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../game/dadVoice";
+import { chance, getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter, pacing } from "../game/dadVoice";
 import { balance } from "../game/dragonWarriorMath";
 import { DialogueBox } from "../game/DialogueBox";
 import type { BattleOutcome, DialogueLine } from "../game/engine/script";
@@ -153,20 +153,19 @@ export class BattleScene extends Phaser.Scene {
       this.renderPanels(result);
 
       if (result.victory) {
-        await this.say([
-          { speaker: "BATTLE", text: result.message },
-          { speaker: "DAD'S BRAIN", text: getDadBrainLine("victory") },
-          { speaker: "DAD", text: getDadLine("selfTalk", "victory") },
-        ]);
+        const lines: DialogueLine[] = [{ speaker: "BATTLE", text: result.message }];
+        if (chance(pacing.victoryQuipChance)) {
+          lines.push(chance(0.5)
+            ? { speaker: "DAD'S BRAIN", text: getDadBrainLine("victory") }
+            : { speaker: "DAD", text: getDadLine("selfTalk", "victory") });
+        }
+        await this.say(lines);
         this.finish("victory");
         return;
       }
 
       if (result.escaped) {
-        await this.say([
-          { speaker: "BATTLE", text: result.message },
-          { speaker: "DAD'S BRAIN", text: getDadBrainLine("basement") },
-        ]);
+        await this.say([{ speaker: "BATTLE", text: result.message }]);
         this.finish("escape");
         return;
       }
@@ -183,8 +182,10 @@ export class BattleScene extends Phaser.Scene {
 
       const banterKey = this.battle.banter;
       const mood = enemyTurn.heroHp <= enemyTurn.heroMaxHp * 0.3 ? "lowHp" : "takingDamage";
-      const commentary = banterKey ? getEnemyBanter(banterKey) : getDadCombatLine(mood);
-      await this.say([{ speaker: "BATTLE", text: `${enemyTurn.message}\n${commentary}` }]);
+      // Boss banter plays every turn. Dad's own reactions play only some of the time.
+      const commentary = banterKey ? getEnemyBanter(banterKey)
+        : chance(pacing.enemyTurnQuipChance) ? getDadCombatLine(mood) : "";
+      await this.say([{ speaker: "BATTLE", text: commentary ? `${enemyTurn.message}\n${commentary}` : enemyTurn.message }]);
     }
   }
 

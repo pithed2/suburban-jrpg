@@ -225,6 +225,8 @@ export class TileRoomScene extends Phaser.Scene {
     bgMusic.play();
     this.events.once("shutdown", () => bgMusic.stop());
 
+    if (this.state.flags.seenUtilityIntro) return;
+    this.state.flags.seenUtilityIntro = true;
     this.startDialogue([
       { speaker: "NARRATOR", text: "The utility basement. It smells like old carpet, regret, and possibility." },
       { speaker: "DAD'S BRAIN", text: "Don't touch the fridge. You know the rules. You MADE the rules." },
