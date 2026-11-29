@@ -15,11 +15,11 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, WIFE_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
+import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { HOUSE, type HouseFrame } from "../game/houseTiles";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
@@ -195,7 +195,7 @@ export class NeighborhoodScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadAudioOnce(this, "comfort-bg", "/assets-active/audio/comfort-bg.mp3");
+    preloadAreaMusic(this, "house");
   }
 
   create(): void {
@@ -210,9 +210,7 @@ export class NeighborhoodScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
-    const bgMusic = this.sound.add("comfort-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    playAreaMusic(this, "house");
 
     this.kit.enter();
   }

@@ -14,11 +14,11 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
+import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { F, MAP, W, X } from "../game/maps/basement";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
@@ -56,8 +56,7 @@ export class BasementScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadAudioOnce(this, "dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    loadAudioOnce(this, "mini-boss", "/assets-active/audio/mini-boss.mp3");
+    preloadAreaMusic(this, "basement");
   }
 
   create(): void {
@@ -77,9 +76,7 @@ export class BasementScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
-    const bgMusic = this.sound.add("dramatic-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    playAreaMusic(this, "basement");
 
     this.kit.enter();
   }

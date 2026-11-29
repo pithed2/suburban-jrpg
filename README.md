@@ -31,11 +31,9 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 - Quest log and character sheet (press **M**)
 - Random encounter toggle dev shortcut (Shift+E)
 
-**Audio**
-- Opening story: gentle home theme
-- House / tile room: cozy 8-bit comfort music
-- Garage / basement exploration: dramatic dungeon track
-- Dryer boss fight: dedicated mini-boss track that kicks in when the coil appears
+**Audio** (per-area tracks and volumes: `src/game/music.ts`)
+- Exploration music is kept quiet: home theme in the house and bathroom, comfort music in the garage, basements and tunnels, overworld theme in the backyard and at Dome Hepot
+- Intense music is saved for bosses: the mini-boss track (set per enemy in `enemies.json`) takes over during boss fights
 
 **Controls**
 

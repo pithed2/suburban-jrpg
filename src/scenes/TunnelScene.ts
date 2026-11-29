@@ -10,11 +10,11 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
+import { playAreaMusic, preloadAreaMusic } from "../game/music";
 import { LAWN } from "../game/lawnTiles";
 import { A, F, MAP, ORNAMENTS, SPAWN, W, X } from "../game/maps/tunnels";
 import { addPixelText } from "../game/uiText";
@@ -41,8 +41,7 @@ export class TunnelScene extends Phaser.Scene {
   constructor() { super("TunnelScene"); }
 
   preload(): void {
-    loadAudioOnce(this, "dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    loadAudioOnce(this, "mini-boss", "/assets-active/audio/mini-boss.mp3");
+    preloadAreaMusic(this, "tunnels");
   }
 
   create(): void {
@@ -61,9 +60,7 @@ export class TunnelScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
-    const bgMusic = this.sound.add("dramatic-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
+    playAreaMusic(this, "tunnels");
 
     this.kit.enter();
   }
