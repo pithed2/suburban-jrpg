@@ -1,3 +1,4 @@
+import { buildQuestJumpState } from "./devQuestJump";
 import { repairQuestProgress } from "./quests";
 import { createInitialGameState, type GameState } from "./state";
 
@@ -29,6 +30,13 @@ export function startFirstQuestGameState(playerName = "DAD"): GameState {
   currentState.flags.talkedToWife = true;
   currentState.quest.activeStepId = "inspect-dryer";
   currentState.quest.completedStepIds = ["talk-to-wife"];
+  saveGameState(currentState);
+  return currentState;
+}
+
+/** Dev: start quest N (1-based) with matching level, gear and flags. */
+export function startQuestGameState(questNumber: number, playerName = "DAD"): GameState {
+  currentState = buildQuestJumpState(questNumber, playerName, Boolean(currentState.flags.devRandomEncountersDisabled));
   saveGameState(currentState);
   return currentState;
 }

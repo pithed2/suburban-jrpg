@@ -189,18 +189,28 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async defeat(message: string): Promise<void> {
+    // Knockout penalty (Dragon Warrior style): keep XP, items and quest
+    // progress, lose a share of Love Points (rounded up), wake up healed.
+    const penalty = balance.defeat;
+    const player = this.state.player;
+    const lovePointsLost = Math.min(player.cash, Math.ceil(player.cash * penalty.cashLossFraction));
+    player.cash -= lovePointsLost;
+    if (penalty.restoreHp) player.hp = player.maxHp;
+    if (penalty.restoreDadPoints) player.dadPoints = player.maxDadPoints;
+    saveGameState(this.state);
+
     await this.say([
       { speaker: "BATTLE", text: message },
       { speaker: "NARRATOR", text: "Everything goes white, then beige, then suspiciously recliner-shaped." },
       ...this.battleData.defeatLines,
+      {
+        speaker: "NARRATOR",
+        text: lovePointsLost > 0
+          ? `DAD LOVE -${lovePointsLost}. Half the Love Points are gone.`
+          : "No Love Points left to lose. Small mercies.",
+      },
     ]);
 
-    const penalty = balance.defeat;
-    const player = this.state.player;
-    if (penalty.restoreHp) player.hp = player.maxHp;
-    if (penalty.restoreDadPoints) player.dadPoints = player.maxDadPoints;
-    player.cash = Math.max(0, player.cash - penalty.cashLoss);
-    saveGameState(this.state);
     this.finish("defeat");
   }
 
