@@ -272,7 +272,6 @@ export class NeighborhoodScene extends Phaser.Scene {
     this.mover = new GridMover(this, dadChar, TILE, spawnCol, spawnRow);
 
     this.wifeChar = new CharacterSprite(this, WIFE_PX.x, WIFE_PX.y, WIFE_DEF);
-    this.wifeChar.setScale(0.5);
     this.wifeChar.face("down");
 
     this.npcTiles.add(`${WIFE_COL},${WIFE_ROW}`);

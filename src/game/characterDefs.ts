@@ -60,15 +60,6 @@ const SOLDIER  = sheet("chars-soldier",  4); // 03-soldier.png  —  8 armored t
 const SCOUT    = sheet("chars-scout",    4); // 04-scout.png    —  8 ranger/scout types
 const DEVOUT   = sheet("chars-devout",   4); // 05-devout.png   —  8 cleric types
 const CONJURER = sheet("chars-conjurer", 4); // 06-conjurer.png —  8 mage types
-const ACTORS_4: SheetConfig = {
-  key: "actors-4",
-  frameW: 32,
-  frameH: 48,
-  framesPerDir: 1,
-  rows: { down: 0, left: 0, right: 0, up: 0 },
-  fps: 1,
-  charsPerRow: 12,
-};
 
 // ── Character definitions ─────────────────────────────────────────────────────
 //
@@ -83,9 +74,19 @@ const ACTORS_4: SheetConfig = {
 //     row 0: [0] [1] [2] [3]
 //     row 1: [4] [5] [6] [7]
 
-// Main cast
-export const DAD_DEF:  CharacterDef = { id: "dad",  sheet: GENERIC,  charSlot: 0 };
-export const WIFE_DEF: CharacterDef = { id: "wife", sheet: ACTORS_4, charSlot: 4 };
+// Main cast: Andy's v1.4 walk sheets (public/assets-active/characters/v14/<id>_walk.png).
+// One character per 32x64 file, 16x16 frames, 2 frames per direction, rows down/left/right/up.
+function castSheet(file: string): SheetConfig {
+  return { ...sheet(`walk-${file}`, 1, 2), fps: 1000 / 180 };
+}
+
+export const DAD_DEF:       CharacterDef = { id: "dad",       sheet: castSheet("dad") };
+export const WIFE_DEF:      CharacterDef = { id: "wife",      sheet: castSheet("wife") };
+export const KID_DEF:       CharacterDef = { id: "kid",       sheet: castSheet("kid") };
+export const OKAFOR_DEF:    CharacterDef = { id: "okafor",    sheet: castSheet("mrs_okafor") };
+export const CLERK_DEF:     CharacterDef = { id: "clerk",     sheet: castSheet("frank") };
+export const DAVE_DEF:      CharacterDef = { id: "dave",      sheet: castSheet("dave") };
+export const DAVE_SON_DEF:  CharacterDef = { id: "dave-son",  sheet: castSheet("dave_teen_son") };
 
 // Generic NPCs — neighbors, bystanders
 export const NPC1_DEF: CharacterDef = { id: "npc1", sheet: GENERIC,  charSlot: 2 };

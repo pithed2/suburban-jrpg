@@ -15,6 +15,12 @@ const PORTRAIT_KEYS: Record<string, string> = {
   "WIFE": "portrait-wife",
   "NARRATOR": "portrait-narrator",
   "DAD'S BRAIN": "portrait-dads-brain",
+  "KID": "portrait-kid",
+  "MRS. OKAFOR": "portrait-okafor",
+  "CLERK": "portrait-clerk",
+  "DAVE": "portrait-dave",
+  "DAVE'S SON": "portrait-dave-son",
+  "MOM": "portrait-mom",
 };
 
 export class DialogueBox {
@@ -36,6 +42,7 @@ export class DialogueBox {
   constructor(scene: Phaser.Scene) {
     this.box = scene.add.rectangle(160, 150, 304, 50, 0x111827, 0.94)
       .setStrokeStyle(2, 0xf8fafc)
+      .setDepth(69)
       .setScrollFactor(0)
       .setVisible(false);
 
@@ -51,12 +58,12 @@ export class DialogueBox {
       .setVisible(false);
 
     this.portraitImage = scene.add.image(30, 150, "portrait-dad")
-      .setDisplaySize(34, 34)
+      .setDisplaySize(32, 32)
       .setDepth(70)
       .setScrollFactor(0)
       .setVisible(false);
 
-    this.portraitFrame = scene.add.rectangle(30, 150, 38, 38)
+    this.portraitFrame = scene.add.rectangle(30, 150, 36, 36)
       .setStrokeStyle(1, 0xf8fafc, 0.6)
       .setDepth(71)
       .setScrollFactor(0)

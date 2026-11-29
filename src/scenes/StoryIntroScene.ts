@@ -140,13 +140,9 @@ export class StoryIntroScene extends Phaser.Scene {
     // Clear title visuals by drawing over them with the dark background
     this.add.rectangle(160, 90, 320, 180, 0x050a0f);
 
-    // Atmospheric header stays visible during dialogue
-    addPixelText(this, 160, 8, "THE IN-LAWS ARE COMING", 6)
-      .setOrigin(0.5, 0)
-      .setTint(0xfacc15);
-
-    // Scene illustration — centered in the gap between header (y≈14) and dialogue box (y≈121)
-    this.add.image(160, 67, "intro-scene").setOrigin(0.5, 0.5);
+    // Living room (Andy's 144x192 portrait scene) at 1x. The canvas is 180 tall, so the
+    // top 12 px (ceiling trim) are cut and the dialogue box covers the rug at the bottom.
+    this.add.image(160, 180, "intro-scene").setOrigin(0.5, 1);
 
     const name = getGameState().player.name || "DAD";
     const lines = this.buildLines(name);
