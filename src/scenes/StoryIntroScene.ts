@@ -186,24 +186,26 @@ export class StoryIntroScene extends Phaser.Scene {
     return [
       {
         speaker: "NARRATOR",
-        text: "Saturday afternoon. A man of considerable dad energy inspects the backs of his eyelids. This is a medical necessity.",
+        text: "Saturday night. A man of considerable dad energy watches the game with his eyes closed. This is a medical necessity.",
       },
       { speaker: "WIFE", text: `${name}.` },
-      { speaker: "DAD", text: "[snort] — I was watching that." },
+      { speaker: "DAD", text: "[snort] I was watching that." },
       { speaker: "WIFE", text: "The dryer isn't drying clothes. Since Tuesday." },
       {
         speaker: "DAD'S BRAIN",
         text: "Four days. She waited four days to mention it. This is a political move.",
       },
+      { speaker: "DAD", text: "It's the fourth quarter. I'll look at it first thing tomorrow." },
       { speaker: "WIFE", text: "Also... I invited my parents to stay with us." },
       { speaker: "DAD", text: "..." },
       { speaker: "WIFE", text: "They'll be here in two weeks. The dryer, the basement, the garage. You know how my mother gets." },
       { speaker: "WIFE", text: "I'll make the good lasagna when they're here." },
-      { speaker: "DAD'S BRAIN", text: "We fight for the lasagna." },
+      { speaker: "DAD'S BRAIN", text: "We fight for the lasagna. Tomorrow. After the highlights." },
       {
         speaker: "NARRATOR",
         text: "Fourteen days. One dad. One impossible standard set by someone who does not live here.",
       },
+      { speaker: "NARRATOR", text: "The game goes to overtime. Dad goes to bed. Sunday morning arrives anyway." },
     ];
   }
 }
