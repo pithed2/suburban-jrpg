@@ -15,6 +15,7 @@
  */
 import Phaser from "phaser";
 import { DEFEAT_RESPAWN, getArea, type AreaDefinition } from "./content";
+import { allowDevCode } from "./devCode";
 import { installDevShortcuts } from "./devShortcuts";
 import { DialogueBox } from "./DialogueBox";
 import { matches } from "./engine/conditions";
@@ -119,6 +120,8 @@ export class FieldKit implements ScriptHost {
     this.dialogueBox = new DialogueBox(scene);
     if (this.options.statsPanel) this.stats = new PlayerStatsPanel(scene);
     this.menu = new GameMenu(scene, () => this.state);
+    // The dev code works in the field only while the M menu is open.
+    allowDevCode(scene, () => this.menu.isOpen());
 
     // Keys pressed during a battle must not leak into the field on resume.
     scene.events.on(Phaser.Scenes.Events.RESUME, () => scene.input.keyboard?.resetKeys());

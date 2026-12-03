@@ -8,6 +8,7 @@ import type { Condition } from "../src/game/engine/conditions";
 import { voiceLine, type Action, type LineSpec, type Rule } from "../src/game/engine/script";
 import { readFileSync } from "node:fs";
 import type { LootEntry } from "../src/game/engine/script";
+import { levelTable } from "../src/game/dragonWarriorMath";
 import { quests } from "../src/game/quests";
 
 /** Texture keys BootScene loads, read from its source. */
@@ -27,6 +28,7 @@ export function validateContent(): string[] {
   const questIds = new Set(quests.map((quest) => quest.id));
   const allSteps = new Set(quests.flatMap((quest) => quest.steps.map((step) => step.id)));
   const areaIds = new Set(areas.map((area) => area.id));
+  const chestIds = new Set(areas.flatMap((area) => (area.hotspots ?? []).flatMap((spot) => (spot.chest ? [spot.chest.id] : []))));
 
   const dup = (label: string, ids: string[]) => {
     const seen = new Set<string>();
@@ -150,6 +152,20 @@ export function validateContent(): string[] {
       const areaKeys = new Set(Object.keys(areas.find((area) => area.id === areaId)?.events ?? {}));
       checkRules(`quest ${quest.id} ${key}`, rules, areaKeys);
     }
+    const jump = quest.devJump;
+    if (jump?.start) {
+      const where = `quest ${quest.id} devJump.start`;
+      if (!levelTable.some((row) => row.level === jump.start!.level)) problems.push(`${where}: no balance.json level ${jump.start.level}`);
+      const kindOf = (id: string) => items.find((item) => item.id === id)?.kind;
+      if (jump.start.weapon && kindOf(jump.start.weapon) !== "weapon") problems.push(`${where}: ${jump.start.weapon} is not a weapon`);
+      if (jump.start.armor && kindOf(jump.start.armor) !== "armor") problems.push(`${where}: ${jump.start.armor} is not armor`);
+      (jump.start.inventory ?? []).forEach((id) => { if (!itemIds.has(id)) problems.push(`${where}: unknown item ${id}`); });
+      const ownSteps = new Set(quest.steps.map((step) => step.id));
+      [...(jump.start.completedSteps ?? []), ...(jump.start.step ? [jump.start.step] : [])]
+        .forEach((id) => { if (!ownSteps.has(id)) problems.push(`${where}: step ${id} is not in this quest`); });
+    }
+    (jump?.done?.items ?? []).forEach((id) => { if (!itemIds.has(id)) problems.push(`quest ${quest.id} devJump.done: unknown item ${id}`); });
+    (jump?.done?.openChests ?? []).forEach((id) => { if (!chestIds.has(id)) problems.push(`quest ${quest.id} devJump.done: unknown chest ${id}`); });
     quest.defeat?.hints?.forEach((hint) => checkCondition(`quest ${quest.id} defeat hint`, hint.when));
     if (quest.defeat) checkLines(`quest ${quest.id} defeat`, quest.defeat.lines);
   }

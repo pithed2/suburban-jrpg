@@ -32,6 +32,8 @@ body {
 }
 
 canvas {
+  /* Swipes go to the game (dev code, touch controls), not to page scroll. */
+  touch-action: none;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }

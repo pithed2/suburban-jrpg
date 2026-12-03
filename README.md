@@ -49,7 +49,8 @@ Dragon Warrior bones. Modern Family comedy. One Dad. Fourteen days. One impossib
 | Shift+D | Dev: reset to first quest |
 | Shift+C | Dev: clear save, restart from name entry |
 | Shift+E | Dev: toggle random encounters |
-| Shift+1 / 2 / 3 | Dev: jump to the start of quest 1 / 2 / 3 with matching level, gear and flags |
+| Shift+1 to 9 | Dev: jump to the start of quest N with earlier quests done (also `?quest=N` in the URL) |
+| Up Up Down Down Left Right Left Right B A | Dev menu. Phone: the same swipes, then two taps. Works on the title, the opening and name entry, or in the field with the M menu open |
 
 ---
 

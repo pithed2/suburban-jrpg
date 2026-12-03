@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { generatePlaceholders } from "../game/characterDefs";
 import { logger } from "../game/logger";
-import { getGameState, loadSavedGameState, resetGameState } from "../game/session";
+import { getGameState, jumpToQuestGameState, loadSavedGameState, resetGameState } from "../game/session";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -323,6 +323,11 @@ export class BootScene extends Phaser.Scene {
     generatePlaceholders(this);
 
     loadSavedGameState() ?? resetGameState();
+    // Dev: ?quest=N starts quest N with earlier quests done (same as Shift+N).
+    const jumpTo = Number(new URLSearchParams(window.location.search).get("quest"));
+    if (jumpTo >= 1 && jumpToQuestGameState(jumpTo)) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
     // New game: name entry, then the intro. A save past the intro continues in the house.
     const saved = getGameState();
     const pastIntro = saved.flags.talkedToWife || saved.quest.completedStepIds.includes("talk-to-wife") || saved.completedQuestIds.length > 0;

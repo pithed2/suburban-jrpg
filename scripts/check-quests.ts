@@ -9,6 +9,8 @@ import { enemies, items } from "../src/game/content";
 import type { Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
 import { quests, repairQuestProgress } from "../src/game/quests";
+import { CodeMatcher, gestureToken, KEYBOARD_CODE, TOUCH_CODE, type CodeToken } from "../src/game/devCode";
+import { applyQuestsDone, buildQuestJumpState, jumpableQuestNumbers } from "../src/game/devJump";
 import { createInitialGameState, type GameState } from "../src/game/state";
 import { checkMaps } from "./check-maps";
 import { validateContent } from "./validate-data";
@@ -54,6 +56,10 @@ async function at(areaId: string, key: string): Promise<FakeHost> {
   return host;
 }
 
+/** State when each quest starts in the walkthrough, keyed by quest number. */
+const snapshots = new Map<number, GameState>();
+const snap = (questNumber: number) => snapshots.set(questNumber, structuredClone(state));
+
 const said = (text: string) => host.lines.some((line) => line.text.includes(text));
 const step = () => state.quest.activeStepId;
 
@@ -84,6 +90,7 @@ async function main(): Promise<void> {
   state.flags.talkedToWife = true;
   state.quest.completedStepIds.push("talk-to-wife");
   state.quest.activeStepId = "inspect-dryer";
+  snap(1);
 
   await at("house", "dryer");
   check("dryer inspect sets step defeat-heating-coil", step() === "defeat-heating-coil" && state.flags.inspectedDryer);
@@ -141,6 +148,7 @@ async function main(): Promise<void> {
   check("wife finishes quest 1", state.flags.dryerFixed && state.completedQuestIds.includes("fix-dryer"));
   check("quest 2 starts at visit-home-depot", state.quest.questId === "fix-bathroom" && step() === "visit-home-depot");
   check("talk-to-wife-bathroom is complete", state.quest.completedStepIds.includes("talk-to-wife-bathroom"));
+  snap(2);
 
   console.log("Quest 2: Unclog the Bathroom");
   await at("house", "wife");
@@ -172,6 +180,7 @@ async function main(): Promise<void> {
   await at("house", "wife");
   check("wife finishes quest 2", state.flags.bathroomFixed && state.completedQuestIds.includes("fix-bathroom"));
   check("quest 3 starts at inspect-lawn after quest 2", state.quest.questId === "reclaim-lawn" && step() === "inspect-lawn" && said("walk around the property"));
+  snap(3);
 
   console.log("Quest 3: Reclaim the Lawn");
   await at("house", "backdoor");
@@ -227,6 +236,7 @@ async function main(): Promise<void> {
 
   await at("house", "wife");
   check("wife finishes quest 3", state.flags.lawnFixed && state.completedQuestIds.includes("reclaim-lawn"));
+  snap(4);
   await at("house", "wife");
   check("wife after quest 3 just checks in", said("socks"));
 
@@ -261,8 +271,80 @@ async function main(): Promise<void> {
   await at("homedepot", "buy:plumbing-snake");
   check("snake also counts as a plunger (original behavior)", state.flags.ownsPlunger && step() === "inspect-toilet");
 
+  checkDevJump();
+  checkDevCode();
+
   console.log(failures === 0 ? "\nAll checks passed." : `\n${failures} check(s) failed.`);
   process.exitCode = failures === 0 ? 0 : 1;
+}
+
+/**
+ * The dev quest jump must match the real walkthrough at the start of each
+ * quest: same story flags, quest progress, key items and event chests.
+ * Quest N+1 (not built yet) checks quest N's "done" block alone.
+ */
+function checkDevJump(): void {
+  console.log("Dev quest jump");
+  const trueFlags = (s: GameState) => Object.keys(s.flags).filter((flag) => s.flags[flag] && !flag.startsWith("dev")).sort();
+  const keyItems = (s: GameState) => s.player.inventory.filter((id) => items.find((item) => item.id === id)?.kind === "key").sort();
+  const eventChests = new Set(areas.flatMap((area) => (area.hotspots ?? []).filter((spot) => spot.chest && !spot.chest.loot).map((spot) => spot.chest!.id)));
+  const diff = (want: string[], got: string[]) => {
+    const missing = want.filter((id) => !got.includes(id));
+    const extra = got.filter((id) => !want.includes(id));
+    return missing.length + extra.length === 0 ? "" : `missing [${missing.join(", ")}] extra [${extra.join(", ")}]`;
+  };
+
+  check(`quests 1-${quests.length} all have devJump.start`, jumpableQuestNumbers().length === quests.length, `only ${jumpableQuestNumbers().join(", ")}`);
+
+  for (const [questNumber, real] of snapshots) {
+    const label = questNumber <= quests.length ? `jump to quest ${questNumber}` : `quests 1-${questNumber - 1} done`;
+    let jumped: GameState | undefined;
+    if (questNumber <= quests.length) {
+      jumped = buildQuestJumpState(questNumber);
+    } else {
+      jumped = createInitialGameState();
+      applyQuestsDone(jumped, questNumber - 1);
+    }
+    if (!jumped) {
+      check(`${label}: builds`, false);
+      continue;
+    }
+    // "seen*" flags only stop intros from replaying. The walkthrough skips
+    // some intros, so a jump may set more of them than it did.
+    const flagDiff = diff(trueFlags(real), trueFlags(jumped).filter((flag) => !flag.startsWith("seen") || real.flags[flag]));
+    check(`${label}: story flags match the walkthrough`, !flagDiff, flagDiff);
+    check(`${label}: completed quests match`, !diff(real.completedQuestIds, jumped.completedQuestIds), diff(real.completedQuestIds, jumped.completedQuestIds));
+    const itemDiff = diff(keyItems(real), keyItems(jumped));
+    check(`${label}: key items match`, !itemDiff, itemDiff);
+    const missingChests = real.openedChestIds.filter((id) => eventChests.has(id) && !jumped!.openedChestIds.includes(id));
+    check(`${label}: event chests the walkthrough opened are open`, missingChests.length === 0, missingChests.join(", "));
+    if (questNumber <= quests.length) {
+      check(`${label}: quest progress matches`, JSON.stringify(real.quest) === JSON.stringify(jumped.quest), `${JSON.stringify(real.quest)} vs ${JSON.stringify(jumped.quest)}`);
+      check(`${label}: stats match the level row`, jumped.player.hp === jumped.player.maxHp && jumped.player.dadPoints === jumped.player.maxDadPoints);
+    }
+  }
+
+  const keep = createInitialGameState();
+  keep.flags.devRandomEncountersDisabled = true;
+  check("jump keeps the no-randoms toggle", buildQuestJumpState(2, "DAD", keep)?.flags.devRandomEncountersDisabled === true);
+  check("jump to a quest with no data returns nothing", buildQuestJumpState(quests.length + 1) === undefined);
+}
+
+/** The dev menu code: exact sequence, time window, gestures. */
+function checkDevCode(): void {
+  console.log("Dev menu code");
+  const feed = (code: CodeToken[], tokens: CodeToken[], gap = 200) => {
+    const matcher = new CodeMatcher(code);
+    return tokens.some((token, index) => matcher.push(token, index * gap));
+  };
+  check("Konami code opens", feed(KEYBOARD_CODE, KEYBOARD_CODE));
+  check("touch code opens", feed(TOUCH_CODE, TOUCH_CODE));
+  check("extra Up before the code still opens", feed(KEYBOARD_CODE, ["U", ...KEYBOARD_CODE]));
+  check("wrong order does not open", !feed(KEYBOARD_CODE, ["U", "D", "U", "D", "L", "R", "L", "R", "B", "A"]));
+  check("too slow (3 s between inputs) does not open", !feed(KEYBOARD_CODE, KEYBOARD_CODE, 3000));
+  check("walking the pattern without B A does not open", !feed(KEYBOARD_CODE, KEYBOARD_CODE.slice(0, 8)));
+  check("swipe up, swipe right, tap", gestureToken(0, -60, 200) === "U" && gestureToken(60, 5, 200) === "R" && gestureToken(2, 3, 100) === "T");
+  check("diagonal, slow drag and long press are ignored", gestureToken(50, 45, 200) === null && gestureToken(0, 80, 2000) === null && gestureToken(0, 0, 900) === null);
 }
 
 // Keep the type imports honest.

@@ -39,7 +39,10 @@ function send(type: "keydown" | "keyup", id: string): void {
   const event = new KeyboardEvent(type, { key: spec.key, code: spec.code, bubbles: true, cancelable: true });
   Object.defineProperty(event, "keyCode", { get: () => spec.keyCode });
   Object.defineProperty(event, "which", { get: () => spec.keyCode });
-  window.dispatchEvent(event);
+  // Dispatch on document, like a real key press, so the event passes window
+  // in the capture phase first. The dev code (devCode.ts) relies on that to
+  // keep its last two presses away from the game.
+  document.dispatchEvent(event);
 }
 
 function press(id: string): void {

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
+import { allowDevCode } from "../game/devCode";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { music } from "../game/music/MusicDirector";
 import { GridMover } from "../game/GridMover";
@@ -215,6 +216,7 @@ export class TileRoomScene extends Phaser.Scene {
     this.placePlayer();
     this.createUi();
     this.menu = new GameMenu(this, () => this.state);
+    allowDevCode(this, () => this.menu.isOpen());
 
     setFieldBounds(this.cameras.main, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);

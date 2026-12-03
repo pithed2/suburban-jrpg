@@ -211,4 +211,33 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 ## Dev shortcuts
 
 - Shift+D: start quest 1 fresh. Shift+C: clear the save. Shift+E: toggle random encounters.
+- Shift+1 to Shift+9: start quest N with quests 1 to N-1 done. The game keeps the player name and the Shift+E setting. The jump replaces the save.
+- `?quest=N` in the URL does the same jump at boot. Use it on a phone.
+- Dev menu: on a keyboard, type Up Up Down Down Left Right Left Right B A. On a phone, swipe up, up, down, down, left, right, left, right, then tap two times. Each input must come within 2.5 seconds of the one before. The code works only on the name entry screen, the title card, the opening monologue, and in the field while the M menu is open. The menu has the quest jump, the random fight toggle, a full heal, level up, +200 Love Points, 3 of each consumable, and clear save. Quest jump and clear save need a second press. Code: `src/game/devCode.ts`, `src/scenes/DevMenuScene.ts`.
+
+### Quest jump data
+
+Each quest file has a `devJump` block. A new quest must add one. `npm run check` compares each jump with the headless walkthrough and fails when they do not match.
+
+```json
+"devJump": {
+  "start": {
+    "level": 8,
+    "weapon": "plunger-of-the-gods",
+    "armor": "tool-belt",
+    "inventory": ["cold-coffee"],
+    "cash": 60,
+    "completedSteps": ["talk-to-wife-lawn"],
+    "step": "inspect-lawn"
+  },
+  "done": {
+    "flags": { "moleKingDefeated": true, "lawnFixed": true },
+    "openChests": [],
+    "items": ["castor-oil-pellets"]
+  }
+}
+```
+
+- `start`: the loadout when a jump starts this quest. Use the level and gear of a player who just finished the quest before. Stats, HP, DP and XP come from the `balance.json` level row. `step` and `completedSteps` must match what the previous quest's ending sets. `flags` is for flags that the quest's own opening sets.
+- `done`: what this quest leaves after the player finishes it. A jump to a later quest applies it. Put all the story flags here, also the side quest flags. Put event chests in `openChests`. Do not put loot chests there. Put key items and found gear that the player keeps in `items`.
 - In `npm run dev`, `window.__game` is the Phaser game and `window.__music` is the music director.

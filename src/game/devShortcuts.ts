@@ -2,11 +2,10 @@ import Phaser from "phaser";
 import {
   clearSavedGameState,
   getGameState,
+  jumpToQuestGameState,
   saveGameState,
   startFirstQuestGameState,
-  startQuestGameState,
 } from "./session";
-import { devQuestJumpCount } from "./devQuestJump";
 
 export function installDevShortcuts(scene: Phaser.Scene): void {
   const keyboard = scene.input.keyboard;
@@ -28,23 +27,28 @@ export function installDevShortcuts(scene: Phaser.Scene): void {
       return;
     }
 
+    // Shift+1 to Shift+9: jump to the start of that quest with earlier quests done.
+    const digit = /^Digit([1-9])$/.exec(event.code);
+    if (digit) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const questNumber = Number(digit[1]);
+      if (jumpToQuestGameState(questNumber)) {
+        // eslint-disable-next-line no-console
+        console.info(`Dev shortcut: jumped to quest ${questNumber}`);
+        scene.scene.start("NeighborhoodScene");
+      } else {
+        // eslint-disable-next-line no-console
+        console.info(`Dev shortcut: quest ${questNumber} has no devJump data`);
+      }
+      return;
+    }
+
     if (event.code === "KeyC") {
       event.preventDefault();
       event.stopImmediatePropagation();
       clearSavedGameState();
       scene.scene.start("NameEntryScene");
-      return;
-    }
-
-    // Shift+1, Shift+2, Shift+3: jump to the start of quest N with matching level, gear and flags.
-    const questDigit = event.code.startsWith("Digit") ? Number(event.code.slice(5)) : 0;
-    if (questDigit >= 1 && questDigit <= devQuestJumpCount) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      startQuestGameState(questDigit, getGameState().player.name || "DAD");
-      // eslint-disable-next-line no-console
-      console.info(`Dev shortcut: jumped to quest ${questDigit}`);
-      scene.scene.start("NeighborhoodScene");
       return;
     }
 
