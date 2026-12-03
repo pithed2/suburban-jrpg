@@ -103,7 +103,7 @@ The neighbor across the fence, Mrs. Okafor, lost her cat Biscuit in the tunnels.
 ### New gear and items
 
 - Weapon: **Flat-Edge Spade** (power 16, price 200, shed or Dome Hepot garden aisle).
-- Armor: **Grass-Stained Sneakers** (defense 7, price 160). See caveat C1 about armor.
+- Armor: **Bew Nalance Sneakers** (built as defense 6, price 180; renamed from Grass-Stained Sneakers). See caveat C1 about armor.
 - Consumable: **Bug Spray** (repel: no random fights for N steps). Classic NES repel item. Needs code.
 - Dad Skill: **Google It** at LV 9. Shows the enemy weakness line. Needs code (new skill kind) or make it a damage skill for now.
 

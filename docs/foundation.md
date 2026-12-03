@@ -303,7 +303,7 @@ Examples:
 ### Armor
 
 - Cargo Shorts
-- Grass-Stained Sneakers
+- Bew Nalance Sneakers (was Grass-Stained Sneakers)
 - Good Hoodie
 - Reading Glasses of Precision
 
