@@ -39,11 +39,12 @@ export type LineSpec =
   | { speaker: string; text?: string; voice?: string }
   | { narrate: string; speaker?: string };
 
-/** One row of a loot table. Give either cash [min, max] or an item id. */
+/** One row of a loot table. Give cash [min, max], an item id, or several items. */
 export interface LootEntry {
   weight: number;
   cash?: [number, number];
   item?: string;
+  items?: string[];
 }
 
 export type Action =
@@ -314,10 +315,11 @@ export function rollLoot(state: GameState, table: LootEntry[]): DialogueLine {
   let roll = random() * total;
   const entry = table.find((candidate) => (roll -= candidate.weight) <= 0) ?? table[table.length - 1];
 
-  if (entry.item) {
-    state.player.inventory.push(entry.item);
-    const name = items.find((item) => item.id === entry.item)?.name ?? entry.item;
-    return { speaker: "SYSTEM", text: `YOU FOUND ${name.toUpperCase()}!` };
+  const found = entry.items ?? (entry.item ? [entry.item] : []);
+  if (found.length > 0) {
+    state.player.inventory.push(...found);
+    const names = found.map((id) => (items.find((item) => item.id === id)?.name ?? id).toUpperCase());
+    return { speaker: "SYSTEM", text: `YOU FOUND ${names.join(" AND ")}!` };
   }
 
   const [min, max] = entry.cash ?? [1, 1];
