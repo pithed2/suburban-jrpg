@@ -4,7 +4,7 @@ import { levelTable } from "../src/game/dragonWarriorMath";
 import { seeded, setRandomSource } from "../src/game/engine/rng";
 import { createInitialGameState } from "../src/game/state";
 setRandomSource(seeded(7));
-for (const [armor, oil] of [["grass-stained-sneakers", true], ["grass-stained-sneakers", false], ["tool-belt", true], ["tool-belt", false]] as const) {
+for (const [armor, oil] of [["steel-toe-boots", true], ["steel-toe-boots", false], ["grass-stained-sneakers", true], ["grass-stained-sneakers", false], ["tool-belt", true], ["tool-belt", false]] as const) {
   const hist: Record<number, number> = {};
   for (let i = 0; i < 20000; i++) {
     const s = createInitialGameState(); const r = levelTable[9];
