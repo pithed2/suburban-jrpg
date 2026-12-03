@@ -404,7 +404,7 @@
             "open": "garage:toolbox"
           },
           {
-            "equip": "adjustable-wrench"
+            "give": "adjustable-wrench"
           },
           {
             "complete": "find-wrench"
@@ -424,6 +424,10 @@
               [
                 "SYSTEM",
                 "The Dad found ADJUSTABLE WRENCH! Kick-ass immediately improves."
+              ],
+              [
+                "SYSTEM",
+                "It is in the bag, not in Dad's hand. {menu} > EQUIP to wield it."
               ],
               {
                 "speaker": "DAD'S BRAIN",
@@ -724,37 +728,11 @@
             ]
           },
           {
-            "if": {
-              "any": [
-                {
-                  "equipped": [
-                    "dads-cardigan"
-                  ]
-                }
+            "say": [
+              [
+                "SYSTEM",
+                "Into the bag. {menu} > EQUIP to compare and put them on."
               ]
-            },
-            "then": [
-              {
-                "equip": "garden-gloves"
-              },
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Dad puts on the Garden Gloves. Upgrade."
-                  ]
-                ]
-              }
-            ],
-            "else": [
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Dad already has better. It goes in the bag."
-                  ]
-                ]
-              }
             ]
           }
         ]

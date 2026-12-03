@@ -1,4 +1,5 @@
 import { buildQuestJumpState } from "./devJump";
+import { normalizeGear } from "./gear";
 import { repairQuestProgress } from "./quests";
 import { createInitialGameState, type GameState } from "./state";
 
@@ -43,6 +44,7 @@ export function jumpToQuestGameState(questNumber: number): boolean {
   const next = buildQuestJumpState(questNumber, currentState.player.name || "DAD", currentState);
   if (!next) return false;
   currentState = next;
+  normalizeGear(currentState);
   saveGameState(currentState);
   return true;
 }
@@ -85,6 +87,8 @@ function normalizeGameState(state: GameState): GameState {
   if (state.player.equipment.weaponId === "percussive-maintenance") {
     state.player.equipment.weaponId = "two-hands";
   }
+
+  normalizeGear(state);
 
   if (!state.flags.basementFirstAidOpened) {
     state.player.inventory = state.player.inventory.filter((itemId) => itemId !== "ibuprofen");

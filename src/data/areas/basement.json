@@ -968,52 +968,11 @@
             ]
           },
           {
-            "if": {
-              "any": [
-                {
-                  "equipped": [
-                    "two-hands"
-                  ]
-                },
-                {
-                  "equipped": [
-                    "percussive-maintenance"
-                  ]
-                },
-                {
-                  "equipped": [
-                    "adjustable-wrench"
-                  ]
-                },
-                {
-                  "equipped": [
-                    "plumbing-snake"
-                  ]
-                }
+            "say": [
+              [
+                "SYSTEM",
+                "Into the bag. {menu} > EQUIP to compare and wield it."
               ]
-            },
-            "then": [
-              {
-                "equip": "rubber-mallet"
-              },
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Dad puts on the Rubber Mallet. Upgrade."
-                  ]
-                ]
-              }
-            ],
-            "else": [
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Dad already has better. It goes in the bag."
-                  ]
-                ]
-              }
             ]
           }
         ]

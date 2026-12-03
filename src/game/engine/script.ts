@@ -12,7 +12,9 @@
 import { DEFEAT_RESPAWN, dialogue, getArea, items } from "../content";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../dadVoice";
 import { applyExperienceAndLevelUps, getNextLevelXp } from "../dragonWarriorMath";
+import { equipGear, ownsGear } from "../gear";
 import { getQuest } from "../quests";
+import { KEY } from "../screen";
 import { completeQuestStep, setActiveQuestStep, type GameState } from "../state";
 import { clearStatuses } from "../status";
 import { matches, type Condition } from "./conditions";
@@ -60,6 +62,7 @@ export type Action =
   | { loot: LootEntry[] }
   | { heal: "hp" | "all" }
   | { checkIn: true }
+  | { shed: true }
   | { hud: string | null }
   | { battle: string; victory?: Action[]; defeat?: Action[]; escape?: Action[] }
   | { goto: string; spawn?: string }
@@ -104,6 +107,8 @@ export interface ScriptHost {
   /** Leave the scene. The script stops after this. */
   goto(scene: string, spawn?: string): void;
   setHud(prefix: string | null): void;
+  /** Open the Shed (store and swap gear). Resolves when Dad closes it. */
+  openShed(): Promise<void>;
   /** State changed: redraw sprites and HUD. */
   refresh(): void;
   save(): void;
@@ -125,7 +130,8 @@ export function hasEvent(state: GameState, areaId: string, key: string): boolean
 }
 
 export class ScriptRunner {
-  private vars: Record<string, string> = { levelUp: "" };
+  /** {menu} is the menu button name, so hints match keyboard or touch. */
+  private vars: Record<string, string> = { levelUp: "", menu: KEY.menu };
 
   constructor(private readonly host: ScriptHost) {}
 
@@ -239,6 +245,11 @@ export class ScriptRunner {
       if (action.heal === "all") state.player.dadPoints = state.player.maxDadPoints;
       return;
     }
+    if ("shed" in action) {
+      await host.openShed();
+      host.refresh();
+      return;
+    }
     if ("checkIn" in action) {
       await host.say(wifeCheckIn(state));
       host.save();
@@ -324,15 +335,13 @@ export function lootChestRules(chest: NonNullable<HotspotDefinition["chest"]>): 
   ];
 }
 
+/**
+ * Gives (if needed) and equips. Content does not use this any more, because
+ * Dad equips gear himself; dev tools and old data can still call it.
+ */
 export function equipItem(state: GameState, itemId: string): void {
-  if (!state.player.inventory.includes(itemId)) state.player.inventory.push(itemId);
-  const kind = itemKind(itemId);
-  if (kind === "weapon") state.player.equipment.weaponId = itemId;
-  if (kind === "armor") state.player.equipment.armorId = itemId;
-}
-
-function itemKind(itemId: string): string | undefined {
-  return items.find((item) => item.id === itemId)?.kind;
+  if (!ownsGear(state, itemId)) state.player.inventory.push(itemId);
+  equipGear(state, itemId, true);
 }
 
 export function expandLines(specs: LineSpec[], state: GameState, vars: Record<string, string> = {}): DialogueLine[] {

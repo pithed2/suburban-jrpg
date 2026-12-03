@@ -7,6 +7,7 @@
     "scene": "NeighborhoodScene",
     "spawn": "backyard"
   },
+  "home": true,
   "backdrop": "#1f4d1a",
   "randomEncounters": {
     "enabled": true,
@@ -290,6 +291,9 @@
                 ]
               }
             ]
+          },
+          {
+            "shed": true
           }
         ]
       }

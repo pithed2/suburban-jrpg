@@ -12,6 +12,7 @@ import { quests, repairQuestProgress } from "../src/game/quests";
 import { CodeMatcher, gestureToken, KEYBOARD_CODE, TOUCH_CODE, type CodeToken } from "../src/game/devCode";
 import { applyQuestsDone, buildQuestJumpState, jumpableQuestNumbers } from "../src/game/devJump";
 import { createInitialGameState, type GameState } from "../src/game/state";
+import { carriedGear, describeGear, equipGear, gearSpecials, normalizeGear, ownsGear, stashSpareGear } from "../src/game/gear";
 import { checkMaps } from "./check-maps";
 import { validateContent } from "./validate-data";
 
@@ -31,12 +32,14 @@ class FakeHost implements ScriptHost {
   battles: string[] = [];
   gotos: string[] = [];
   hud: string | null = null;
+  shedVisits = 0;
   nextOutcome: BattleOutcome = "victory";
   constructor(readonly state: GameState) {}
   async say(lines: DialogueLine[]): Promise<void> { this.lines.push(...lines); }
   async battle(enemyId: string): Promise<BattleOutcome> { this.battles.push(enemyId); return this.nextOutcome; }
   goto(scene: string, spawn?: string): void { this.gotos.push(spawn ? `${scene}:${spawn}` : scene); }
   setHud(prefix: string | null): void { this.hud = prefix; }
+  async openShed(): Promise<void> { this.shedVisits += 1; stashSpareGear(this.state); }
   refresh(): void {}
   save(): void {}
 }
@@ -102,7 +105,9 @@ async function main(): Promise<void> {
   await at("garage", "enter");
   check("garage intro plays before wrench", said("quiet hostility"));
   await at("garage", "toolbox");
-  check("toolbox gives and equips wrench", state.flags.foundWrench && state.player.equipment.weaponId === "adjustable-wrench");
+  check("toolbox gives the wrench but does not equip it", state.flags.foundWrench && state.player.inventory.includes("adjustable-wrench") && state.player.equipment.weaponId === "two-hands");
+  check("toolbox says how to equip", said("EQUIP"));
+  check("Dad equips the wrench himself", equipGear(state, "adjustable-wrench") && state.player.equipment.weaponId === "adjustable-wrench");
   check("toolbox sets step flip-breaker", step() === "flip-breaker");
   await at("garage", "toolbox");
   check("toolbox second time is empty", said("toolbox is empty"));
@@ -121,7 +126,9 @@ async function main(): Promise<void> {
   await at("garage", "chest:workshop");
   check("loot chest second time is empty", said("Empty."));
   await at("garage", "chest:gloves");
-  check("gloves chest gives and equips over the cardigan", said("YOU FOUND GARDEN GLOVES!") && state.player.equipment.armorId === "garden-gloves");
+  check("gloves chest gives the gloves, cardigan stays on", said("YOU FOUND GARDEN GLOVES!") && state.player.inventory.includes("garden-gloves") && state.player.equipment.armorId === "dads-cardigan");
+  equipGear(state, "garden-gloves");
+  check("swapping armor keeps the cardigan in the bag", state.player.equipment.armorId === "garden-gloves" && state.player.inventory.includes("dads-cardigan"));
 
   host.nextOutcome = "defeat";
   await at("basement", "coil");
@@ -260,6 +267,43 @@ async function main(): Promise<void> {
     Object.assign(state, createInitialGameState());
     await at("house", "backdoor");
     check("back door is shut during quest 1", host.gotos.length === 0 && said("future Dad"));
+  }
+
+  console.log("Gear: manual equip, the Shed, stat info");
+  {
+    const g = createInitialGameState();
+    g.player.inventory.push("adjustable-wrench", "rubber-mallet", "garden-gloves", "ibuprofen");
+    check("new game: cardigan in the bag and on", g.player.inventory.includes("dads-cardigan") && g.player.equipment.armorId === "dads-cardigan");
+    check("carried gear lists Two Hands, weapons first", carriedGear(g)[0].kind === "weapon" && carriedGear(g).some((item) => item.id === "two-hands"));
+    check("cannot equip what Dad does not have", !equipGear(g, "plunger-of-the-gods"));
+    equipGear(g, "rubber-mallet");
+    const moved = stashSpareGear(g).map((item) => item.id).sort().join(",");
+    check("home: spare gear goes to the Shed", moved === "adjustable-wrench,garden-gloves", moved);
+    check("home: worn gear and consumables stay", g.player.inventory.includes("rubber-mallet") && g.player.inventory.includes("ibuprofen") && !g.player.inventory.includes("adjustable-wrench"));
+    check("shed gear is still owned (shop says OWNED)", ownsGear(g, "adjustable-wrench"));
+    check("Equip page cannot reach Shed gear", !equipGear(g, "adjustable-wrench"));
+    check("Shed swap: wrench on, mallet into the Shed", equipGear(g, "adjustable-wrench", true) && g.player.equipment.weaponId === "adjustable-wrench" && g.player.shed.includes("rubber-mallet") && !g.player.inventory.includes("rubber-mallet"));
+    check("Two Hands never go in the Shed", equipGear(g, "two-hands", true) && !g.player.shed.includes("two-hands") && g.player.shed.includes("adjustable-wrench"));
+    check("stat line shows the change", describeGear(g, "rubber-mallet").startsWith(`ATK ${g.player.strength + 2}>${g.player.strength + 9} +7`), describeGear(g, "rubber-mallet"));
+    check("worn gear says ON", describeGear(g, "two-hands").includes("(ON)"));
+    check("wrench is GOOD VS the Heating Coil", gearSpecials("adjustable-wrench").some((line) => line.includes("GOOD VS") && line.includes("Heating Coil")), gearSpecials("adjustable-wrench").join(" | "));
+    check("plunger is GOOD VS the toilet", gearSpecials("plunger-of-the-gods").some((line) => line.includes("GOOD VS") && /toilet/i.test(line)), gearSpecials("plunger-of-the-gods").join(" | "));
+    check("Two Hands are BAD VS the Mole King", gearSpecials("two-hands").some((line) => line.includes("BAD VS") && /mole king/i.test(line)), gearSpecials("two-hands").join(" | "));
+
+    const old = createInitialGameState();
+    old.player.inventory = ["adjustable-wrench", "garden-gloves", "adjustable-wrench"];
+    old.player.equipment = { weaponId: "adjustable-wrench", armorId: "garden-gloves" };
+    delete (old.player as Partial<typeof old.player>).shed;
+    normalizeGear(old);
+    check("old save: Shed created, lost cardigan returned, duplicates dropped", old.player.shed.includes("dads-cardigan") && old.player.inventory.filter((id) => id === "adjustable-wrench").length === 1);
+
+    host.shedVisits = 0;
+    const saveState = { ...state.player };
+    Object.assign(state.player, { inventory: ["adjustable-wrench", "rubber-mallet"], equipment: { weaponId: "rubber-mallet", armorId: "dads-cardigan" }, shed: [] });
+    state.completedQuestIds = [];
+    await at("house", "backdoor");
+    check("back door before quest 3: rest and the Shed", host.shedVisits === 1 && said("problem for future Dad") && state.player.shed.includes("adjustable-wrench"));
+    Object.assign(state.player, saveState);
   }
 
   console.log("Quest 2 alternate order: store before toilet");

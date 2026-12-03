@@ -6,6 +6,7 @@
   "returnTo": {
     "scene": "NeighborhoodScene"
   },
+  "home": true,
   "hotspots": [
     {
       "id": "wife",
@@ -170,8 +171,22 @@
               [
                 "NARRATOR",
                 "The back door. The backyard is a problem for future Dad."
+              ],
+              [
+                "NARRATOR",
+                "The shed is right there, though. Dad sits in the lawn chair for four minutes."
+              ],
+              [
+                "SYSTEM",
+                "Dad's HP and DP are restored."
               ]
             ]
+          },
+          {
+            "heal": "all"
+          },
+          {
+            "shed": true
           }
         ]
       }

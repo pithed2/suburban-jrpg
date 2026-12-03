@@ -3,7 +3,7 @@ import { KEY, SCREEN, setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, CLERK_DEF } from "../game/characterDefs";
 import { getArea, items } from "../game/content";
-import { equipItem } from "../game/engine/script";
+import { describeGear, equipGear, isGear, ownsGear } from "../game/gear";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { STORE } from "../game/storeTiles";
@@ -87,6 +87,10 @@ export class HardwareStoreScene extends Phaser.Scene {
   private shopHintText!: Phaser.GameObjects.BitmapText;
   private shopBalanceText!: Phaser.GameObjects.BitmapText;
   private shopSelected = 0;
+  /** Gear just bought: A puts it on, anything else keeps it in the bag. */
+  private pendingEquip?: string;
+  /** Showing the Dome Hepot app (reviews and a side-by-side) instead of the blurb. */
+  private appView = false;
   private readonly blocked = new Set<string>();
 
   constructor() {
@@ -214,6 +218,8 @@ export class HardwareStoreScene extends Phaser.Scene {
   private openShop(): void {
     this.shopOpen = true;
     this.shopSelected = 0;
+    this.pendingEquip = undefined;
+    this.appView = false;
     this.setShopVisible(true);
     this.renderShop();
   }
@@ -236,6 +242,11 @@ export class HardwareStoreScene extends Phaser.Scene {
   }
 
   private handleShopInput(): void {
+    if (this.pendingEquip) {
+      this.handleEquipPrompt();
+      if (!this.pendingEquip) setPixelText(this.shopHintText, `${KEY.confirm} BUY ${KEY.cancel} CLOSE <> APP`);
+      return;
+    }
     if (Phaser.Input.Keyboard.JustDown(this.escapeKey)) {
       this.closeShop();
       return;
@@ -248,12 +259,38 @@ export class HardwareStoreScene extends Phaser.Scene {
       this.shopSelected = Phaser.Math.Wrap(this.shopSelected + 1, 0, SHOP_ITEMS.length + 1);
       this.renderShop();
     }
+    if (Phaser.Input.Keyboard.JustDown(this.kit.cursors.left) || Phaser.Input.Keyboard.JustDown(this.kit.cursors.right)) {
+      this.appView = !this.appView;
+      this.renderShop();
+    }
     if (Phaser.Input.Keyboard.JustDown(this.kit.interactKey)) {
       if (this.shopSelected === SHOP_ITEMS.length) {
         this.closeShop();
         return;
       }
       this.buyItem(SHOP_ITEMS[this.shopSelected]);
+    }
+  }
+
+  /** After buying gear: A equips it now, B keeps it in the bag. */
+  private handleEquipPrompt(): void {
+    const itemId = this.pendingEquip!;
+    const item = items.find((i) => i.id === itemId);
+    if (Phaser.Input.Keyboard.JustDown(this.kit.interactKey)) {
+      equipGear(this.kit.state, itemId);
+      this.kit.save();
+      this.pendingEquip = undefined;
+      this.renderShop();
+      setPixelText(this.shopDetailText, `DAD PUTS ON ${item?.name ?? itemId}.\n\n${describeGear(this.kit.state, itemId)}`);
+      return;
+    }
+    const cursors = this.kit.cursors;
+    if (Phaser.Input.Keyboard.JustDown(this.escapeKey)
+      || Phaser.Input.Keyboard.JustDown(cursors.up)
+      || Phaser.Input.Keyboard.JustDown(cursors.down)) {
+      this.pendingEquip = undefined;
+      this.renderShop();
+      setPixelText(this.shopDetailText, `${item?.name ?? itemId} GOES IN THE BAG.\n${KEY.menu} > EQUIP TO PUT IT ON LATER.`);
     }
   }
 
@@ -264,8 +301,9 @@ export class HardwareStoreScene extends Phaser.Scene {
 
     const isConsumable = item.kind === "consumable";
 
-    if (!isConsumable && state.player.inventory.includes(itemId)) {
-      setPixelText(this.shopDetailText, `ALREADY OWNED.\nDAD DOESN'T NEED TWO.`);
+    if (!isConsumable && ownsGear(state, itemId)) {
+      const where = state.player.shed.includes(itemId) ? "IT'S IN THE SHED." : "DAD DOESN'T NEED TWO.";
+      setPixelText(this.shopDetailText, `ALREADY OWNED.\n${where}`);
       return;
     }
     if (state.player.cash < item.price) {
@@ -274,27 +312,28 @@ export class HardwareStoreScene extends Phaser.Scene {
     }
 
     state.player.cash -= item.price;
+    state.player.inventory.push(itemId);
     let resultLine = `PURCHASED.\n\n"${item.description}"`;
 
-    if (item.kind === "weapon" || item.kind === "armor") {
-      equipItem(state, itemId);
-      resultLine = `PURCHASED + EQUIPPED.\n\n"${item.description}"`;
-    } else {
-      state.player.inventory.push(itemId);
+    if (isGear(itemId)) {
+      // Dad equips it himself. Ask now, while the numbers are on screen.
+      this.pendingEquip = itemId;
+      setPixelText(this.shopHintText, `${KEY.confirm} PUT ON  ${KEY.cancel} LATER`);
+      resultLine = `PURCHASED.\n${describeGear(state, itemId)}\n\n${KEY.confirm}=PUT IT ON NOW\n${KEY.cancel}=KEEP IT IN THE BAG`;
     }
 
     // Quest hooks such as "buying a plunger completes the step" live in data.
     void this.kit.run(`buy:${itemId}`).then(() => this.kit.save());
     this.kit.save();
-    setPixelText(this.shopDetailText, resultLine);
     this.renderShop();
+    setPixelText(this.shopDetailText, resultLine);
   }
 
   private renderShop(): void {
     // Item list
     const lines = SHOP_ITEMS.map((id, i) => {
       const item = items.find((it) => it.id === id);
-      const owned   = item?.kind !== "consumable" && this.kit.state.player.inventory.includes(id);
+      const owned   = item?.kind !== "consumable" && ownsGear(this.kit.state, id);
       const cursor  = i === this.shopSelected ? ">" : " ";
       const priceTag = owned ? "OWNED" : `${item?.price} ♥`;
       // Leave room for the price column: about 36 px on the right.
@@ -319,14 +358,40 @@ export class HardwareStoreScene extends Phaser.Scene {
 
     // Detail for selected item
     if (this.shopSelected < SHOP_ITEMS.length) {
-      const item = items.find((it) => it.id === SHOP_ITEMS[this.shopSelected]);
-      const owned = item?.kind !== "consumable" && this.kit.state.player.inventory.includes(SHOP_ITEMS[this.shopSelected]);
-      if (!owned) {
-        setPixelText(this.shopDetailText, item?.description ?? "");
-      }
+      const itemId = SHOP_ITEMS[this.shopSelected];
+      const item = items.find((it) => it.id === itemId);
+      // Gear: what it would change against what Dad wears now, then the blurb.
+      const gear = isGear(itemId) ? `${describeGear(this.kit.state, itemId)}\n\n` : "";
+      setPixelText(this.shopDetailText, this.appView && item
+        ? this.appText(item)
+        : `${gear}${item?.description ?? ""}`);
     } else {
       setPixelText(this.shopDetailText, "");
     }
+  }
+
+  /**
+   * Dad pulls out the Dome Hepot app: stars, a customer review, and every item
+   * of the same kind in this store side by side (stat and price).
+   */
+  private appText(item: (typeof items)[number]): string {
+    const review = item.review;
+    const stars = review ? `RATED ${review.stars}/5` : "NO REVIEWS YET";
+    const quote = review ? `"${review.text}"\n - ${review.by}` : "";
+    let compare = "";
+    if (isGear(item.id)) {
+      const stat = item.kind === "weapon" ? "ATK" : "DEF";
+      const rows = SHOP_ITEMS
+        .map((id) => items.find((candidate) => candidate.id === id))
+        .filter((other): other is (typeof items)[number] => other?.kind === item.kind)
+        .map((other) => {
+          const value = item.kind === "weapon" ? other.power ?? 0 : other.defense ?? 0;
+          const name = other.name.length > 14 ? `${other.name.slice(0, 13).trimEnd()}.` : other.name;
+          return `${other.id === item.id ? ">" : " "}${name} +${value} ${other.price}`;
+        });
+      compare = `\n\nCOMPARE (${stat} / PRICE):\n${rows.join("\n")}`;
+    }
+    return `DOME HEPOT APP\n${stars}\n${quote}${compare}`;
   }
 
   // ── UI ─────────────────────────────────────────────────────────────────────
@@ -388,7 +453,7 @@ export class HardwareStoreScene extends Phaser.Scene {
       .setDepth(102);
 
     // Controls hint
-    this.shopHintText = addPixelText(this, LEFT + 6, TOP + PH - 12, `${KEY.confirm} BUY  ${KEY.cancel} CLOSE`, 6)
+    this.shopHintText = addPixelText(this, LEFT + 6, TOP + PH - 12, `${KEY.confirm} BUY ${KEY.cancel} CLOSE <> APP`, 6)
       .setTint(0x556677)
       .setScrollFactor(0)
       .setVisible(false)
