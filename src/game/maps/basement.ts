@@ -6,8 +6,13 @@ export const W = 1; // wall
 export const F = 2; // floor (walkable)
 export const X = 3; // exit tile — triggers return to NeighborhoodScene
 
+// 49 x 33 so the sump pit (east) and crawlspace (south) keep one brick tile
+// between their floor and the outer edge. At 48 x 32 they ran into it.
+export const ROWS = 33;
+export const COLS = 49;
+
 function buildBasementMap(): number[][] {
-  const map = Array.from({ length: 32 }, () => Array(48).fill(W));
+  const map = Array.from({ length: ROWS }, () => Array(COLS).fill(W));
   const room = (c1: number, r1: number, c2: number, r2: number) => {
     for (let r = r1; r <= r2; r++) {
       for (let c = c1; c <= c2; c++) map[r][c] = F;
