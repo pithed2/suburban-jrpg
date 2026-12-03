@@ -213,6 +213,7 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 - Shift+D: start quest 1 fresh. Shift+C: clear the save. Shift+E: toggle random encounters.
 - Shift+1 to Shift+9: start quest N with quests 1 to N-1 done. The game keeps the player name and the Shift+E setting. The jump replaces the save.
 - `?quest=N` in the URL does the same jump at boot. Use it on a phone.
+- Dev menu: on a keyboard, type Up Up Down Down Left Right Left Right B A. On a phone, swipe up, up, down, down, left, right, left, right, then tap two times. Each input must come within 2.5 seconds of the one before. The code works only on the name entry screen, the title card, the opening monologue, and in the field while the M menu is open. The menu has the quest jump, the random fight toggle, a full heal, level up, +200 Love Points, 3 of each consumable, and clear save. Quest jump and clear save need a second press. Code: `src/game/devCode.ts`, `src/scenes/DevMenuScene.ts`.
 
 ### Quest jump data
 

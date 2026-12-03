@@ -16,6 +16,7 @@
  */
 
 import Phaser from "phaser";
+import { allowDevCode } from "../game/devCode";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { DialogueBox } from "../game/DialogueBox";
 import { DialogueRunner, type DialogueInput } from "../game/DialogueRunner";
@@ -41,6 +42,7 @@ export class StoryIntroScene extends Phaser.Scene {
 
   create(): void {
     installDevShortcuts(this);
+    allowDevCode(this);
 
     this.advanceKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
 

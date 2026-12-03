@@ -9,6 +9,7 @@ import { enemies, items } from "../src/game/content";
 import type { Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
 import { quests, repairQuestProgress } from "../src/game/quests";
+import { CodeMatcher, gestureToken, KEYBOARD_CODE, TOUCH_CODE, type CodeToken } from "../src/game/devCode";
 import { applyQuestsDone, buildQuestJumpState, jumpableQuestNumbers } from "../src/game/devJump";
 import { createInitialGameState, type GameState } from "../src/game/state";
 import { checkMaps } from "./check-maps";
@@ -267,6 +268,7 @@ async function main(): Promise<void> {
   check("snake also counts as a plunger (original behavior)", state.flags.ownsPlunger && step() === "inspect-toilet");
 
   checkDevJump();
+  checkDevCode();
 
   console.log(failures === 0 ? "\nAll checks passed." : `\n${failures} check(s) failed.`);
   process.exitCode = failures === 0 ? 0 : 1;
@@ -322,6 +324,23 @@ function checkDevJump(): void {
   keep.flags.devRandomEncountersDisabled = true;
   check("jump keeps the no-randoms toggle", buildQuestJumpState(2, "DAD", keep)?.flags.devRandomEncountersDisabled === true);
   check("jump to a quest with no data returns nothing", buildQuestJumpState(quests.length + 1) === undefined);
+}
+
+/** The dev menu code: exact sequence, time window, gestures. */
+function checkDevCode(): void {
+  console.log("Dev menu code");
+  const feed = (code: CodeToken[], tokens: CodeToken[], gap = 200) => {
+    const matcher = new CodeMatcher(code);
+    return tokens.some((token, index) => matcher.push(token, index * gap));
+  };
+  check("Konami code opens", feed(KEYBOARD_CODE, KEYBOARD_CODE));
+  check("touch code opens", feed(TOUCH_CODE, TOUCH_CODE));
+  check("extra Up before the code still opens", feed(KEYBOARD_CODE, ["U", ...KEYBOARD_CODE]));
+  check("wrong order does not open", !feed(KEYBOARD_CODE, ["U", "D", "U", "D", "L", "R", "L", "R", "B", "A"]));
+  check("too slow (3 s between inputs) does not open", !feed(KEYBOARD_CODE, KEYBOARD_CODE, 3000));
+  check("walking the pattern without B A does not open", !feed(KEYBOARD_CODE, KEYBOARD_CODE.slice(0, 8)));
+  check("swipe up, swipe right, tap", gestureToken(0, -60, 200) === "U" && gestureToken(60, 5, 200) === "R" && gestureToken(2, 3, 100) === "T");
+  check("diagonal, slow drag and long press are ignored", gestureToken(50, 45, 200) === null && gestureToken(0, 80, 2000) === null && gestureToken(0, 0, 900) === null);
 }
 
 // Keep the type imports honest.

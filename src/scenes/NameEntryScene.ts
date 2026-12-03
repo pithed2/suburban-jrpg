@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { music } from "../game/music/MusicDirector";
+import { allowDevCode } from "../game/devCode";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { getGameState, saveGameState } from "../game/session";
 import { addPixelText, setPixelText } from "../game/uiText";
@@ -32,6 +33,7 @@ export class NameEntryScene extends Phaser.Scene {
 
   create(): void {
     installDevShortcuts(this);
+    allowDevCode(this);
     music.attach(this);
     music.stop();
 
