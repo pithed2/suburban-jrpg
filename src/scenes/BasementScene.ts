@@ -97,8 +97,10 @@ export class BasementScene extends Phaser.Scene {
         const cy = r * TILE + TILE / 2;
 
         if (t === W) {
+          // The bottom border reuses the top ledge frames, flipped.
           this.add.image(cx, cy, "dungeon-16")
             .setFrame(this.getBasementWallFrame(c, r))
+            .setFlipY(r === ROWS - 1)
             .setDisplaySize(TILE, TILE);
         } else if (t === X) {
           this.add.image(cx, cy, "dungeon-16")
@@ -117,36 +119,18 @@ export class BasementScene extends Phaser.Scene {
       .setOrigin(0, 0);
   }
 
+  /**
+   * Outer ring: a ledge along the top and bottom rows and a thin edge down the
+   * side columns. Every other wall tile is plain brick. The map keeps one brick
+   * tile between any floor and the ring (see maps/basement.ts).
+   */
   private getBasementWallFrame(col: number, row: number): number {
     const lastCol = COLS - 1;
 
-    if (row === 0) {
+    if (row === 0 || row === ROWS - 1) {
       if (col === 0) return 16;
       if (col === lastCol) return 18;
       return 0;
-    }
-
-    if (row === 1) {
-      if (col === 0) return 48;
-      if (col === lastCol) return 50;
-      return 32;
-    }
-
-    if (row === ROWS - 3) {
-      if (col === 0) return 83;
-      if (col === lastCol) return 84;
-      return WALL_FRAME_DEFAULT;
-    }
-
-    if (row === ROWS - 2) {
-      if (col === 0) return 83;
-      if (col === lastCol) return 84;
-      return 115;
-    }
-    if (row === ROWS - 1) {
-      if (col === 0) return 83;
-      if (col === lastCol) return 84;
-      return 21;
     }
 
     if (col === 0) return 48;
