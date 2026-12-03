@@ -21,7 +21,9 @@
         "circuitBreakerOff": false,
         "bossDefeated": true,
         "dryerFixed": true,
-        "basementFirstAidOpened": true
+        "basementFirstAidOpened": true,
+        "seenGarageIntro": true,
+        "seenBasementIntro": true
       },
       "openChests": [
         "garage:toolbox",

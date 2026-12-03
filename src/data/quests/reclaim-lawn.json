@@ -29,7 +29,8 @@
         "biscuitReturned": true,
         "hasCastorOil": true,
         "moleKingDefeated": true,
-        "lawnFixed": true
+        "lawnFixed": true,
+        "seenLawnWaits": true
       },
       "items": [
         "castor-oil-pellets"

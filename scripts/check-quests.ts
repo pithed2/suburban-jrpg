@@ -303,7 +303,9 @@ function checkDevJump(): void {
       check(`${label}: builds`, false);
       continue;
     }
-    const flagDiff = diff(trueFlags(real), trueFlags(jumped));
+    // "seen*" flags only stop intros from replaying. The walkthrough skips
+    // some intros, so a jump may set more of them than it did.
+    const flagDiff = diff(trueFlags(real), trueFlags(jumped).filter((flag) => !flag.startsWith("seen") || real.flags[flag]));
     check(`${label}: story flags match the walkthrough`, !flagDiff, flagDiff);
     check(`${label}: completed quests match`, !diff(real.completedQuestIds, jumped.completedQuestIds), diff(real.completedQuestIds, jumped.completedQuestIds));
     const itemDiff = diff(keyItems(real), keyItems(jumped));

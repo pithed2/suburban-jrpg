@@ -24,7 +24,9 @@
         "rubberDuckFound": true,
         "ownsPlunger": true,
         "clogBossDefeated": true,
-        "bathroomFixed": true
+        "bathroomFixed": true,
+        "seenStoreIntro": true,
+        "seenBathroomIntro": true
       }
     }
   },
