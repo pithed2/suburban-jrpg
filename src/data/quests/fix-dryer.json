@@ -2,6 +2,46 @@
   "id": "fix-dryer",
   "title": "Fix the Dryer",
   "countdownLabel": "13 DAYS UNTIL ARRIVAL",
+  "devJump": {
+    "start": {
+      "level": 1,
+      "flags": {
+        "talkedToWife": true
+      },
+      "completedSteps": [
+        "talk-to-wife"
+      ],
+      "step": "inspect-dryer"
+    },
+    "done": {
+      "flags": {
+        "talkedToWife": true,
+        "inspectedDryer": true,
+        "foundWrench": true,
+        "circuitBreakerOff": false,
+        "bossDefeated": true,
+        "dryerFixed": true,
+        "basementFirstAidOpened": true,
+        "seenGarageIntro": true,
+        "seenBasementIntro": true
+      },
+      "openChests": [
+        "garage:toolbox",
+        "garage:gloves",
+        "garage:easter",
+        "garage:cards",
+        "garage:taxes",
+        "basement:first-aid",
+        "basement:mallet",
+        "basement:furnace-filters",
+        "basement:cables"
+      ],
+      "items": [
+        "garden-gloves",
+        "rubber-mallet"
+      ]
+    }
+  },
   "steps": [
     {
       "id": "talk-to-wife",

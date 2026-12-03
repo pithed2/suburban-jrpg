@@ -14,7 +14,8 @@
  *   onLand():  this.kit.onStep();
  */
 import Phaser from "phaser";
-import { getArea, type AreaDefinition } from "./content";
+import { DEFEAT_RESPAWN, getArea, type AreaDefinition } from "./content";
+import { allowDevCode } from "./devCode";
 import { installDevShortcuts } from "./devShortcuts";
 import { DialogueBox } from "./DialogueBox";
 import { matches } from "./engine/conditions";
@@ -120,6 +121,8 @@ export class FieldKit implements ScriptHost {
     this.dialogueBox = new DialogueBox(scene);
     if (this.options.statsPanel) this.stats = new PlayerStatsPanel(scene);
     this.menu = new GameMenu(scene, () => this.state);
+    // The dev code works in the field only while the M menu is open.
+    allowDevCode(scene, () => this.menu.isOpen());
 
     // Keys pressed during a battle must not leak into the field on resume.
     scene.events.on(Phaser.Scenes.Events.RESUME, () => scene.input.keyboard?.resetKeys());
@@ -257,7 +260,7 @@ export class FieldKit implements ScriptHost {
         ]);
         const outcome = await this.battle(encounter.enemy.id);
         if (outcome === "defeat") {
-          this.goto(this.area.returnTo.scene, this.area.returnTo.spawn);
+          this.goto(DEFEAT_RESPAWN.scene, DEFEAT_RESPAWN.spawn);
         } else if (outcome === "escape") {
           const pos = this.options.mover();
           this.encounters?.resetPosition({ x: pos.x, y: pos.y });

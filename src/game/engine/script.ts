@@ -9,7 +9,7 @@
  * This file has no Phaser dependency, so node tests can drive it with a fake
  * host (see scripts/check-quests.ts).
  */
-import { dialogue, getArea, items } from "../content";
+import { DEFEAT_RESPAWN, dialogue, getArea, items } from "../content";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../dadVoice";
 import { applyExperienceAndLevelUps, getNextLevelXp } from "../dragonWarriorMath";
 import { equipGear, ownsGear } from "../gear";
@@ -267,7 +267,7 @@ export class ScriptRunner {
       if (branch) {
         await this.exec(branch);
       } else if (outcome === "defeat") {
-        this.leave(getArea(host.areaId).returnTo.scene, getArea(host.areaId).returnTo.spawn);
+        this.leave(DEFEAT_RESPAWN.scene, DEFEAT_RESPAWN.spawn);
       }
       return;
     }

@@ -120,7 +120,7 @@ export interface AreaDefinition {
   hud?: string;
   /** Item ids sold here, in menu order. */
   shop?: string[];
-  /** Where Dad goes after a defeat or a "home" action. */
+  /** Where Dad goes after a "home" action. Defeats use DEFEAT_RESPAWN. */
   returnTo: { scene: string; spawn?: string };
   /** Default enemy window color for battles in this area. */
   backdrop?: string;
@@ -185,6 +185,14 @@ export interface ItemDefinition {
   review?: { stars: number; text: string; by: string };
   description: string;
 }
+
+/**
+ * Where Dad wakes up after any defeat: the living room, next to the wife, like
+ * Dragon Warrior sending you back to the king. The defeat text (recliner, wife
+ * asking why he is in the chair) is written for this spot, so it is the same
+ * for every area. Walking out through an exit still uses the area's returnTo.
+ */
+export const DEFEAT_RESPAWN = { scene: "NeighborhoodScene", spawn: "recliner" } as const;
 
 export const dialogue = dialogueData;
 export const enemies = enemiesData as EnemyDefinition[];

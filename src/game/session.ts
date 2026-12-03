@@ -1,4 +1,4 @@
-import { buildQuestJumpState } from "./devQuestJump";
+import { buildQuestJumpState } from "./devJump";
 import { normalizeGear } from "./gear";
 import { repairQuestProgress } from "./quests";
 import { createInitialGameState, type GameState } from "./state";
@@ -35,12 +35,18 @@ export function startFirstQuestGameState(playerName = "DAD"): GameState {
   return currentState;
 }
 
-/** Dev: start quest N (1-based) with matching level, gear and flags. */
-export function startQuestGameState(questNumber: number, playerName = "DAD"): GameState {
-  currentState = buildQuestJumpState(questNumber, playerName, Boolean(currentState.flags.devRandomEncountersDisabled));
+/**
+ * Dev: replace the game with a save at the start of quest N (1-based).
+ * Keeps the player name and dev toggles. Returns false when quest N has no
+ * devJump data.
+ */
+export function jumpToQuestGameState(questNumber: number): boolean {
+  const next = buildQuestJumpState(questNumber, currentState.player.name || "DAD", currentState);
+  if (!next) return false;
+  currentState = next;
   normalizeGear(currentState);
   saveGameState(currentState);
-  return currentState;
+  return true;
 }
 
 export function saveGameState(state: GameState = currentState): void {

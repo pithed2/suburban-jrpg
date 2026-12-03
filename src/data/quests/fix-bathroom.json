@@ -2,6 +2,34 @@
   "id": "fix-bathroom",
   "title": "Unclog the Bathroom",
   "countdownLabel": "11 DAYS UNTIL ARRIVAL",
+  "devJump": {
+    "start": {
+      "level": 5,
+      "weapon": "rubber-mallet",
+      "armor": "garden-gloves",
+      "inventory": [
+        "cold-coffee"
+      ],
+      "cash": 40,
+      "completedSteps": [
+        "talk-to-wife-bathroom"
+      ],
+      "step": "visit-home-depot"
+    },
+    "done": {
+      "flags": {
+        "visitedHomeDepot": true,
+        "toiletInspected": true,
+        "toiletPaperFound": true,
+        "rubberDuckFound": true,
+        "ownsPlunger": true,
+        "clogBossDefeated": true,
+        "bathroomFixed": true,
+        "seenStoreIntro": true,
+        "seenBathroomIntro": true
+      }
+    }
+  },
   "steps": [
     {
       "id": "talk-to-wife-bathroom",
