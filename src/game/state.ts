@@ -26,6 +26,8 @@ export interface PlayerState {
     weaponId: string;
     armorId: string;
   };
+  /** Weapons and armor stored at home (see gear.ts). */
+  shed: string[];
 }
 
 /**
@@ -56,12 +58,13 @@ export function createInitialGameState(): GameState {
       defense: 2,
       cash: 12,
       xp: 0,
-      inventory: [],
+      inventory: ["dads-cardigan"],
       status: [],
       equipment: {
         weaponId: "two-hands",
         armorId: "dads-cardigan",
       },
+      shed: [],
     },
     quest: {
       questId: "fix-dryer",

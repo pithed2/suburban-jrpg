@@ -133,6 +133,8 @@ export interface AreaDefinition {
   hotspots?: HotspotDefinition[];
   /** Area-wide events. Quest files can override any key. */
   events?: ScriptEvents;
+  /** Dad is home here: spare weapons and armor go to the Shed on entry. */
+  home?: boolean;
 }
 
 export interface RandomEncounterDefinition {
@@ -177,6 +179,8 @@ export interface ItemDefinition {
   /** Consumables: status ids this item cures, e.g. ["itchy"]. */
   cures?: string[];
   cureMessage?: string;
+  /** Weapons and armor: a special ability, shown in the shop, Equip page and Shed. */
+  special?: string;
   description: string;
 }
 

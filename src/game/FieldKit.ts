@@ -32,6 +32,7 @@ import {
 } from "./engine/script";
 import { RandomEncounterTracker } from "./EncounterManager";
 import { GameMenu } from "./GameMenu";
+import { stashSpareGear } from "./gear";
 import { PlayerStatsPanel } from "./PlayerStatsPanel";
 import { tickFieldStatus } from "./status";
 import { getQuest, getQuestStepLabel } from "./quests";
@@ -130,9 +131,18 @@ export class FieldKit implements ScriptHost {
     this.refresh();
   }
 
-  /** Runs the area's "enter" event if it has one. */
+  /**
+   * Runs the area's "enter" event if it has one. In a home area, spare weapons
+   * and armor go to the Shed first; Dad hears about it after the event.
+   */
   enter(): void {
-    void this.run("enter");
+    const stored = this.area.home ? stashSpareGear(this.state) : [];
+    if (stored.length) saveGameState(this.state);
+    void this.run("enter").then(() => {
+      if (stored.length === 0 || this.leaving) return;
+      const names = stored.map((item) => item.name).join(", ");
+      return this.runActions([{ say: [["SYSTEM", `Home. Spare gear goes to the Shed: ${names}.`]] }]);
+    });
   }
 
   /**
@@ -289,6 +299,12 @@ export class FieldKit implements ScriptHost {
       this.scene.scene.bringToTop("BattleScene");
       this.scene.scene.pause();
     });
+  }
+
+  openShed(): Promise<void> {
+    this.stats?.hide();
+    this.dialogueBox.hide();
+    return this.menu.openShed();
   }
 
   goto(sceneKey: string, spawn?: string): void {

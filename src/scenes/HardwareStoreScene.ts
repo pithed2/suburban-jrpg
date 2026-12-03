@@ -3,7 +3,7 @@ import { KEY, SCREEN, setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, CLERK_DEF } from "../game/characterDefs";
 import { getArea, items } from "../game/content";
-import { equipItem } from "../game/engine/script";
+import { describeGear, equipGear, isGear, ownsGear } from "../game/gear";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { STORE } from "../game/storeTiles";
@@ -87,6 +87,8 @@ export class HardwareStoreScene extends Phaser.Scene {
   private shopHintText!: Phaser.GameObjects.BitmapText;
   private shopBalanceText!: Phaser.GameObjects.BitmapText;
   private shopSelected = 0;
+  /** Gear just bought: A puts it on, anything else keeps it in the bag. */
+  private pendingEquip?: string;
   private readonly blocked = new Set<string>();
 
   constructor() {
@@ -214,6 +216,7 @@ export class HardwareStoreScene extends Phaser.Scene {
   private openShop(): void {
     this.shopOpen = true;
     this.shopSelected = 0;
+    this.pendingEquip = undefined;
     this.setShopVisible(true);
     this.renderShop();
   }
@@ -236,6 +239,11 @@ export class HardwareStoreScene extends Phaser.Scene {
   }
 
   private handleShopInput(): void {
+    if (this.pendingEquip) {
+      this.handleEquipPrompt();
+      if (!this.pendingEquip) setPixelText(this.shopHintText, `${KEY.confirm} BUY  ${KEY.cancel} CLOSE`);
+      return;
+    }
     if (Phaser.Input.Keyboard.JustDown(this.escapeKey)) {
       this.closeShop();
       return;
@@ -257,6 +265,28 @@ export class HardwareStoreScene extends Phaser.Scene {
     }
   }
 
+  /** After buying gear: A equips it now, B keeps it in the bag. */
+  private handleEquipPrompt(): void {
+    const itemId = this.pendingEquip!;
+    const item = items.find((i) => i.id === itemId);
+    if (Phaser.Input.Keyboard.JustDown(this.kit.interactKey)) {
+      equipGear(this.kit.state, itemId);
+      this.kit.save();
+      this.pendingEquip = undefined;
+      this.renderShop();
+      setPixelText(this.shopDetailText, `DAD PUTS ON ${item?.name ?? itemId}.\n\n${describeGear(this.kit.state, itemId)}`);
+      return;
+    }
+    const cursors = this.kit.cursors;
+    if (Phaser.Input.Keyboard.JustDown(this.escapeKey)
+      || Phaser.Input.Keyboard.JustDown(cursors.up)
+      || Phaser.Input.Keyboard.JustDown(cursors.down)) {
+      this.pendingEquip = undefined;
+      this.renderShop();
+      setPixelText(this.shopDetailText, `${item?.name ?? itemId} GOES IN THE BAG.\n${KEY.menu} > EQUIP TO PUT IT ON LATER.`);
+    }
+  }
+
   private buyItem(itemId: string): void {
     const state = this.kit.state;
     const item = items.find((i) => i.id === itemId);
@@ -264,8 +294,9 @@ export class HardwareStoreScene extends Phaser.Scene {
 
     const isConsumable = item.kind === "consumable";
 
-    if (!isConsumable && state.player.inventory.includes(itemId)) {
-      setPixelText(this.shopDetailText, `ALREADY OWNED.\nDAD DOESN'T NEED TWO.`);
+    if (!isConsumable && ownsGear(state, itemId)) {
+      const where = state.player.shed.includes(itemId) ? "IT'S IN THE SHED." : "DAD DOESN'T NEED TWO.";
+      setPixelText(this.shopDetailText, `ALREADY OWNED.\n${where}`);
       return;
     }
     if (state.player.cash < item.price) {
@@ -274,27 +305,28 @@ export class HardwareStoreScene extends Phaser.Scene {
     }
 
     state.player.cash -= item.price;
+    state.player.inventory.push(itemId);
     let resultLine = `PURCHASED.\n\n"${item.description}"`;
 
-    if (item.kind === "weapon" || item.kind === "armor") {
-      equipItem(state, itemId);
-      resultLine = `PURCHASED + EQUIPPED.\n\n"${item.description}"`;
-    } else {
-      state.player.inventory.push(itemId);
+    if (isGear(itemId)) {
+      // Dad equips it himself. Ask now, while the numbers are on screen.
+      this.pendingEquip = itemId;
+      setPixelText(this.shopHintText, `${KEY.confirm} PUT ON  ${KEY.cancel} LATER`);
+      resultLine = `PURCHASED.\n${describeGear(state, itemId)}\n\n${KEY.confirm}=PUT IT ON NOW\n${KEY.cancel}=KEEP IT IN THE BAG`;
     }
 
     // Quest hooks such as "buying a plunger completes the step" live in data.
     void this.kit.run(`buy:${itemId}`).then(() => this.kit.save());
     this.kit.save();
-    setPixelText(this.shopDetailText, resultLine);
     this.renderShop();
+    setPixelText(this.shopDetailText, resultLine);
   }
 
   private renderShop(): void {
     // Item list
     const lines = SHOP_ITEMS.map((id, i) => {
       const item = items.find((it) => it.id === id);
-      const owned   = item?.kind !== "consumable" && this.kit.state.player.inventory.includes(id);
+      const owned   = item?.kind !== "consumable" && ownsGear(this.kit.state, id);
       const cursor  = i === this.shopSelected ? ">" : " ";
       const priceTag = owned ? "OWNED" : `${item?.price} ♥`;
       // Leave room for the price column: about 36 px on the right.
@@ -319,11 +351,11 @@ export class HardwareStoreScene extends Phaser.Scene {
 
     // Detail for selected item
     if (this.shopSelected < SHOP_ITEMS.length) {
-      const item = items.find((it) => it.id === SHOP_ITEMS[this.shopSelected]);
-      const owned = item?.kind !== "consumable" && this.kit.state.player.inventory.includes(SHOP_ITEMS[this.shopSelected]);
-      if (!owned) {
-        setPixelText(this.shopDetailText, item?.description ?? "");
-      }
+      const itemId = SHOP_ITEMS[this.shopSelected];
+      const item = items.find((it) => it.id === itemId);
+      // Gear: what it would change against what Dad wears now, then the blurb.
+      const gear = isGear(itemId) ? `${describeGear(this.kit.state, itemId)}\n\n` : "";
+      setPixelText(this.shopDetailText, `${gear}${item?.description ?? ""}`);
     } else {
       setPixelText(this.shopDetailText, "");
     }

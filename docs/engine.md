@@ -92,6 +92,7 @@ A chest with a `loot` table needs no event. The field opens it and rolls the tab
 | `{ "open": "chestId" }` | Mark a chest open. |
 | `{ "heal": "hp" }` or `"all"` | Restore HP, or HP and DP. |
 | `{ "checkIn": true }` | The wife's XP hint and heal. |
+| `{ "shed": true }` | Open the Shed: spare gear goes in, Dad can put on stored gear. |
 | `{ "hud": "POWER OUT" }` | Change the quest bar prefix. `null` resets it. |
 | `{ "battle": "enemyId", "victory": [...], "defeat": [...], "escape": [...] }` | Start a battle. With no `defeat` actions, Dad goes to the area's `returnTo`. |
 | `{ "goto": "SceneKey", "spawn": "x" }`, `{ "home": true }` | Leave the scene. The script stops. |
@@ -141,6 +142,17 @@ Use two tools to make a side quest matter for a boss:
   }
 ]
 ```
+
+## Gear, equipping and the Shed
+
+Code: `src/game/gear.ts`.
+
+- Dad equips weapons and armor himself: MENU > EQUIP, the shop prompt after a purchase, or the Shed. Content must not use `equip`; use `give` and a line that says `{menu} > EQUIP`.
+- Equipped gear is also in `inventory`. These Two Hands are always available and never stored.
+- An area with `"home": true` (house, backyard) moves every weapon and armor Dad is not wearing to `player.shed` when he enters.
+- The Shed (backyard shed; the back door before quest 3) rests Dad and lets him put on stored gear. What he takes off goes into the Shed.
+- `items` and `equipped` conditions count only gear Dad carries, not the Shed. To make a tool matter for a boss, check it with `items` in a modifier: the Equip page then shows "WEAKENS <boss>".
+- Stat info is read from data: ATK = STR + power, DEF = base defense + armor. "GOOD VS" / "BAD VS" come from `damageByWeapon` (tuned damage at least 1.7x or at most 0.6x the enemy's default). An item's optional `special` text is shown too.
 
 ## Drops and tint
 
