@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { KEY, SCREEN, setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, CLERK_DEF } from "../game/characterDefs";
 import { getArea, items } from "../game/content";
@@ -9,6 +10,8 @@ import { STORE } from "../game/storeTiles";
 import { addPixelText, setPixelText } from "../game/uiText";
 
 const TILE = 16;
+const SHOP_LIST_TOP = 28;
+const SHOP_VISIBLE = 10;
 
 const FLOOR   = 0;
 const WALL    = 1;
@@ -79,6 +82,7 @@ export class HardwareStoreScene extends Phaser.Scene {
   private shopHeaderRect!: Phaser.GameObjects.Rectangle;
   private shopTitleText!: Phaser.GameObjects.BitmapText;
   private shopItemsText!: Phaser.GameObjects.BitmapText;
+  private shopPriceText!: Phaser.GameObjects.BitmapText;
   private shopDetailText!: Phaser.GameObjects.BitmapText;
   private shopHintText!: Phaser.GameObjects.BitmapText;
   private shopBalanceText!: Phaser.GameObjects.BitmapText;
@@ -110,7 +114,7 @@ export class HardwareStoreScene extends Phaser.Scene {
     this.kit.create();
     this.createUi();
 
-    this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
+    setFieldBounds(this.cameras.main, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
     this.kit.enter();
@@ -225,6 +229,7 @@ export class HardwareStoreScene extends Phaser.Scene {
     this.shopHeaderRect.setVisible(v);
     this.shopTitleText.setVisible(v);
     this.shopItemsText.setVisible(v);
+    this.shopPriceText.setVisible(v);
     this.shopDetailText.setVisible(v);
     this.shopHintText.setVisible(v);
     this.shopBalanceText.setVisible(v);
@@ -291,18 +296,23 @@ export class HardwareStoreScene extends Phaser.Scene {
       const item = items.find((it) => it.id === id);
       const owned   = item?.kind !== "consumable" && this.kit.state.player.inventory.includes(id);
       const cursor  = i === this.shopSelected ? ">" : " ";
-      const priceTag = owned ? "(OWNED)" : `${item?.price} ♥`;
-      return `${cursor} ${item?.name?.padEnd(22, " ")}${priceTag}`;
+      const priceTag = owned ? "OWNED" : `${item?.price} ♥`;
+      // Leave room for the price column: about 36 px on the right.
+      const maxChars = Math.floor((SCREEN.w - 8 - 12 - 40) / 6);
+      const name = item?.name ?? id;
+      const shortName = name.length > maxChars ? `${name.slice(0, maxChars - 1).trimEnd()}.` : name;
+      return { name: `${cursor}${shortName}`, price: priceTag };
     });
     const exitCursor = this.shopSelected === SHOP_ITEMS.length ? ">" : " ";
-    lines.push(`${exitCursor} LEAVE`);
-    // The panel fits 8 rows. Scroll the list so the cursor stays visible.
-    const VISIBLE = 8;
+    lines.push({ name: `${exitCursor}LEAVE`, price: "" });
+    // Scroll the list so the cursor stays visible.
+    const VISIBLE = SHOP_VISIBLE;
     const first = Phaser.Math.Clamp(this.shopSelected - VISIBLE + 2, 0, Math.max(0, lines.length - VISIBLE));
     const shown = lines.slice(first, first + VISIBLE);
-    if (first > 0) shown[0] = `${shown[0]}  MORE`;
-    if (first + VISIBLE < lines.length) shown[VISIBLE - 1] = `${shown[VISIBLE - 1]}  MORE`;
-    setPixelText(this.shopItemsText, shown.join("\n"));
+    if (first > 0) shown[0] = { ...shown[0], price: `^ ${shown[0].price}` };
+    if (first + VISIBLE < lines.length) shown[VISIBLE - 1] = { ...shown[VISIBLE - 1], price: `▼ ${shown[VISIBLE - 1].price}` };
+    setPixelText(this.shopItemsText, shown.map((line) => line.name).join("\n"));
+    setPixelText(this.shopPriceText, shown.map((line) => line.price).join("\n"));
 
     // Balance
     setPixelText(this.shopBalanceText, `BALANCE: ${this.kit.state.player.cash} ♥`);
@@ -323,57 +333,62 @@ export class HardwareStoreScene extends Phaser.Scene {
 
   private createUi(): void {
 
-    // Panel: 244 wide × 156 tall, screen-centered at (160, 90)
-    // → left=38, top=12, right=282, bottom=168
-    const PX = 160, PY = 90, PW = 244, PH = 156;
-    const LEFT = PX - PW / 2;
-    const TOP  = PY - PH / 2;
+    // Portrait: the shop fills the screen. List on top (names left, prices right),
+    // the selected item's details under it, balance and controls at the bottom.
+    const { w, h } = SCREEN;
+    const LEFT = 4, TOP = 4, PW = w - 8, PH = h - 8;
 
-    this.shopPanel = this.add.rectangle(PX, PY, PW, PH, 0x06090F, 0.97)
+    this.shopPanel = this.add.rectangle(LEFT, TOP, PW, PH, 0x06090F, 0.97)
+      .setOrigin(0, 0)
       .setStrokeStyle(1.5, 0xF96302, 1)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(100);
 
     // Orange header bar
-    this.shopHeaderRect = this.add.rectangle(PX, TOP + 10, PW, 20, 0xF96302)
-      .setOrigin(0.5, 0.5)
+    this.shopHeaderRect = this.add.rectangle(LEFT, TOP, PW, 18, 0xF96302)
+      .setOrigin(0, 0)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(101);
 
-    // "THE HOME DEPOT" title in header
-    this.shopTitleText = addPixelText(this, LEFT + 8, TOP + 4, "THEE DOME HEPOT", 8)
+    this.shopTitleText = addPixelText(this, Math.floor(w / 2), TOP + 6, "THEE DOME HEPOT", 8)
+      .setOrigin(0.5, 0)
       .setTint(0xFFFFFF)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(102);
 
-    // Thin divider under header
-    // Item list
-    this.shopItemsText = addPixelText(this, LEFT + 8, TOP + 26, "", 6)
+    // Item list: names and prices as two columns (the font is proportional).
+    this.shopItemsText = addPixelText(this, LEFT + 6, SHOP_LIST_TOP, "", 6)
+      .setTint(0xF9C74F)
+      .setScrollFactor(0)
+      .setVisible(false)
+      .setDepth(102);
+    this.shopPriceText = addPixelText(this, LEFT + PW - 6, SHOP_LIST_TOP, "", 6)
+      .setOrigin(1, 0)
       .setTint(0xF9C74F)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(102);
 
     // Detail / feedback
-    this.shopDetailText = addPixelText(this, LEFT + 8, TOP + 102, "", 6)
-      .setMaxWidth(PW - 16)
+    this.shopDetailText = addPixelText(this, LEFT + 6, SHOP_LIST_TOP + SHOP_VISIBLE * 7 + 8, "", 6)
+      .setMaxWidth(PW - 12)
       .setTint(0xAAAAAA)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(102);
 
     // Balance
-    this.shopBalanceText = addPixelText(this, LEFT + 8, TOP + 138, "", 7)
+    this.shopBalanceText = addPixelText(this, LEFT + 6, TOP + PH - 24, "", 7)
       .setTint(0xF96302)
       .setScrollFactor(0)
       .setVisible(false)
       .setDepth(102);
 
     // Controls hint
-    this.shopHintText = addPixelText(this, LEFT + 8, TOP + 148, "↑↓ SELECT  ␣ BUY  ESC CLOSE", 5)
+    this.shopHintText = addPixelText(this, LEFT + 6, TOP + PH - 12, `${KEY.confirm} BUY  ${KEY.cancel} CLOSE`, 6)
       .setTint(0x556677)
       .setScrollFactor(0)
       .setVisible(false)

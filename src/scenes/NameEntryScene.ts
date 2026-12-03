@@ -2,25 +2,28 @@ import Phaser from "phaser";
 import { music } from "../game/music/MusicDirector";
 import { installDevShortcuts } from "../game/devShortcuts";
 import { getGameState, saveGameState } from "../game/session";
+import { KEY, SCREEN } from "../game/screen";
 import { addPixelText, setPixelText } from "../game/uiText";
 
 type NameEntryItem = string | "BACK" | "END";
 
 const maxNameLength = 10;
-const grid: NameEntryItem[][] = [
-  ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
-  ["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"],
-  ["U", "V", "W", "X", "Y", "Z", "-", "'", ".", " "],
-  ["BACK", "END"],
-];
+const letters: NameEntryItem[] = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ-'."] // a keyboard can still type a space;
+const CELL_W = 18; // ">A " = 3 chars of 6 px
+const columns = Math.max(5, Math.floor((SCREEN.w - 16) / CELL_W));
+const grid: NameEntryItem[][] = [];
+for (let i = 0; i < letters.length; i += columns) grid.push(letters.slice(i, i + columns));
+grid.push(["BACK", "END"]);
 
 export class NameEntryScene extends Phaser.Scene {
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   private confirmKey!: Phaser.Input.Keyboard.Key;
   private enterKey!: Phaser.Input.Keyboard.Key;
   private backspaceKey!: Phaser.Input.Keyboard.Key;
+  private eraseKey!: Phaser.Input.Keyboard.Key;
   private nameText!: Phaser.GameObjects.BitmapText;
-  private gridText!: Phaser.GameObjects.BitmapText;
+  private cells: Phaser.GameObjects.BitmapText[][] = [];
+  private cursorText!: Phaser.GameObjects.BitmapText;
   private promptText!: Phaser.GameObjects.BitmapText;
   private selectedRow = 0;
   private selectedColumn = 0;
@@ -39,27 +42,46 @@ export class NameEntryScene extends Phaser.Scene {
     this.confirmKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     this.enterKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
     this.backspaceKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.BACKSPACE);
+    this.eraseKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
 
-    this.add.rectangle(160, 90, 320, 180, 0x050505);
-    addPixelText(this, 160, 8, "THE IN-LAWS ARE COMING", 6)
+    const { w, h } = SCREEN;
+    const cx = Math.floor(w / 2);
+    this.add.rectangle(0, 0, w, h, 0x050505).setOrigin(0, 0);
+    addPixelText(this, cx, 12, "THE IN-LAWS ARE COMING", 6)
       .setOrigin(0.5, 0)
       .setTint(0xfacc15);
-    addPixelText(this, 160, 22, "ENTER THE DAD'S NAME", 6)
+    addPixelText(this, cx, 26, "ENTER THE DAD'S NAME", 6)
       .setOrigin(0.5, 0)
       .setTint(0x93c5fd);
 
-    this.add.rectangle(160, 54, 128, 36, 0x050505, 1)
+    this.add.rectangle(cx, 56, 96, 32, 0x050505, 1)
       .setStrokeStyle(2, 0xf8fafc);
-    addPixelText(this, 160, 37, "DAD NAME", 6)
+    addPixelText(this, cx, 44, "DAD NAME", 6)
       .setOrigin(0.5, 0)
       .setTint(0xf8fafc);
-    this.nameText = addPixelText(this, 104, 50, "", 8).setTint(0xfacc15);
+    this.nameText = addPixelText(this, cx - maxNameLength * 3, 56, "", 8).setTint(0xfacc15);
 
-    this.add.rectangle(160, 122, 292, 88, 0x050505, 1)
+    const rowH = 14;
+    const gridW = columns * CELL_W + 12;
+    const gridTop = 84;
+    const gridH = grid.length * rowH + 10;
+    this.add.rectangle(cx, gridTop + gridH / 2, gridW, gridH, 0x050505, 1)
       .setStrokeStyle(2, 0xf8fafc);
-    this.gridText = addPixelText(this, 34, 85, "", 8);
-    this.promptText = addPixelText(this, 58, 169, "ARROWS SELECT  SPACE/ENTER", 6)
+    // One text object per cell: the font is proportional, so a single text block
+    // would not line up in columns.
+    const gridLeft = cx - gridW / 2 + 6;
+    this.cells = grid.map((row, r) =>
+      row.map((item, c) => {
+        const x = gridLeft + (item.length > 1 ? c * CELL_W * 3 : c * CELL_W) + 6;
+        return addPixelText(this, x, gridTop + 7 + r * rowH, item, 8);
+      }));
+    this.cursorText = addPixelText(this, 0, 0, ">", 8).setTint(0xfacc15);
+    this.promptText = addPixelText(this, cx, Math.min(h - 14, gridTop + gridH + 16), `${KEY.move} SELECT  ${KEY.confirm}=OK`, 6)
+      .setOrigin(0.5, 0)
       .setTint(0x93c5fd);
+    addPixelText(this, cx, Math.min(h - 6, gridTop + gridH + 28), `${KEY.cancel}=ERASE`, 6)
+      .setOrigin(0.5, 0)
+      .setTint(0x64748b);
 
     this.input.keyboard!.on("keydown", this.handlePhysicalKey, this);
     this.render();
@@ -90,7 +112,7 @@ export class NameEntryScene extends Phaser.Scene {
       this.render();
     }
 
-    if (Phaser.Input.Keyboard.JustDown(this.backspaceKey)) {
+    if (Phaser.Input.Keyboard.JustDown(this.backspaceKey) || Phaser.Input.Keyboard.JustDown(this.eraseKey)) {
       this.backspace();
     }
 
@@ -153,19 +175,7 @@ export class NameEntryScene extends Phaser.Scene {
   private render(): void {
     const displayName = this.name.padEnd(maxNameLength, "*").slice(0, maxNameLength);
     setPixelText(this.nameText, displayName);
-    setPixelText(this.gridText, this.getGridText());
-  }
-
-  private getGridText(): string {
-    return grid
-      .map((row, rowIndex) =>
-        row
-          .map((item, columnIndex) => {
-            const cursor = rowIndex === this.selectedRow && columnIndex === this.selectedColumn ? ">" : " ";
-            return `${cursor}${item.padEnd(item.length > 1 ? 5 : 2)}`;
-          })
-          .join(" "),
-      )
-      .join("\n");
+    const cell = this.cells[this.selectedRow][this.selectedColumn];
+    this.cursorText.setPosition(cell.x - 6, cell.y);
   }
 }

@@ -37,6 +37,7 @@ import { tickFieldStatus } from "./status";
 import { getQuest, getQuestStepLabel } from "./quests";
 import { getGameState, saveGameState } from "./session";
 import type { GameState } from "./state";
+import { SCREEN } from "./screen";
 import { addPixelText, setPixelText } from "./uiText";
 import type { BattleSceneData } from "../scenes/BattleScene";
 
@@ -110,9 +111,10 @@ export class FieldKit implements ScriptHost {
 
     this.drawChests();
 
-    this.questBox = scene.add.rectangle(8, 8, 260, 16, 0xfacc15)
+    this.questBox = scene.add.rectangle(4, 4, SCREEN.w - 8, 16, 0xfacc15)
       .setOrigin(0, 0).setScrollFactor(0).setDepth(90).setVisible(false);
-    this.questText = addPixelText(scene, 12, 11, "", 8)
+    this.questText = addPixelText(scene, 8, 8, "", 8)
+      .setMaxWidth(SCREEN.w - 16)
       .setTint(0x111827).setScrollFactor(0).setDepth(91).setVisible(false);
     this.dialogueBox = new DialogueBox(scene);
     if (this.options.statsPanel) this.stats = new PlayerStatsPanel(scene);
@@ -352,7 +354,9 @@ export class FieldKit implements ScriptHost {
     const quest = getQuest(this.state.quest.questId);
     const stepLabel = getQuestStepLabel(quest.id, this.state.quest.activeStepId);
     const base = this.area.hud === "countdown" ? quest.countdownLabel : this.area.hud ?? this.area.label.toUpperCase();
-    setPixelText(this.questText, `${this.hudPrefix ?? base} - ${stepLabel}`);
+    setPixelText(this.questText, `${this.hudPrefix ?? base}\n${stepLabel}`);
+    // The box grows with the wrapped text (portrait screens are narrow).
+    this.questBox.setSize(SCREEN.w - 8, this.questText.getTextBounds(true).local.height + 8);
   }
 
   private drawChests(): void {

@@ -14,12 +14,13 @@ import { getArea, getEnemy, getItem, type EnemyDefinition } from "../game/conten
 import { getUnlockedDadSkills, type DadSkillDefinition } from "../game/dadSkills";
 import { getDadBrainLine, getDadCombatLine, getDadLine, getDadMovieQuote, getEnemyBanter } from "../game/dadVoice";
 import { balance } from "../game/dragonWarriorMath";
-import { DialogueBox } from "../game/DialogueBox";
+import { DialogueBox, dialogueTop } from "../game/DialogueBox";
 import { music } from "../game/music/MusicDirector";
 import type { BattleOutcome, DialogueLine } from "../game/engine/script";
 import { getGameState, saveGameState } from "../game/session";
 import { clearStatuses, removeStatus, statusLabel } from "../game/status";
 import type { GameState } from "../game/state";
+import { SCREEN } from "../game/screen";
 import { addPixelText, setPixelText } from "../game/uiText";
 
 export interface BattleSceneData {
@@ -38,6 +39,7 @@ type Phase = "idle" | "say" | "command" | "item" | "skill";
 type Choice = { command: Command; itemId?: string; skillId?: string };
 
 const DEFAULT_BACKDROP = "#1c2630";
+const TOP_H = 44; // status and command windows: 5 text lines
 const DEPTH = 40; // under the DialogueBox (70+) so its speaker label stays visible
 
 export class BattleScene extends Phaser.Scene {
@@ -282,10 +284,9 @@ export class BattleScene extends Phaser.Scene {
   private navigateCommands(): void {
     const { up, down, left, right } = this.cursors;
     const before = this.selectedCommand;
-    if (Phaser.Input.Keyboard.JustDown(up)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand - 2, 0, 4);
-    if (Phaser.Input.Keyboard.JustDown(down)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand + 2, 0, 4);
-    if (Phaser.Input.Keyboard.JustDown(left)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand - 1, 0, 4);
-    if (Phaser.Input.Keyboard.JustDown(right)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand + 1, 0, 4);
+    // One column (portrait). Left/right also step, so either habit works.
+    if (Phaser.Input.Keyboard.JustDown(up) || Phaser.Input.Keyboard.JustDown(left)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand - 1, 0, 4);
+    if (Phaser.Input.Keyboard.JustDown(down) || Phaser.Input.Keyboard.JustDown(right)) this.selectedCommand = Phaser.Math.Wrap(this.selectedCommand + 1, 0, 4);
     if (before !== this.selectedCommand) this.renderCommands();
   }
 
@@ -419,11 +420,7 @@ export class BattleScene extends Phaser.Scene {
     });
     rows.push(`${this.selectedSkill === this.skillChoices.length ? ">" : " "}BACK`);
     rows.push(` ${this.describeSelectedSkill(dp)}`);
-    const height = rows.length * 7 + 12;
-    this.itemBox.setSize(180, height).setPosition(226, 31 + height / 2).setVisible(true);
-    this.itemBox.setOrigin(0.5, 0.5);
-    this.itemText.setPosition(141, 37);
-    setPixelText(this.itemText, rows.join("\n"));
+    this.showPicker(rows);
     this.itemText.setVisible(true);
     this.commandBox.setVisible(false);
     this.commandText.setVisible(false);
@@ -431,70 +428,76 @@ export class BattleScene extends Phaser.Scene {
 
   // ── Windows ────────────────────────────────────────────────────────────────
 
+  /**
+   * Portrait battle layout (any SCREEN size, min 144x240):
+   *
+   *   ┌ status ─────┐┌ commands ──┐   top row, TOP_H tall
+   *   └─────────────┘└────────────┘
+   *   ┌ enemy window ──────────────┐   name/HP at the top, sprite stands on the bottom
+   *   │            (sprite)        │   edge at native size (48 regular, 96 boss)
+   *   └────────────────────────────┘
+   *   ┌ message window ─────────────┐  shared DialogueBox
+   *
+   * Item and skill pickers open over the enemy window, full width.
+   */
   private createWindows(): void {
-    const panel = (x: number, y: number, w: number, h: number, fill = 0x111827) =>
-      this.add.rectangle(x, y, w, h, fill, 0.94).setStrokeStyle(2, 0xf8fafc).setDepth(DEPTH);
+    const { w } = SCREEN;
+    const panel = (x: number, y: number, pw: number, ph: number, fill = 0x111827) =>
+      this.add.rectangle(x, y, pw, ph, fill, 0.94).setOrigin(0, 0).setStrokeStyle(2, 0xf8fafc).setDepth(DEPTH);
 
-    panel(48, 78, 76, 92);
-    this.statusText = addPixelText(this, 16, 38, "", 7).setDepth(DEPTH + 1);
+    const half = Math.floor((w - 12) / 2);
+    panel(4, 4, half, TOP_H);
+    this.statusText = addPixelText(this, 9, 8, "", 7).setDepth(DEPTH + 1);
 
     const view = this.enemy.battleView ?? {};
     const backdrop = view.backdrop ?? getArea(this.battleData.areaId).backdrop ?? DEFAULT_BACKDROP;
     // Sprites made to the v1.4 standard (48 px regular, 96 px boss) draw at native size, so
-    // every source pixel is one game pixel. The window keeps its bottom edge (y 115) and grows
-    // upward to fit a boss. Enemies that still set width/height (quest 3 art, 128 px sources)
-    // keep the old squash-to-fit path until their art is redone.
-    // The mobile/portrait layout work will replace this window.
+    // every source pixel is one game pixel. Enemies that still set width/height (older art,
+    // 128 px sources) keep the squash-to-fit path until their art is redone.
     const texture = this.enemy.battleTexture ?? "__MISSING";
     const legacy = view.width !== undefined || view.height !== undefined;
-    const spriteH = !legacy && this.textures.exists(texture)
-      ? this.textures.get(texture).getSourceImage().height
-      : 0;
-    const visibleH = spriteH - this.emptyTopRows(texture, spriteH);
-    const big = visibleH > 48;
-    const boxBottom = big ? 121 : 115; // 121 still clears the message window (top edge y 125)
-    const boxH = Math.max(62, visibleH + (big ? 30 : 18) + 2); // band for up to 3 lines of name/HP text
-    const boxTop = boxBottom - boxH;
-    this.enemyBox = this.add.rectangle(154, boxBottom - boxH / 2, 108, boxH, Phaser.Display.Color.HexStringToColor(backdrop).color)
+    const boxTop = 4 + TOP_H + 4;
+    const boxBottom = dialogueTop() - 3;
+    const boxH = boxBottom - boxTop;
+    const cx = Math.floor(w / 2);
+    this.enemyBox = this.add.rectangle(4, boxTop, w - 8, boxH, Phaser.Display.Color.HexStringToColor(backdrop).color)
+      .setOrigin(0, 0)
       .setStrokeStyle(2, 0xf8fafc)
       .setDepth(DEPTH);
     this.enemySprite = legacy
-      ? this.add.image(154, view.y ?? 92, texture).setDisplaySize(view.width ?? 42, view.height ?? 42)
-      : this.add.image(154, boxBottom - 2, texture).setOrigin(0.5, 1); // scale 1: one texel per game pixel
+      ? this.add.image(cx, boxBottom - 3, texture).setOrigin(0.5, 1).setDisplaySize(view.width ?? 42, view.height ?? 42)
+      : this.add.image(cx, boxBottom - 3, texture).setOrigin(0.5, 1); // scale 1: one texel per game pixel
     this.enemySprite.setDepth(DEPTH + 1).setVisible(Boolean(this.enemy.battleTexture));
     if (view.tint) this.enemySprite.setTint(Phaser.Display.Color.HexStringToColor(view.tint).color);
-    this.enemyText = addPixelText(this, 108, boxTop + 3, "", 6).setMaxWidth(96).setDepth(DEPTH + 2);
+    this.enemyText = addPixelText(this, 9, boxTop + 4, "", 6).setMaxWidth(w - 18).setDepth(DEPTH + 2);
 
-    this.commandBox = panel(256, 58, 120, 58).setVisible(false);
-    this.commandText = addPixelText(this, 204, 38, "", 7).setDepth(DEPTH + 1).setVisible(false);
+    const cmdX = 4 + half + 4;
+    this.commandBox = panel(cmdX, 4, w - cmdX - 4, TOP_H).setVisible(false);
+    this.commandText = addPixelText(this, cmdX + 5, 8, "", 7).setDepth(DEPTH + 1).setVisible(false);
 
-    this.itemBox = panel(256, 58, 120, 58).setDepth(DEPTH + 2).setVisible(false);
-    this.itemText = addPixelText(this, 202, 34, "", 6).setDepth(DEPTH + 3).setVisible(false);
+    this.itemBox = panel(4, boxTop, w - 8, 40).setDepth(DEPTH + 2).setVisible(false);
+    this.itemText = addPixelText(this, 9, boxTop + 5, "", 6).setMaxWidth(w - 18).setDepth(DEPTH + 3).setVisible(false);
   }
 
-  /** Fully transparent rows at the top of a texture (sprites stand on the bottom edge). */
-  private emptyTopRows(key: string, height: number): number {
-    if (height === 0) return 0;
-    const width = this.textures.get(key).getSourceImage().width;
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        if ((this.textures.getPixelAlpha(x, y, key) ?? 0) > 0) return y;
-      }
-    }
-    return height;
+  /** Item / skill list over the enemy window. */
+  private showPicker(rows: string[]): void {
+    setPixelText(this.itemText, rows.join("\n"));
+    const height = this.itemText.getTextBounds(true).local.height + 10;
+    this.itemBox.setSize(SCREEN.w - 8, height).setVisible(true);
   }
 
   private renderPanels(snap: BattleSnapshot): void {
     const p = this.state.player;
     const status = statusLabel(this.state, "\n");
-    setPixelText(this.statusText, `${p.name || "DAD"}\nLV ${p.level}\nHP ${snap.heroHp}/${snap.heroMaxHp}\nDP ${p.dadPoints}/${p.maxDadPoints}\nCASH ${p.cash}\nXP ${p.xp}${status ? `\n${status}` : ""}`);
+    // Love points and XP live in the menu; the battle panel keeps what a fight needs.
+    setPixelText(this.statusText, `${p.name || "DAD"}\nLV ${p.level}\nHP ${snap.heroHp}/${snap.heroMaxHp}\nDP ${p.dadPoints}/${p.maxDadPoints}${status ? `\n${status.split("\n")[0]}` : ""}`);
     setPixelText(this.enemyText, `${snap.enemy.name}\nHP ${snap.enemyHp}/${snap.enemyMaxHp}`);
     this.enemySprite.setAlpha(snap.enemyHp <= 0 ? 0.25 : 1);
   }
 
   private renderCommands(): void {
     const label = (i: number) => `${i === this.selectedCommand ? ">" : " "}${COMMANDS[i]}`;
-    setPixelText(this.commandText, `${label(0).padEnd(8)} ${label(1)}\n${label(2).padEnd(8)} ${label(3)}`);
+    setPixelText(this.commandText, COMMANDS.map((_, i) => label(i)).join("\n"));
     this.commandBox.setVisible(true);
     this.commandText.setVisible(true);
   }
@@ -507,11 +510,7 @@ export class BattleScene extends Phaser.Scene {
       return `${i === this.selectedItem ? ">" : " "}${name}${count > 1 ? ` x${count}` : ""}`;
     });
     rows.push(`${this.selectedItem === this.itemChoices.length ? ">" : " "}BACK`);
-    const height = Math.max(58, rows.length * 9 + 14);
-    this.itemBox.setSize(140, height).setPosition(246, 29 + height / 2).setVisible(true);
-    this.itemBox.setOrigin(0.5, 0.5);
-    this.itemText.setPosition(180, 36);
-    setPixelText(this.itemText, rows.join("\n"));
+    this.showPicker(rows);
     this.itemText.setVisible(true);
     this.commandBox.setVisible(false);
     this.commandText.setVisible(false);
