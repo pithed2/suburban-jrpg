@@ -119,6 +119,9 @@ const HOMEDEPOT_RETURN_COL = 11;
 const HOMEDEPOT_RETURN_ROW = 3;
 const BACKYARD_RETURN_COL = 32;
 const BACKYARD_RETURN_ROW = 9;
+// After a defeat: on the rug between the couch and the coffee table, near the wife.
+const RECLINER_COL = 10;
+const RECLINER_ROW = 7;
 
 
 // ── Floor frame lookup ─────────────────────────────────────────────────────
@@ -173,7 +176,7 @@ const FURNITURE: [number, number, HouseFrame, boolean?][] = [
 ];
 
 // ── Scene ─────────────────────────────────────────────────────────────────
-type NeighborhoodSpawn = "default" | "basement" | "garage" | "bathroom" | "homedepot" | "backyard";
+type NeighborhoodSpawn = "default" | "basement" | "garage" | "bathroom" | "homedepot" | "backyard" | "recliner";
 
 export class NeighborhoodScene extends Phaser.Scene {
   private mover!: GridMover;
@@ -265,6 +268,7 @@ export class NeighborhoodScene extends Phaser.Scene {
       bathroom: { col: BATHROOM_RETURN_COL, row: BATHROOM_RETURN_ROW },
       homedepot: { col: HOMEDEPOT_RETURN_COL, row: HOMEDEPOT_RETURN_ROW },
       backyard: { col: BACKYARD_RETURN_COL, row: BACKYARD_RETURN_ROW },
+      recliner: { col: RECLINER_COL, row: RECLINER_ROW },
     };
     const spawn = spawnTable[this.spawn] ?? spawnTable.default;
     const spawnCol = spawn.col;

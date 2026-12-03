@@ -11,9 +11,9 @@ import * as tunnels from "../src/game/maps/tunnels";
 
 interface MapModule { MAP: number[][]; F: number; X: number }
 
-const DUNGEONS: Array<{ id: string; map: MapModule; spawn: [number, number]; blocked?: string[] }> = [
+const DUNGEONS: Array<{ id: string; map: MapModule; spawn: [number, number]; blocked?: string[]; brickMargin?: boolean }> = [
   { id: "garage", map: garage, spawn: [13, 1] },
-  { id: "basement", map: basement, spawn: [17, 1], blocked: ["32,19", "33,19", "32,20", "33,20"] },
+  { id: "basement", map: basement, spawn: [17, 1], blocked: ["32,19", "33,19", "32,20", "33,20"], brickMargin: true },
   { id: "bathroom", map: bathroom, spawn: [11, 2] },
   { id: "backyard", map: backyard, spawn: [17, 2], blocked: ["33,11"] },
   { id: "tunnels", map: tunnels, spawn: [4, 2], blocked: tunnels.ORNAMENTS.map(([c, r]) => `${c},${r}`) },
@@ -42,6 +42,18 @@ export function checkMaps(print = false): string[] {
       if (spot.solid && !onFloor) problems.push(`${dungeon.id}: solid hotspot ${spot.id} is not on a floor tile`);
       const near = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dc, dr]) => seen.has(`${spot.col + dc},${spot.row + dr}`));
       if (!near) problems.push(`${dungeon.id}: hotspot ${spot.id} at ${spot.col},${spot.row} cannot be reached`);
+    }
+
+    // The basement draws its outer ring as a thin edge with black beyond, so
+    // floor must stay off the ring and the tile next to it (top row excepted:
+    // the entry room sits under the ledge by design).
+    if (dungeon.brickMargin) {
+      const rows = MAP.length;
+      const cols = MAP[0].length;
+      MAP.forEach((row, r) => row.forEach((t, c) => {
+        if (t !== F) return;
+        if (c < 2 || c > cols - 3 || r > rows - 3) problems.push(`${dungeon.id}: floor at ${c},${r} touches the outer edge`);
+      }));
     }
 
     const floor = MAP.flat().filter((t) => t === F).length;

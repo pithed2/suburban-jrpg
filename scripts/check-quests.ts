@@ -119,7 +119,7 @@ async function main(): Promise<void> {
   host.nextOutcome = "defeat";
   await at("basement", "coil");
   check("coil with breaker on warns about the zap", said("Certified Zap"));
-  check("coil defeat sends Dad home", host.gotos[0] === "NeighborhoodScene:basement" && !state.flags.bossDefeated);
+  check("coil defeat wakes Dad in the living room", host.gotos[0] === "NeighborhoodScene:recliner" && !state.flags.bossDefeated);
 
   await at("basement", "breaker");
   check("breaker flips off, step defeat-heating-coil", state.flags.circuitBreakerOff && step() === "defeat-heating-coil");
@@ -217,6 +217,10 @@ async function main(): Promise<void> {
   await at("backyard", "shed");
   check("shed restores HP", state.player.hp === state.player.maxHp && hpBefore > 0);
 
+  host.nextOutcome = "defeat";
+  await at("tunnels", "moleking");
+  check("Mole King defeat wakes Dad in the living room, not the backyard", host.gotos[0] === "NeighborhoodScene:recliner" && !state.flags.moleKingDefeated);
+  host.nextOutcome = "victory";
   await at("tunnels", "moleking");
   check("Mole King fight starts with castor oil line", host.battles[0] === "mole-king" && said("castor oil pellets"));
   check("Mole King victory: step return-to-wife-lawn, back to the backyard", state.flags.moleKingDefeated && step() === "return-to-wife-lawn" && host.gotos[0] === "BackyardScene:tunnels");
