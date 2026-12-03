@@ -1,7 +1,8 @@
 /**
  * Dev menu. Opens over the paused game when the secret code is entered (see
  * src/game/devCode.ts). Keyboard: Up/Down pick a row, Left/Right pick a quest,
- * Space or Enter does it, Esc closes. Touch: tap a row or a quest number.
+ * Space or Enter (pad A) does it, Esc (pad B) closes. Touch: tap a row or a
+ * quest number. Sized for the narrow portrait screen (144 px wide and up).
  * Jump and clear save ask for a second press.
  */
 import Phaser from "phaser";
@@ -9,6 +10,7 @@ import { items } from "../game/content";
 import { jumpableQuestNumbers } from "../game/devJump";
 import { applyExperienceAndLevelUps, getNextLevelXp } from "../game/dragonWarriorMath";
 import { quests } from "../game/quests";
+import { KEY } from "../game/screen";
 import { clearSavedGameState, getGameState, jumpToQuestGameState, saveGameState } from "../game/session";
 import { addPixelText, setPixelText } from "../game/uiText";
 
@@ -20,6 +22,9 @@ interface DevRow {
 }
 
 const ROW_H = 12;
+const TOP = 20;
+/** Row 0 (jump) has the quest numbers on the line under it. */
+const rowY = (index: number) => TOP + index * ROW_H + (index > 0 ? ROW_H : 0);
 const CASH_STEP = 200;
 
 export class DevMenuScene extends Phaser.Scene {
@@ -62,7 +67,7 @@ export class DevMenuScene extends Phaser.Scene {
 
     this.rows = [
       {
-        label: () => "JUMP TO QUEST:",
+        label: () => "JUMP TO QUEST",
         confirm: true,
         run: () => this.jump(jumpable[this.questPick]),
       },
@@ -74,7 +79,7 @@ export class DevMenuScene extends Phaser.Scene {
         },
       },
       {
-        label: () => "FULL HEAL (HP + DP)",
+        label: () => "FULL HEAL",
         run: () => {
           state().player.hp = state().player.maxHp;
           state().player.dadPoints = state().player.maxDadPoints;
@@ -82,7 +87,7 @@ export class DevMenuScene extends Phaser.Scene {
         },
       },
       {
-        label: () => `LEVEL UP (NOW LV ${state().player.level})`,
+        label: () => `LEVEL UP (LV ${state().player.level})`,
         run: () => {
           const next = getNextLevelXp(state().player.level);
           if (next === undefined) {
@@ -94,14 +99,14 @@ export class DevMenuScene extends Phaser.Scene {
         },
       },
       {
-        label: () => `+${CASH_STEP} LOVE POINTS (NOW ${state().player.cash})`,
+        label: () => `+${CASH_STEP} LOVE (${state().player.cash})`,
         run: () => {
           state().player.cash += CASH_STEP;
           this.say(`+${CASH_STEP} LOVE POINTS.`);
         },
       },
       {
-        label: () => "3 OF EVERY CONSUMABLE",
+        label: () => "3 OF EACH ITEM",
         run: () => {
           items.filter((item) => item.kind === "consumable")
             .forEach((item) => state().player.inventory.push(item.id, item.id, item.id));
@@ -109,7 +114,7 @@ export class DevMenuScene extends Phaser.Scene {
         },
       },
       {
-        label: () => "CLEAR SAVE + RESTART",
+        label: () => "CLEAR SAVE",
         confirm: true,
         run: () => {
           clearSavedGameState();
@@ -124,22 +129,22 @@ export class DevMenuScene extends Phaser.Scene {
       .setInteractive(); // swallow taps between rows
     addPixelText(this, width / 2, 6, "DEV MENU", 6).setOrigin(0.5, 0).setTint(0x22d3ee);
 
-    const top = 20;
-    this.cursor = addPixelText(this, 8, top, ">", 6).setTint(0xfacc15);
+    this.cursor = addPixelText(this, 6, TOP, ">", 6).setTint(0xfacc15);
     this.rowTexts = this.rows.map((row, index) => {
-      const y = top + index * ROW_H;
-      const text = addPixelText(this, 18, y, row.label(), 6);
+      const y = rowY(index);
+      const text = addPixelText(this, 14, y, row.label(), 6);
       // Full-width hit area so a thumb does not have to land on the letters.
       this.add.zone(0, y - 3, width, ROW_H).setOrigin(0, 0).setInteractive()
         .on("pointerup", () => (index === 0 ? this.select(0) : this.press(index)));
       return text;
     });
 
-    // Quest buttons sit on the jump row, after its label.
+    // Quest buttons sit on their own line under the jump row.
     this.questTexts = jumpable.map((questNumber, pick) => {
-      const x = 112 + pick * 18;
-      const text = addPixelText(this, x, top, String(questNumber), 6);
-      this.add.zone(x - 5, top - 3, 16, ROW_H).setOrigin(0, 0).setInteractive()
+      const x = 20 + pick * 14;
+      const y = TOP + ROW_H;
+      const text = addPixelText(this, x, y, String(questNumber), 6);
+      this.add.zone(x - 4, y - 3, 14, ROW_H).setOrigin(0, 0).setInteractive()
         .on("pointerup", () => {
           this.questPick = pick;
           this.press(0);
@@ -147,8 +152,8 @@ export class DevMenuScene extends Phaser.Scene {
       return text;
     });
 
-    this.status = addPixelText(this, 8, height - 22, "", 6).setTint(0x94a3b8).setMaxWidth(width - 16);
-    addPixelText(this, 8, height - 10, "ARROWS + SPACE, OR TAP. ESC CLOSES.", 6).setTint(0x475569);
+    this.status = addPixelText(this, 6, rowY(this.rows.length) + 6, "", 6).setTint(0x94a3b8).setMaxWidth(width - 12);
+    addPixelText(this, 6, height - 10, `${KEY.confirm}=GO ${KEY.cancel}=CLOSE`, 6).setTint(0x475569);
 
     this.input.keyboard?.on("keydown", this.handleKey, this);
     this.render();
@@ -223,7 +228,7 @@ export class DevMenuScene extends Phaser.Scene {
     this.questTexts.forEach((text, pick) => {
       text.setTint(pick === this.questPick ? (this.armed === 0 ? 0xf87171 : 0x22d3ee) : 0x64748b);
     });
-    this.cursor.setY(20 + this.selected * ROW_H);
+    this.cursor.setY(rowY(this.selected));
     if (this.selected === 0 && this.armed !== 0) {
       const quest = quests[this.pickedQuestNumber() - 1];
       if (quest) this.say(`Q${this.pickedQuestNumber()}: ${quest.title}`);

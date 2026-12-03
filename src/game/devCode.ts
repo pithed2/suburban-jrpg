@@ -2,7 +2,9 @@
  * Secret code that opens the dev menu (DevMenuScene).
  *
  * Keyboard: Up Up Down Down Left Right Left Right B A.
- * Touch:    swipe Up Up Down Down Left Right Left Right, then tap twice.
+ * Touch pad: the same on the d-pad, then the B and A buttons. The pad sends
+ *           Escape for B and Space for A, so those count as B and A too.
+ * Swipes:   swipe Up Up Down Down Left Right Left Right on the game, then tap twice.
  *
  * The code only works where a scene allows it (allowDevCode): the title card,
  * the opening monologue, name entry, and the M menu while it is open. Each
@@ -75,6 +77,8 @@ export function gestureToken(dx: number, dy: number, ms: number): CodeToken | nu
 
 const KEY_TOKENS: Record<string, CodeToken> = {
   ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R", KeyB: "B", KeyA: "A",
+  // On-screen pad buttons (src/game/touchPad.ts): B sends Escape, A sends Space.
+  Escape: "B", Space: "A",
 };
 
 const gates = new Map<Phaser.Scene, () => boolean>();
@@ -108,6 +112,8 @@ export function installDevCode(game: Phaser.Game, open: () => void): void {
       return;
     }
     const done = keys.push(token, event.timeStamp);
+    // Keep the last two presses from also typing a letter, closing a window
+    // or advancing the intro.
     if ((token === "B" || token === "A") && (done || keys.progress > 8)) {
       event.preventDefault();
       event.stopImmediatePropagation();
