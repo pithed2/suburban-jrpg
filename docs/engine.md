@@ -72,7 +72,7 @@ A chest with a `loot` table needs no event. The field opens it and rolls the tab
 ```
 
 - `weight` sets how often an entry wins against the other entries.
-- `cash: [min, max]` gives Love Points. `item` gives one item.
+- `cash: [min, max]` gives Love Points. `item` gives one item. `items: [...]` gives several at once.
 - A second open shows "Empty."
 - An event with the same id as the hotspot replaces the loot rule. Use an event for a chest with fixed contents (for example `chest:mallet`).
 - The `{ "loot": [...] }` action rolls a table from any script.

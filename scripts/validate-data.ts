@@ -72,7 +72,8 @@ export function validateContent(): string[] {
     for (const entry of table) {
       if (!(entry.weight > 0)) problems.push(`${where}: loot weight must be > 0`);
       if (entry.item && !itemIds.has(entry.item)) problems.push(`${where}: unknown loot item ${entry.item}`);
-      if (!entry.item && !entry.cash) problems.push(`${where}: loot entry gives nothing`);
+      for (const id of entry.items ?? []) if (!itemIds.has(id)) problems.push(`${where}: unknown loot item ${id}`);
+      if (!entry.item && !entry.cash && !entry.items?.length) problems.push(`${where}: loot entry gives nothing`);
       if (entry.cash && entry.cash[0] > entry.cash[1]) problems.push(`${where}: loot cash range is reversed`);
     }
   };

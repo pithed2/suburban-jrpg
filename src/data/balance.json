@@ -84,121 +84,121 @@
     {
       "level": 11,
       "xp": 2100,
-      "maxHp": 102,
-      "maxDadPoints": 33,
-      "strength": 44,
+      "maxHp": 108,
+      "maxDadPoints": 35,
+      "strength": 46,
       "agility": 30
     },
     {
       "level": 12,
       "xp": 2950,
-      "maxHp": 109,
-      "maxDadPoints": 35,
-      "strength": 47,
+      "maxHp": 132,
+      "maxDadPoints": 42,
+      "strength": 56,
       "agility": 32
     },
     {
       "level": 13,
       "xp": 4000,
-      "maxHp": 116,
-      "maxDadPoints": 38,
-      "strength": 50,
+      "maxHp": 139,
+      "maxDadPoints": 45,
+      "strength": 59,
       "agility": 35
     },
     {
       "level": 14,
       "xp": 5300,
-      "maxHp": 123,
-      "maxDadPoints": 40,
-      "strength": 53,
+      "maxHp": 146,
+      "maxDadPoints": 47,
+      "strength": 62,
       "agility": 37
     },
     {
       "level": 15,
       "xp": 6900,
-      "maxHp": 130,
-      "maxDadPoints": 43,
-      "strength": 56,
+      "maxHp": 153,
+      "maxDadPoints": 50,
+      "strength": 65,
       "agility": 40
     },
     {
       "level": 16,
       "xp": 8800,
-      "maxHp": 137,
-      "maxDadPoints": 45,
-      "strength": 59,
+      "maxHp": 160,
+      "maxDadPoints": 52,
+      "strength": 68,
       "agility": 42
     },
     {
       "level": 17,
       "xp": 11000,
-      "maxHp": 144,
-      "maxDadPoints": 48,
-      "strength": 62,
+      "maxHp": 167,
+      "maxDadPoints": 55,
+      "strength": 71,
       "agility": 45
     },
     {
       "level": 18,
       "xp": 13600,
-      "maxHp": 151,
-      "maxDadPoints": 50,
-      "strength": 65,
+      "maxHp": 174,
+      "maxDadPoints": 57,
+      "strength": 74,
       "agility": 47
     },
     {
       "level": 19,
       "xp": 16600,
-      "maxHp": 158,
-      "maxDadPoints": 53,
-      "strength": 68,
+      "maxHp": 181,
+      "maxDadPoints": 60,
+      "strength": 77,
       "agility": 50
     },
     {
       "level": 20,
       "xp": 20000,
-      "maxHp": 165,
-      "maxDadPoints": 55,
-      "strength": 71,
+      "maxHp": 188,
+      "maxDadPoints": 62,
+      "strength": 80,
       "agility": 52
     },
     {
       "level": 21,
       "xp": 24000,
-      "maxHp": 172,
-      "maxDadPoints": 58,
-      "strength": 74,
+      "maxHp": 195,
+      "maxDadPoints": 65,
+      "strength": 83,
       "agility": 55
     },
     {
       "level": 22,
       "xp": 28600,
-      "maxHp": 179,
-      "maxDadPoints": 60,
-      "strength": 77,
+      "maxHp": 202,
+      "maxDadPoints": 67,
+      "strength": 86,
       "agility": 57
     },
     {
       "level": 23,
       "xp": 33800,
-      "maxHp": 186,
-      "maxDadPoints": 63,
-      "strength": 80,
+      "maxHp": 209,
+      "maxDadPoints": 70,
+      "strength": 89,
       "agility": 60
     },
     {
       "level": 24,
       "xp": 39600,
-      "maxHp": 193,
-      "maxDadPoints": 65,
-      "strength": 83,
+      "maxHp": 216,
+      "maxDadPoints": 72,
+      "strength": 92,
       "agility": 62
     },
     {
       "level": 25,
       "xp": 46000,
-      "maxHp": 200,
-      "maxDadPoints": 68,
-      "strength": 86,
+      "maxHp": 223,
+      "maxDadPoints": 75,
+      "strength": 95,
       "agility": 65
     }
   ],
@@ -278,7 +278,7 @@
         "armor": "grass-stained-sneakers"
       },
       "boss": "mole-king",
-      "note": "Mole King. Needs 3 burrows plugged. With castor oil: about 35% LV9, 60% LV10, 75% LV11, 96% LV12. Without: 0% at LV11."
+      "note": "Mole King. Needs 3 burrows plugged. Win rates here start at full HP/DP; run `npm run mole` for the real run (walk down, chests, drops). Target with castor oil, sneakers and spade after the walk down: about 30% LV10, 60% LV11, 90% LV12, 0% LV9 (Duct Tape Solution is LV10)."
     }
   }
 }

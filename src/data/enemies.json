@@ -1387,7 +1387,7 @@
             "hasCastorOil"
           ]
         },
-        "startMessage": "The Mole King smells the castor oil. His whiskers droop.",
+        "startMessage": "The Mole King smells the castor oil. His whiskers droop.\nCASTOR OIL: his hits are weaker and his hide is softer.",
         "defenseScale": 0.6,
         "attackScale": 0.8,
         "banter": "moleKingOiled"

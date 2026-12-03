@@ -47,7 +47,7 @@
   {
     "id": "duct-tape-solution",
     "name": "Duct Tape Solution",
-    "levelRequired": 9,
+    "levelRequired": 10,
     "cost": 7,
     "kind": "heal",
     "healMin": 36,

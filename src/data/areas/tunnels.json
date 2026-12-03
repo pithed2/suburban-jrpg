@@ -316,23 +316,25 @@
         "frame": 0,
         "loot": [
           {
-            "weight": 4,
-            "cash": [
-              30,
-              60
+            "weight": 2,
+            "items": [
+              "leftover-pizza",
+              "energy-drink"
             ]
           },
           {
-            "weight": 2,
-            "item": "leftover-pizza"
+            "weight": 1,
+            "items": [
+              "grilled-bratwurst",
+              "energy-drink"
+            ]
           },
           {
-            "weight": 2,
-            "item": "energy-drink"
-          },
-          {
-            "weight": 2,
-            "item": "grilled-bratwurst"
+            "weight": 1,
+            "items": [
+              "cold-coffee",
+              "cold-coffee"
+            ]
           }
         ],
         "tint": "#ffd54f"
