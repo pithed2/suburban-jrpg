@@ -23,6 +23,7 @@ import { DialogueRunner, type DialogueInput } from "../game/DialogueRunner";
 import { getGameState, saveGameState } from "../game/session";
 import { completeQuestStep, setActiveQuestStep } from "../game/state";
 import { music } from "../game/music/MusicDirector";
+import { KEY, SCREEN } from "../game/screen";
 import { addPixelText } from "../game/uiText";
 
 // ── Phase ─────────────────────────────────────────────────────────────────
@@ -73,53 +74,60 @@ export class StoryIntroScene extends Phaser.Scene {
   // ── Title card ────────────────────────────────────────────────────────────
 
   private drawBackground(): void {
-    this.add.rectangle(160, 90, 320, 180, 0x050a0f);
+    const { w, h } = SCREEN;
+    this.add.rectangle(0, 0, w, h, 0x050a0f).setOrigin(0, 0);
     // Subtle scanline feel
-    for (let y = 0; y < 180; y += 4) {
-      this.add.rectangle(160, y + 1, 320, 1, 0x000000, 0.15);
+    for (let y = 0; y < h; y += 4) {
+      this.add.rectangle(0, y + 1, w, 1, 0x000000, 0.15).setOrigin(0, 0);
     }
   }
 
   private drawTitleCard(): void {
+    const { w, h } = SCREEN;
+    const cx = Math.floor(w / 2);
+    // Stack the card in the middle of whatever height we have.
+    const top = Math.floor((h - 200) / 2);
+
     // Outer decorative border
-    this.add.rectangle(160, 90, 308, 164, 0x0f1f2e)
+    this.add.rectangle(4, 4, w - 8, h - 8, 0x0f1f2e)
+      .setOrigin(0, 0)
       .setStrokeStyle(2, 0x1e3a5f);
 
     // Game title block
-    this.add.rectangle(160, 44, 260, 44, 0x050a0f, 0.97)
+    this.add.rectangle(cx, top + 28, w - 20, 44, 0x050a0f, 0.97)
       .setStrokeStyle(2, 0xfacc15);
-    addPixelText(this, 160, 24, "THE IN-LAWS", 10)
+    addPixelText(this, cx, top + 10, "THE IN-LAWS", 10)
       .setOrigin(0.5, 0)
       .setTint(0xfacc15);
-    addPixelText(this, 160, 40, "ARE COMING", 10)
+    addPixelText(this, cx, top + 28, "ARE COMING", 10)
       .setOrigin(0.5, 0)
       .setTint(0xfacc15);
 
     // Subtitle
-    addPixelText(this, 160, 68, "A SUBURBAN RPG", 6)
+    addPixelText(this, cx, top + 60, "A SUBURBAN RPG", 6)
       .setOrigin(0.5, 0)
       .setTint(0x60a5fa);
 
-    // Flavour line
-    this.add.rectangle(160, 100, 260, 30, 0x0a1525, 0.9)
+    // Flavour lines
+    this.add.rectangle(cx, top + 96, w - 20, 32, 0x0a1525, 0.9)
       .setStrokeStyle(1, 0x1e3a5f);
-    addPixelText(this, 160, 92, "THE DRYER IS BROKEN.", 6)
+    addPixelText(this, cx, top + 86, "THE DRYER IS BROKEN.", 6)
       .setOrigin(0.5, 0)
       .setTint(0xe2e8f0);
-    addPixelText(this, 160, 104, "THE IN-LAWS ARE COMING.", 6)
+    addPixelText(this, cx, top + 98, "THE IN-LAWS ARE COMING.", 6)
       .setOrigin(0.5, 0)
       .setTint(0xe2e8f0);
 
     // Copyright-style footer
-    addPixelText(this, 160, 128, "ONE DAD. FOURTEEN DAYS.", 6)
+    addPixelText(this, cx, top + 128, "ONE DAD. FOURTEEN DAYS.", 6)
       .setOrigin(0.5, 0)
       .setTint(0x64748b);
-    addPixelText(this, 160, 140, "NO REFUNDS.", 6)
+    addPixelText(this, cx, top + 140, "NO REFUNDS.", 6)
       .setOrigin(0.5, 0)
       .setTint(0x64748b);
 
     // Blinking prompt
-    const prompt = addPixelText(this, 160, 162, "- PRESS SPACE TO BEGIN -", 6)
+    const prompt = addPixelText(this, cx, top + 176, `- PRESS ${KEY.confirm} -`, 6)
       .setOrigin(0.5, 0)
       .setTint(0x93c5fd);
     this.tweens.add({
@@ -140,11 +148,11 @@ export class StoryIntroScene extends Phaser.Scene {
     music.playField(this, "home");
 
     // Clear title visuals by drawing over them with the dark background
-    this.add.rectangle(160, 90, 320, 180, 0x050a0f);
+    this.add.rectangle(0, 0, SCREEN.w, SCREEN.h, 0x050a0f).setOrigin(0, 0);
 
-    // Living room (Andy's 144x192 portrait scene) at 1x. The canvas is 180 tall, so the
-    // top 12 px (ceiling trim) are cut and the dialogue box covers the rug at the bottom.
-    this.add.image(160, 180, "intro-scene").setOrigin(0.5, 1);
+    // Living room (Andy's 144x192 portrait scene) at 1x, top-aligned and centered.
+    // On short screens the dialogue box covers the rug at the bottom.
+    this.add.image(Math.floor(SCREEN.w / 2), 0, "intro-scene").setOrigin(0.5, 0);
 
     const name = getGameState().player.name || "DAD";
     const lines = this.buildLines(name);

@@ -6,7 +6,8 @@
  * car drives off the right edge and the scene fades into HardwareStoreScene.
  */
 import Phaser from "phaser";
-import { DialogueBox } from "../game/DialogueBox";
+import { DialogueBox, dialogueTop } from "../game/DialogueBox";
+import { SCREEN } from "../game/screen";
 import { DialogueRunner, type DialogueInput } from "../game/DialogueRunner";
 import { LAWN } from "../game/lawnTiles";
 
@@ -16,7 +17,6 @@ const LINES: DialogueInput[] = [
   { speaker: "DAD'S BRAIN", text: "It's a wonderland in there. A fluorescent, orange-aproned wonderland." },
 ];
 
-const W = 320;
 const TILE = 16;
 // NES palette (tools/nes-palette.json).
 const ASPHALT = 0x7c7c7c;
@@ -57,11 +57,12 @@ export class HDCutScene extends Phaser.Scene {
   }
 
   private drawStreet(): void {
-    const cols = W / TILE;
-    // Front lawns, top and bottom.
-    for (let c = 0; c < cols; c++) {
-      for (const r of [0, 1, 2, 7]) this.add.image(c * TILE + 8, r * TILE + 8, "lawn-tiles", LAWN.grass);
+    const W = SCREEN.w;
+    // Grass everywhere, then the street band centered in the space above the dialogue box.
+    for (let x = 0; x < W; x += TILE) {
+      for (let y = -SCREEN.h; y < 2 * SCREEN.h; y += TILE) this.add.image(x + 8, y + 8, "lawn-tiles", LAWN.grass);
     }
+    this.cameras.main.setScroll(0, -this.streetOffset());
     // Sidewalks with seams, curbs, road, center dashes.
     this.add.rectangle(0, 48, W, 10, SIDEWALK).setOrigin(0, 0);
     this.add.rectangle(0, 102, W, 10, SIDEWALK).setOrigin(0, 0);
@@ -75,7 +76,13 @@ export class HDCutScene extends Phaser.Scene {
     for (let x = 4; x < W; x += 24) this.add.rectangle(x, 79, 12, 2, DASH).setOrigin(0, 0);
   }
 
+  /** Street art is drawn for y 48..112; this shifts it to the middle of the open area. */
+  private streetOffset(): number {
+    return Math.floor((dialogueTop() - 112 - 48) / 2);
+  }
+
   private driveCar(): void {
+    const W = SCREEN.w;
     // Anchor at the wheel baseline (manifest: x 16, y 14). Near lane, heading right.
     const car = this.add.image(-20, 97, "car-cruiser").setOrigin(0.5, 14 / 16);
     const distance = W + 40;

@@ -18,6 +18,7 @@
  */
 
 import Phaser from "phaser";
+import { setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -59,7 +60,7 @@ export class BathroomScene extends Phaser.Scene {
     this.placePlayer();
     this.kit.create();
 
-    this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
+    setFieldBounds(this.cameras.main, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
 
     this.kit.enter();
