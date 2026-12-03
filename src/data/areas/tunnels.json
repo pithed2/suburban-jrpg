@@ -1,6 +1,7 @@
 {
   "id": "tunnels",
   "label": "Mole Tunnels",
+  "music": "tunnels",
   "hud": "MOLE TUNNELS",
   "returnTo": {
     "scene": "BackyardScene",
@@ -398,18 +399,6 @@
           },
           {
             "save": true
-          }
-        ]
-      },
-      {
-        "do": [
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "Cool, damp dirt. The smell of every spring Dad has ever had."
-              ]
-            ]
           }
         ]
       }

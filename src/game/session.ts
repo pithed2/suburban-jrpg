@@ -70,6 +70,7 @@ function normalizeGameState(state: GameState): GameState {
   state.player.agility ??= fallback.player.agility;
   state.player.defense ??= fallback.player.defense;
   state.player.cash ??= fallback.player.cash;
+  state.player.status ??= [];
   state.player.equipment ??= fallback.player.equipment;
   state.player.equipment.weaponId ??= fallback.player.equipment.weaponId;
   state.player.equipment.armorId ??= fallback.player.equipment.armorId;

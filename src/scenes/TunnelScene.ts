@@ -10,7 +10,6 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -35,15 +34,10 @@ export class TunnelScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
   private burrowSprites: Phaser.GameObjects.Image[] = [];
-  private catSprite!: Phaser.GameObjects.Image;
+  private catSprite!: Phaser.GameObjects.Sprite;
   private kingSprite!: Phaser.GameObjects.Image;
 
   constructor() { super("TunnelScene"); }
-
-  preload(): void {
-    loadAudioOnce(this, "dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    loadAudioOnce(this, "mini-boss", "/assets-active/audio/mini-boss.mp3");
-  }
 
   create(): void {
     this.kit = new FieldKit(this, {
@@ -60,10 +54,6 @@ export class TunnelScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, COLS * TILE, ROWS * TILE);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("dramatic-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.kit.enter();
   }
@@ -107,7 +97,19 @@ export class TunnelScene extends Phaser.Scene {
   private placeProps(): void {
     this.burrowSprites = BURROWS.map(({ col, row }) => this.tile(col, row, LAWN.burrow));
     for (const [c, r] of ORNAMENTS) this.tile(c, r, LAWN.gnome);
-    this.catSprite = this.tile(BISCUIT[0], BISCUIT[1], LAWN.cat);
+    // Biscuit: Andy's 2-frame idle (32x16). Long still, short tail flick.
+    if (!this.anims.exists("biscuit-idle")) {
+      this.anims.create({
+        key: "biscuit-idle",
+        frames: [
+          { key: "biscuit-idle", frame: 0, duration: 1400 },
+          { key: "biscuit-idle", frame: 1, duration: 260 },
+        ],
+        repeat: -1,
+      });
+    }
+    this.catSprite = this.add.sprite(BISCUIT[0] * TILE + TILE / 2, BISCUIT[1] * TILE + TILE / 2, "biscuit-idle", 0)
+      .play("biscuit-idle");
     this.kingSprite = this.add.image(KING[0] * TILE + TILE / 2, KING[1] * TILE + TILE / 2, "mole-king")
       .setDisplaySize(24, 24);
     addPixelText(this, (KING[0] - 2) * TILE, (KING[1] - 2) * TILE + 6, "THRONE ROOM", 6).setTint(0xfacc15);

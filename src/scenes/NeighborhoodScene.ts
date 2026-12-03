@@ -15,7 +15,6 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF, WIFE_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -194,10 +193,6 @@ export class NeighborhoodScene extends Phaser.Scene {
     this.spawn = data?.spawn ?? "default";
   }
 
-  preload(): void {
-    loadAudioOnce(this, "comfort-bg", "/assets-active/audio/comfort-bg.mp3");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, { areaId: "house", mover: () => this.mover });
     this.npcTiles.clear();
@@ -209,10 +204,6 @@ export class NeighborhoodScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("comfort-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.kit.enter();
   }
@@ -281,7 +272,6 @@ export class NeighborhoodScene extends Phaser.Scene {
     this.mover = new GridMover(this, dadChar, TILE, spawnCol, spawnRow);
 
     this.wifeChar = new CharacterSprite(this, WIFE_PX.x, WIFE_PX.y, WIFE_DEF);
-    this.wifeChar.setScale(0.5);
     this.wifeChar.face("down");
 
     this.npcTiles.add(`${WIFE_COL},${WIFE_ROW}`);

@@ -1,7 +1,7 @@
 import balanceData from "../data/balance.json";
 import { items, type EnemyDefinition } from "./content";
 import { random, randomInt } from "./engine/rng";
-import { getDadSkillLearnedAtLevel } from "./dadSkills";
+import { getDadSkillLearnedAtLevel, type DadSkillDefinition } from "./dadSkills";
 import type { GameState } from "./state";
 
 export interface DamageRoll {
@@ -63,11 +63,15 @@ export function rollHeroDamage(state: GameState, enemy: EnemyDefinition, defense
   };
 }
 
-export function rollDadSkillDamage(state: GameState, enemy: EnemyDefinition): number {
-  const focus = Math.ceil(state.player.agility / 2) + state.player.level;
-  const enemyResistance = Math.floor((enemy.agility ?? 0) / 4);
-  const baseDamage = Math.max(2, focus + 4 - enemyResistance);
-  return randomInt(Math.max(2, baseDamage - 2), baseDamage + 3);
+/** Fixed-range skill damage, times the enemy's weakness to that skill. */
+export function rollDadSkillDamage(skill: DadSkillDefinition, enemy: EnemyDefinition): number {
+  const base = randomInt(skill.damageMin ?? 5, skill.damageMax ?? 8);
+  const multiplier = getSkillMultiplier(skill, enemy);
+  return multiplier === 0 ? 0 : Math.max(1, Math.round(base * multiplier));
+}
+
+export function getSkillMultiplier(skill: DadSkillDefinition, enemy: EnemyDefinition): number {
+  return enemy.skillMultiplier?.[skill.id] ?? enemy.skillMultiplier?.["*"] ?? 1;
 }
 
 /**

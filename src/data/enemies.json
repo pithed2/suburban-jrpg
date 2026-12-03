@@ -52,7 +52,7 @@
   {
     "id": "angry-dust-bunny",
     "name": "Angry Dust Bunny",
-    "battleTexture": "angry-dust-bunny",
+    "battleTexture": "dust-bunny",
     "level": 2,
     "hp": 18,
     "attack": 4,
@@ -106,6 +106,10 @@
   {
     "id": "icky-spider",
     "name": "Freaky Icky Spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.25
+    },
     "battleTexture": "icky-spider",
     "level": 1,
     "hp": 6,
@@ -158,10 +162,7 @@
     },
     "battleStartMood": "spider",
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95
+      "backdrop": "#1a0a2e"
     }
   },
   {
@@ -220,13 +221,8 @@
       "ambushMessage": "The Evil Heating Coil glows before you can brace yourself."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-coil",
     "banter": "dryerBoss",
-    "battleView": {
-      "width": 48,
-      "height": 42,
-      "y": 95
-    },
     "runChance": 0.38,
     "runMessages": {
       "success": "Dad dives away from the live dryer.\nSomehow, dignity escapes too.",
@@ -368,16 +364,15 @@
       "levelAdvantageBonus": 0.03,
       "maxAmbushChance": 0.38,
       "ambushMessage": "The Olfactory Ninja strikes before Dad even registers the smell."
-    },
-    "battleView": {
-      "width": 44,
-      "height": 44,
-      "y": 93
     }
   },
   {
     "id": "toothpaste-slime",
     "name": "Toothpaste Slime",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.35
+    },
     "battleTexture": "toothpaste-slime",
     "level": 5,
     "hp": 38,
@@ -477,16 +472,14 @@
       "levelAdvantageBonus": 0.02,
       "maxAmbushChance": 0.14,
       "ambushMessage": "The Mold Patch has been waiting behind the shower curtain the entire time."
-    },
-    "battleView": {
-      "width": 48,
-      "height": 48,
-      "y": 93
     }
   },
   {
     "id": "clogged-toilet",
     "name": "Clogged Toilet",
+    "skillMultiplier": {
+      "dad-joke": 0.75
+    },
     "battleTexture": "clogged-toilet-battle",
     "level": 8,
     "hp": 102,
@@ -542,13 +535,10 @@
       "ambushMessage": "The Clogged Toilet groans ominously before Dad can brace himself."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-toilet",
     "banter": "cloggedToilet",
     "battleView": {
-      "backdrop": "#1e3a5f",
-      "width": 48,
-      "height": 42,
-      "y": 95
+      "backdrop": "#1e3a5f"
     }
   },
   {
@@ -595,11 +585,6 @@
       "maxAmbushChance": 0.2,
       "ambushMessage": "A Stink Bug drops from the light fixture onto Dad's neck."
     },
-    "battleView": {
-      "width": 46,
-      "height": 46,
-      "y": 94
-    },
     "drops": [
       {
         "item": "ibuprofen",
@@ -610,7 +595,11 @@
   {
     "id": "rusty-spider",
     "name": "Rusty Garage Spider",
-    "battleTexture": "icky-spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.3
+    },
+    "battleTexture": "rusty-spider",
     "level": 3,
     "hp": 18,
     "attack": 7,
@@ -652,18 +641,18 @@
       "ambushMessage": "Something rust-colored was already on Dad's shoulder."
     },
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95,
-      "tint": "#e07b39"
+      "backdrop": "#1a0a2e"
     },
     "battleStartMood": "spider"
   },
   {
     "id": "damp-spider",
     "name": "Damp Basement Spider",
-    "battleTexture": "icky-spider",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.3
+    },
+    "battleTexture": "damp-spider",
     "level": 3,
     "hp": 20,
     "attack": 8,
@@ -705,11 +694,7 @@
       "ambushMessage": "A Damp Basement Spider lands in Dad's hair. It is cold."
     },
     "battleView": {
-      "backdrop": "#1a0a2e",
-      "width": 54,
-      "height": 41,
-      "y": 95,
-      "tint": "#a8d0f5"
+      "backdrop": "#1a0a2e"
     },
     "drops": [
       {
@@ -722,7 +707,7 @@
   {
     "id": "lint-lord",
     "name": "Lint Lord",
-    "battleTexture": "angry-dust-bunny",
+    "battleTexture": "lint-lord",
     "level": 4,
     "hp": 32,
     "attack": 9,
@@ -763,9 +748,6 @@
       "maxAmbushChance": 0.22,
       "ambushMessage": "The Lint Lord rises from behind the water heater, crowned in dryer fuzz."
     },
-    "battleView": {
-      "tint": "#b388ff"
-    },
     "drops": [
       {
         "item": "ibuprofen",
@@ -776,7 +758,11 @@
   {
     "id": "sump-slime",
     "name": "Sump Slime",
-    "battleTexture": "toothpaste-slime",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.35
+    },
+    "battleTexture": "sump-slime",
     "level": 5,
     "hp": 44,
     "attack": 11,
@@ -818,8 +804,7 @@
       "ambushMessage": "Something in the sump pit lurches up the wall."
     },
     "battleView": {
-      "backdrop": "#0b2a1a",
-      "tint": "#7cb342"
+      "backdrop": "#0b2a1a"
     },
     "drops": [
       {
@@ -831,7 +816,7 @@
   {
     "id": "black-mold",
     "name": "Black Mold",
-    "battleTexture": "mold-patch",
+    "battleTexture": "black-mold",
     "level": 7,
     "hp": 70,
     "attack": 14,
@@ -873,11 +858,7 @@
       "ambushMessage": "The dark corner of the tub was never grout. It was waiting."
     },
     "battleView": {
-      "tint": "#b8c4cc",
-      "backdrop": "#3a3f45",
-      "width": 48,
-      "height": 48,
-      "y": 93
+      "backdrop": "#3a3f45"
     },
     "drops": [
       {
@@ -889,7 +870,12 @@
   {
     "id": "golden-roll",
     "name": "Golden Roll",
-    "battleTexture": "single-ply-sam",
+    "skillMultiplier": {
+      "*": 0
+    },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Golden Roll unspools itself down the hall. Gone.",
+    "battleTexture": "golden-roll",
     "level": 5,
     "hp": 9,
     "attack": 4,
@@ -927,7 +913,6 @@
       "ambushMessage": "The Golden Roll was never in a hurry."
     },
     "battleView": {
-      "tint": "#ffd54a",
       "backdrop": "#3b2f0b"
     }
   },
@@ -988,6 +973,10 @@
   {
     "id": "dandelion-puff",
     "name": "Dandelion Puff",
+    "skillMultiplier": {
+      "deep-sigh": 2,
+      "authoritative-sigh": 2
+    },
     "battleTexture": "dandelion-puff",
     "level": 8,
     "hp": 40,
@@ -1102,6 +1091,10 @@
   {
     "id": "fire-ant-mound",
     "name": "Fire Ant Mound",
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.35
+    },
     "battleTexture": "fire-ant-mound",
     "level": 10,
     "hp": 70,
@@ -1156,6 +1149,10 @@
   {
     "id": "rogue-sprinkler",
     "name": "Rogue Sprinkler Head",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.3
+    },
     "battleTexture": "rogue-sprinkler",
     "level": 10,
     "hp": 80,
@@ -1276,6 +1273,11 @@
   {
     "id": "lucky-clover",
     "name": "Lucky Clover",
+    "skillMultiplier": {
+      "*": 0
+    },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Lucky Clover blows away on a breeze only it can feel.",
     "battleTexture": "lucky-clover",
     "level": 9,
     "hp": 12,
@@ -1314,9 +1316,6 @@
       "ambushMessage": "Four leaves. Dad has never seen four leaves. It sees Dad back."
     },
     "battleView": {
-      "width": 44,
-      "height": 44,
-      "y": 93,
       "backdrop": "#122b0f"
     }
   },
@@ -1379,7 +1378,7 @@
       "ambushMessage": "The floor of the throne room bulges. The Mole King rises."
     },
     "boss": true,
-    "music": "mini-boss",
+    "music": "boss-mole",
     "banter": "moleKing",
     "modifiers": [
       {

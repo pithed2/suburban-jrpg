@@ -24,8 +24,19 @@ export interface EnemyDefinition {
   initiative: EnemyInitiative;
   /** Bosses get boss music, cannot be skipped by encounter cooldowns, etc. */
   boss?: boolean;
-  /** Audio key played during the battle. Loaded by BattleScene. */
+  /** Track id from src/data/music.json for this fight. Bosses set one; others use the area battle track. */
   music?: string;
+  /**
+   * Multiplies Dad Skill damage. Keys are skill ids, or "*" for every skill.
+   * Above 1 is a weakness (dandelion vs sighs: 2), below 1 a resistance
+   * (lucky clover vs everything: 0.25). Omitted means 1.
+   */
+  skillMultiplier?: Record<string, number>;
+  /** Chance per enemy turn that it runs off instead of attacking (no reward). */
+  fleeChance?: number;
+  /** A hit from this enemy can leave a lasting status (see status.ts). */
+  inflicts?: { status: string; chance: number };
+  fleeMessage?: string;
   /** dialogue.json enemyBanter key used after the enemy's turn. */
   banter?: string;
   /** dialogue.json dad.toEnemy mood used when the battle starts. */
@@ -48,10 +59,14 @@ export interface EnemyDefinition {
 export interface BattleView {
   /** Hex color of the enemy window, e.g. "#000000". */
   backdrop?: string;
+  /** Legacy squash-to-fit size. Leave unset for v1.4 sprites, which draw at native size. */
   width?: number;
   height?: number;
   y?: number;
-  /** Hex tint for palette-swapped enemies that share art, e.g. "#ffd54a". */
+  /**
+   * Hex tint for enemies that share art, e.g. "#ffd54a". Tints break the NES palette;
+   * prefer a palette-swapped texture (scripts/art/enemy_variants.py).
+   */
   tint?: string;
 }
 
@@ -109,6 +124,10 @@ export interface AreaDefinition {
   returnTo: { scene: string; spawn?: string };
   /** Default enemy window color for battles in this area. */
   backdrop?: string;
+  /** Track id from src/data/music.json played while walking here. */
+  music?: string;
+  /** Track for regular (non-boss) fights here. Default "battle". */
+  battleMusic?: string;
   randomEncounters?: RandomEncounterDefinition;
   /** Interaction spots, checked in order. */
   hotspots?: HotspotDefinition[];
@@ -155,6 +174,9 @@ export interface ItemDefinition {
   price?: number;
   battleMessage?: string;
   battleMessages?: string[];
+  /** Consumables: status ids this item cures, e.g. ["itchy"]. */
+  cures?: string[];
+  cureMessage?: string;
   description: string;
 }
 

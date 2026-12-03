@@ -59,7 +59,8 @@ function simulate(enemy: EnemyDefinition, make: () => GameState, keepHp = false)
         ? battle.useDadSkill(state)
         : battle.useFight(state);
       if (result.victory) { won = true; break; }
-      if (battle.useEnemyTurn(state).defeated) over = true;
+      const enemyTurn = battle.useEnemyTurn(state);
+      if (enemyTurn.defeated || enemyTurn.fled) over = true;
     }
     if (won) wins += 1;
     turns += t;

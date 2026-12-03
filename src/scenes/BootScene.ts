@@ -37,19 +37,27 @@ export class BootScene extends Phaser.Scene {
         frameHeight: 16,
       },
     );
-    this.load.image("heating-coil-battle", "/assets-active/enemies/Heating_Coil.png");
-    this.load.image("dryer-boss", "/assets-active/enemies/Heating_Coil.png");
-    this.load.image("dryer-boss-world", "/assets-active/enemies/dryer_boss_world.png");
-    this.load.image("dryer-fixed", "/assets-active/props/Happy_Dryer.png");
-    this.load.image("dust-bunny", "/assets-active/enemies/Dust_Bunny.png");
-    this.load.image("angry-dust-bunny", "/assets-active/enemies/Angry_Dust_Bunny_battle.png");
-    this.load.image("icky-spider", "/assets-active/enemies/Icky_Spider_Slime.png");
-    this.load.image("single-ply-sam", "/assets-active/enemies/Single_Ply_Sam_battle.png");
-    this.load.image("olfactory-ninja", "/assets-active/enemies/Olfactory_Ninja.png");
-    this.load.image("toothpaste-slime", "/assets-active/enemies/toothpaste_slime.png");
-    this.load.image("mold-patch", "/assets-active/enemies/Mold_Patch.png");
-    this.load.image("clogged-toilet-battle", "/assets-active/enemies/clogged_toilet_boss.png");
-    this.load.image("stink-bug", "/assets-active/enemies/Stink_Bug.png");
+    // Quests 1-2: Andy's v1.4 sprites (48 px regular, 96 px boss, 32 px world), NES palette.
+    // Checked with tools/validate_sprite.py; tint variants from scripts/art/enemy_variants.py.
+    const V14 = "/assets-active/enemies/v14";
+    this.load.image("heating-coil-battle", `${V14}/heating_coil.png`);
+    this.load.image("dryer-boss-world", `${V14}/dryer_boss_world.png`);
+    this.load.image("dryer-fixed", `${V14}/dryer_happy_world.png`);
+    this.load.image("toilet-boss-world", `${V14}/toilet_boss_world.png`);
+    this.load.image("dust-bunny", `${V14}/dust_bunny.png`);
+    this.load.image("lint-lord", `${V14}/lint_lord.png`);
+    this.load.image("icky-spider", `${V14}/icky_spider.png`);
+    this.load.image("rusty-spider", `${V14}/rusty_spider.png`);
+    this.load.image("damp-spider", `${V14}/damp_spider.png`);
+    this.load.image("single-ply-sam", `${V14}/single_ply.png`);
+    this.load.image("golden-roll", `${V14}/golden_roll.png`);
+    this.load.image("olfactory-ninja", `${V14}/olfactory_ninja.png`);
+    this.load.image("toothpaste-slime", `${V14}/toothpaste_slime.png`);
+    this.load.image("sump-slime", `${V14}/sump_slime.png`);
+    this.load.image("mold-patch", `${V14}/mold_patch.png`);
+    this.load.image("black-mold", `${V14}/black_mold.png`);
+    this.load.image("clogged-toilet-battle", `${V14}/clogged_toilet.png`);
+    this.load.image("stink-bug", `${V14}/stink_bug.png`);
     // Quest 3 (original art, made by scripts/art/quest3_art.py)
     this.load.image("crabgrass-creeper", "/assets-active/enemies/Crabgrass_Creeper.png");
     this.load.image("dandelion-puff", "/assets-active/enemies/Dandelion_Puff.png");
@@ -64,16 +72,27 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("bathroom-tiles", "/assets-active/tilesets/bathroom_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("lawn-tiles", "/assets-active/tilesets/lawn_16x16.png", { frameWidth: 16, frameHeight: 16 });
-    this.load.audio("dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    this.load.audio("home-bg", "/assets-active/audio/home-bg.mp3");
-    this.load.audio("comfort-bg", "/assets-active/audio/comfort-bg.mp3");
-    this.load.audio("mini-boss", "/assets-active/audio/mini-boss.mp3");
-    this.load.image("intro-scene", "/assets-active/props/Intro.png");
-    this.load.image("hd-cutscene", "/assets-active/props/HD_Cut_Scene.png");
-    this.load.image("portrait-dad",        "/assets-active/portraits/dad.png");
-    this.load.image("portrait-wife",       "/assets-active/portraits/wife.png");
-    this.load.image("portrait-narrator",   "/assets-active/portraits/narrator.png");
-    this.load.image("portrait-dads-brain", "/assets-active/portraits/brain.png");
+    // Andy's v1.4 cast (2026-11-29): 32x32 faces, 32x64 walk sheets (2 frames x down/left/right/up).
+    this.load.image("intro-scene", "/assets-active/props/v14/opener_background.png");
+    this.load.image("car-cruiser", "/assets-active/props/v14/car_cutscene.png");
+    this.load.spritesheet("biscuit-idle", "/assets-active/props/v14/biscuit_idle.png", { frameWidth: 16, frameHeight: 16 });
+    for (const [key, file] of [
+      ["portrait-dad", "dad"],
+      ["portrait-wife", "wife"],
+      ["portrait-narrator", "narrator"],
+      ["portrait-dads-brain", "dads_brain"],
+      ["portrait-kid", "kid"],
+      ["portrait-okafor", "mrs_okafor"],
+      ["portrait-clerk", "frank"],
+      ["portrait-dave", "dave"],
+      ["portrait-dave-son", "dave_teen_son"],
+      ["portrait-mom", "mother_in_law"],
+    ]) {
+      this.load.image(key, `/assets-active/portraits/v14/${file}_face.png`);
+    }
+    for (const id of ["dad", "wife", "kid", "mrs_okafor", "frank", "dave", "dave_teen_son"]) {
+      this.load.spritesheet(`walk-${id}`, `/assets-active/characters/v14/${id}_walk.png`, { frameWidth: 16, frameHeight: 16 });
+    }
     this.load.image("circuit-breaker", "/assets-active/props/circuit_breaker.png");
     this.load.image("safety-sticker", "/assets-active/props/safety_sticker.png");
     this.load.image("stairs-up", "/assets-active/props/stairs_up.png");
@@ -239,13 +258,9 @@ export class BootScene extends Phaser.Scene {
       .get("heating-coil-battle")
       .setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures
-      .get("dryer-boss")
-      .setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures
       .get("dryer-boss-world")
       .setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("dust-bunny").setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures.get("angry-dust-bunny").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("single-ply-sam").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("olfactory-ninja").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("toothpaste-slime").setFilter(Phaser.Textures.FilterMode.NEAREST);
@@ -255,7 +270,6 @@ export class BootScene extends Phaser.Scene {
     this.textures.get("dryer-fixed").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("icky-spider").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.textures.get("intro-scene").setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.textures.get("hd-cutscene").setFilter(Phaser.Textures.FilterMode.NEAREST);
     for (const key of ["portrait-dad", "portrait-wife", "portrait-narrator", "portrait-dads-brain"]) {
       this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
     }

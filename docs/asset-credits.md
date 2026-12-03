@@ -23,6 +23,7 @@ Confirm and expand license/source notes before wider distribution.
 - `public/assets-active/enemies/Mold_Patch.png`: by Andy.
 - `public/assets-active/enemies/Icky_Spider_Slime.png`: by Andy.
 - `public/assets-active/enemies/Stink_Bug.png`: by Andy.
+- `public/assets-active/enemies/v14/*.png`: quest 1-2 enemies, bosses, dryer and toilet world sprites (v1.4 standard), by Andy. Dust bunny and stink bug were snapped to 48 px with `tools/validate_sprite.py`. Variants (rusty/damp spider, lint lord, sump slime, black mold) are palette swaps from `scripts/art/enemy_variants.py`.
 - `public/assets-active/tilesets/bathroom_16x16.png`
 - Source: `scripts/art/bathroom_art.py` (ASCII pixel grids).
 - `public/assets-active/tilesets/house_16x16.png`
@@ -30,3 +31,6 @@ Confirm and expand license/source notes before wider distribution.
 - `public/assets-active/tilesets/utility_16x16.png`
 - `public/assets-active/tilesets/store_16x16.png`
 - Source: `scripts/art/utility_store_art.py` (ASCII pixel grids).
+- `public/assets-active/portraits/v14/*_face.png`: 32x32 dialogue faces (Dad, Wife, Kid, Mrs. Okafor, Frank the clerk, Dave, Dave's son, Dad's Brain, mother-in-law, narrator gnome), by Andy, 2026-11-29.
+- `public/assets-active/characters/v14/*_walk.png`: 32x64 walk sheets (2 frames x down/left/right/up), by Andy, 2026-11-29.
+- `public/assets-active/props/v14/`: `opener_background.png` (144x192 living room), `car_cutscene.png` (32x16), `biscuit_idle.png` (2-frame idle), by Andy, 2026-11-29.

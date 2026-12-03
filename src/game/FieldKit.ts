@@ -18,6 +18,7 @@ import { getArea, type AreaDefinition } from "./content";
 import { installDevShortcuts } from "./devShortcuts";
 import { DialogueBox } from "./DialogueBox";
 import { matches } from "./engine/conditions";
+import { music } from "./music/MusicDirector";
 import {
   expandLines,
   hasEvent,
@@ -32,6 +33,7 @@ import {
 import { RandomEncounterTracker } from "./EncounterManager";
 import { GameMenu } from "./GameMenu";
 import { PlayerStatsPanel } from "./PlayerStatsPanel";
+import { tickFieldStatus } from "./status";
 import { getQuest, getQuestStepLabel } from "./quests";
 import { getGameState, saveGameState } from "./session";
 import type { GameState } from "./state";
@@ -95,6 +97,7 @@ export class FieldKit implements ScriptHost {
   create(): void {
     const scene = this.scene;
     installDevShortcuts(scene);
+    music.playField(scene, this.area.music);
     this.state = getGameState();
     this.busy = 0;
     this.inBattle = false;
@@ -222,6 +225,10 @@ export class FieldKit implements ScriptHost {
 
   /** Call when Dad lands on a tile. Rolls random encounters. */
   onStep(): void {
+    if (this.isIdle && tickFieldStatus(this.state)) {
+      // Itchy: a quick red flash per lost HP, like Dragon Warrior poison.
+      this.scene.cameras.main.flash(120, 140, 30, 30);
+    }
     if (!this.encounters || !this.isIdle) return;
     const mover = this.options.mover();
     const encounter = this.encounters.update({ x: mover.x, y: mover.y, col: mover.col, row: mover.row }, this.state);

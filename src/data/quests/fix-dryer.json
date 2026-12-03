@@ -1,7 +1,7 @@
 {
   "id": "fix-dryer",
   "title": "Fix the Dryer",
-  "countdownLabel": "12 DAYS UNTIL ARRIVAL",
+  "countdownLabel": "13 DAYS UNTIL ARRIVAL",
   "devJump": {
     "start": {
       "level": 1,
@@ -187,40 +187,13 @@
           },
           {
             "say": [
-              {
-                "speaker": "DAD",
-                "voice": "dad:toWife:greeting"
-              },
               [
                 "WIFE",
                 "You fixed it? The towels are actually dry?"
               ],
-              {
-                "narrate": "victory"
-              },
               [
                 "DAD",
-                "What can I say? The Dad shows up, identifies the problem, defeats the problem, and restores domestic order."
-              ],
-              [
-                "WIFE",
-                "It only took you one garage expedition, one basement expedition, and a full appliance duel."
-              ],
-              [
-                "DAD",
-                "That's called commitment. Also, I got a pretty good arm workout in. Honestly? Feeling a little swole."
-              ],
-              [
-                "DAD",
-                "You should feel these arms right now. Big flex."
-              ],
-              [
-                "WIFE",
-                "Aw. Look at you."
-              ],
-              [
-                "WIFE",
-                "You wish. Your to-do list is way too long."
+                "The Dad shows up, identifies the problem, defeats the problem. Feeling a little swole, honestly."
               ],
               [
                 "WIFE",
@@ -232,39 +205,11 @@
               ],
               [
                 "DAD",
-                "That's not vague at all."
-              ],
-              [
-                "WIFE",
-                "Now... about the upstairs toilet."
-              ],
-              [
-                "DAD",
-                "..."
-              ],
-              [
-                "WIFE",
-                "It's been making that sound again."
-              ],
-              [
-                "DAD'S BRAIN",
-                "There is always another sound."
-              ],
-              [
-                "DAD",
                 "I handled a live heating coil today. The toilet doesn't scare me."
               ],
               [
                 "WIFE",
                 "It should."
-              ],
-              [
-                "NARRATOR",
-                "The Dad's brief moment of peace ends. Upstairs, something gurgles."
-              ],
-              [
-                "DAD'S BRAIN",
-                "One disaster at a time. That's the code."
               ]
             ]
           },

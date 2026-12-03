@@ -1,0 +1,247 @@
+{
+  "_doc": "Chiptune tracks. Notation: src/game/music/notation.ts. Areas pick a track with \"music\" in src/data/areas/<id>.json; bosses with \"music\" in enemies.json. Any track can be replaced by an audio file: set \"file\" to its path under public/ and remove the patterns. Check with: npm run music",
+  "tracks": {
+    "home": {
+      "title": "Home Sweet Mortgage (house, neighborhood, intro)",
+      "bpm": 92,
+      "stepsPerBeat": 2,
+      "volume": 0.21,
+      "voices": {
+        "p1": { "duty": 0.5, "vol": 0.42, "decay": 0.4, "sustain": 0.55, "vibrato": 12, "vibratoDelay": 0.3 },
+        "p2": { "duty": 0.25, "vol": 0.18, "decay": 0.12, "sustain": 0.4, "gate": 0.7 },
+        "tri": { "vol": 0.6 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "E4:2 G4:2 C5:3 B4:1 | A4:4 E4:4 | F4:2 A4:2 C5:2 A4:2 | G4:6 r:2 | E4:2 G4:2 C5:2 E5:2 | D5:3 C5:1 A4:4 | F4:2 A4:2 G4:2 B4:2 | C5:6 r:2",
+          "p2": "(C4 E4 G4 E4)*2 | (A3 C4 E4 C4)*2 | (F3 A3 C4 A3)*2 | (G3 B3 D4 B3)*2 | (C4 E4 G4 E4)*2 | (A3 C4 E4 C4)*2 | D4 F4 A4 F4 G3 B3 D4 B3 | (C4 E4 G4 E4)*2",
+          "tri": "C3:4 G2:4 | A2:4 E3:4 | F2:4 C3:4 | G2:4 D3:4 | C3:4 G2:4 | A2:4 E3:4 | D3:4 G2:4 | C3:8"
+        },
+        "B": {
+          "p1": "A4:3 G4:1 F4:2 A4:2 | B4:3 A4:1 G4:4 | G4:2 B4:2 E5:4 | C5:3 B4:1 A4:4 | A4:2 C5:2 F5:3 E5:1 | D5:2 B4:2 G4:2 D5:2 | C5:2 E5:2 G5:2 E5:2 | C5:6 r:2",
+          "p2": "(F3 A3 C4 A3)*2 | (G3 B3 D4 B3)*2 | (E3 G3 B3 G3)*2 | (A3 C4 E4 C4)*2 | (F3 A3 C4 A3)*2 | (G3 B3 D4 B3)*2 | (C4 E4 G4 E4)*2 | (C4 E4 G4 E4)*2",
+          "tri": "F2:4 C3:4 | G2:4 D3:4 | E2:4 B2:4 | A2:4 E3:4 | F2:4 C3:4 | G2:4 D3:4 | C3:4 G2:4 | C3:8"
+        }
+      },
+      "order": ["A", "B"]
+    },
+
+    "utility": {
+      "title": "Below the Water Heater (garage)",
+      "bpm": 76,
+      "stepsPerBeat": 2,
+      "volume": 0.2,
+      "voices": {
+        "p1": { "duty": 0.125, "vol": 0.38, "decay": 0.8, "sustain": 0.5, "vibrato": 18, "vibratoDelay": 0.35 },
+        "p2": { "duty": 0.25, "vol": 0.16, "decay": 0.06, "sustain": 0.2, "gate": 0.5 },
+        "tri": { "vol": 0.65, "gate": 0.8 },
+        "noise": { "vol": 0.12 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "A4:6 C5:2 | B4:4 E4:4 | F4:4 A4:2 G4:2 | E4:8 | A4:6 C5:2 | D5:4 C5:2 B4:2 | C5:4 A4:2 F4:2 | G#4:6 r:2",
+          "p2": "(r:2 C4 r)*2 | (r:2 C4 r)*2 | (r:2 A3 r)*2 | (r:2 G#3 r)*2 | (r:2 C4 r)*2 | (r:2 C4 r)*2 | (r:2 A3 r)*2 | (r:2 G#3 r)*2",
+          "tri": "(A2:2 E3:2)*2 | (A2:2 E3:2)*2 | (F2:2 C3:2)*2 | (E2:2 B2:2)*2 | (A2:2 E3:2)*2 | (A2:2 E3:2)*2 | (F2:2 C3:2)*2 | E2:2 G#2:2 B2:2 E3:2",
+          "noise": "(r:4 h r:3)*8"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "basement": {
+      "title": "Below the Water Heater, lower (basement)",
+      "base": "utility",
+      "bpm": 68,
+      "transpose": -2,
+      "volume": 0.2,
+      "voices": { "p1": { "duty": 0.25, "vol": 0.34 } }
+    },
+
+    "bathroom": {
+      "title": "Porcelain Polka (bathroom)",
+      "bpm": 132,
+      "stepsPerBeat": 2,
+      "volume": 0.3,
+      "voices": {
+        "p1": { "duty": 0.25, "vol": 0.42, "decay": 0.12, "sustain": 0.35, "gate": 0.75 },
+        "p2": { "duty": 0.5, "vol": 0.16, "decay": 0.05, "sustain": 0.2, "gate": 0.5 },
+        "tri": { "vol": 0.6, "gate": 0.6 },
+        "noise": { "vol": 0.14 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "C5 r A4 r F4 G4 A4:2 | Bb4 r G4 r E4 F4 G4:2 | A4 C5 F5:2 E5 D5 C5:2 | G4:6 r:2 | D5 r D5 C5 Bb4:2 D5:2 | C5 r C5 Bb4 A4:2 C5:2 | Bb4 A4 G4 F4 E4 G4 C5:2 | F4:2 r F5 F4:2 r:2",
+          "p2": "(r A3 r C4)*2 | (r E4 r Bb3)*2 | (r A3 r C4)*2 | (r E4 r Bb3)*2 | (r D4 r F4)*2 | (r A3 r C4)*2 | (r E4 r Bb3)*2 | (r A3 r C4)*2",
+          "tri": "(F2 r C3 r)*2 | (C2 r G2 r)*2 | (F2 r C3 r)*2 | (C2 r G2 r)*2 | (Bb1 r F2 r)*2 | (F2 r C3 r)*2 | (C2 r G2 r)*2 | (F2 r C3 r)*2",
+          "noise": "((k r s r)*2)*8"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "store": {
+      "title": "Aisle Nine (hardware store)",
+      "bpm": 120,
+      "stepsPerBeat": 2,
+      "volume": 0.2,
+      "voices": {
+        "p1": { "duty": 0.5, "vol": 0.4, "decay": 0.18, "sustain": 0.45, "gate": 0.85 },
+        "p2": { "duty": 0.125, "vol": 0.16, "decay": 0.08, "sustain": 0.3, "gate": 0.6 },
+        "tri": { "vol": 0.6, "gate": 0.7 },
+        "noise": { "vol": 0.1 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "B4 D5 G5:2 F#5 E5 D5:2 | E5:2 B4:2 G4:2 B4:2 | C5 E5 G5:2 E5 C5 E5:2 | D5:4 A4:2 F#4:2 | B4 D5 G5:2 A5 G5 F#5:2 | E5:2 G5:2 B5:2 G5:2 | E5:2 C5:2 F#5:2 A5:2 | G5:6 r:2",
+          "p2": "(G3 B3 D4 B3)*2 | (E3 G3 B3 G3)*2 | (C4 E4 G4 E4)*2 | (D4 F#4 A4 F#4)*2 | (G3 B3 D4 B3)*2 | (E3 G3 B3 G3)*2 | C4 E4 G4 E4 D4 F#4 A4 F#4 | (G3 B3 D4 B3)*2",
+          "tri": "(G2:2 D3:2)*2 | (E2:2 B2:2)*2 | (C3:2 G2:2)*2 | (D3:2 A2:2)*2 | (G2:2 D3:2)*2 | (E2:2 B2:2)*2 | C3:2 G2:2 D3:2 A2:2 | G2:4 D2:4",
+          "noise": "((k h s h)*2)*8"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "backyard": {
+      "title": "The Lawn Must Be Defended (backyard)",
+      "bpm": 104,
+      "stepsPerBeat": 2,
+      "volume": 0.2,
+      "key": "D",
+      "voices": {
+        "p1": { "duty": 0.5, "vol": 0.42, "decay": 0.35, "sustain": 0.6, "vibrato": 10, "vibratoDelay": 0.3 },
+        "p2": { "duty": 0.25, "vol": 0.2, "decay": 0.5, "sustain": 0.5 },
+        "tri": { "vol": 0.6, "gate": 0.8 },
+        "noise": { "vol": 0.09 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "D5:3 A4 D5:2 F#5:2 | G5:3 F#5 E5:2 D5:2 | C#5:2 E5:2 A5:4 | F#5:6 r:2 | B4:3 C#5 D5:2 B4:2 | G5:3 F#5 E5:2 D5:2 | E5:2 G5:2 C#5:2 E5:2 | D5:6 r:2",
+          "p2": "F#4:4 A4:4 | B4:4 G4:4 | A4:4 C#5:4 | A4:8 | F#4:4 D4:4 | B4:4 G4:4 | G4:4 A4:4 | F#4:8",
+          "tri": "(D3:2 A2:2)*2 | (G2:2 D3:2)*2 | (A2:2 E3:2)*2 | (D3:2 A2:2)*2 | (B2:2 F#2:2)*2 | (G2:2 D3:2)*2 | E2:2 B2:2 A2:2 E3:2 | D3:4 D2:4",
+          "noise": "(k h h h s h h h)*8"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "tunnels": {
+      "title": "The Lawn Must Be Defended, underground (mole tunnels)",
+      "base": "backyard",
+      "bpm": 80,
+      "mode": "minor",
+      "transpose": -5,
+      "volume": 0.21,
+      "mute": ["noise"],
+      "voices": {
+        "p1": { "duty": 0.125, "vol": 0.36, "decay": 0.6, "sustain": 0.45, "vibrato": 20, "vibratoDelay": 0.25 },
+        "p2": { "duty": 0.125, "vol": 0.14 }
+      }
+    },
+
+    "battle": {
+      "title": "Household Skirmish (regular battles)",
+      "bpm": 150,
+      "stepsPerBeat": 2,
+      "volume": 0.28,
+      "voices": {
+        "p1": { "duty": 0.25, "vol": 0.42, "decay": 0.2, "sustain": 0.55, "gate": 0.9 },
+        "p2": { "duty": 0.125, "vol": 0.16, "decay": 0.06, "sustain": 0.3, "gate": 0.6 },
+        "tri": { "vol": 0.6, "gate": 0.7 },
+        "noise": { "vol": 0.12 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "A4:2 D5:2 F5:2 E5 D5 | C#5:2 D5:2 A4:4 | Bb4:2 D5:2 F5:2 G5 F5 | E5:6 r:2 | A5:2 F5:2 D5:2 A4:2 | Bb4 C5 D5:2 E5:2 F5:2 | G5:2 F5:2 E5:2 G5:2 | A5:6 r:2",
+          "p2": "(D4 F4 A4 F4)*2 | (D4 F4 A4 F4)*2 | (D4 F4 Bb4 F4)*2 | (C#4 E4 A4 E4)*2 | (D4 F4 A4 F4)*2 | (D4 F4 Bb4 F4)*2 | E4 G4 C5 G4 C#4 E4 A4 E4 | (C#4 E4 A4 E4)*2",
+          "tri": "(D2 D3)*4 | (D2 D3)*4 | (Bb1 Bb2)*4 | (A1 A2)*4 | (D2 D3)*4 | (Bb1 Bb2)*4 | (C2 C3)*2 (A1 A2)*2 | (A1 A2)*4",
+          "noise": "((k h s h)*2)*8"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "boss": {
+      "title": "Final Notice (boss base theme)",
+      "bpm": 168,
+      "stepsPerBeat": 2,
+      "volume": 0.5,
+      "voices": {
+        "p1": { "duty": 0.5, "vol": 0.5, "decay": 0.25, "sustain": 0.7, "vibrato": 14, "vibratoDelay": 0.2 },
+        "p2": { "duty": 0.25, "vol": 0.24, "decay": 0.08, "sustain": 0.45, "gate": 0.7 },
+        "tri": { "vol": 0.75, "gate": 0.75 },
+        "noise": { "vol": 0.22 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "E5:3 G5 B5:2 A5 G5 | F5:4 E5:2 C5:2 | E5:3 G5 B5:2 C6 B5 | A5:6 r:2 | G5:2 E5:2 C5:2 E5:2 | F#5:2 D#5:2 B4:2 D#5:2 | E5:2 A5:2 C6:2 B5 A5 | B5:6 r:2",
+          "p2": "(E4 B3 G4 B3)*2 | (F4 C4 A4 C4)*2 | (E4 B3 G4 B3)*2 | (F4 C4 A4 C4)*2 | (E4 C4 G4 C4)*2 | (D#4 B3 F#4 B3)*2 | (E4 C4 A4 C4)*2 | D#4 B3 F#4 B3 D#4 B3 F#4 A4",
+          "tri": "(E2 E3)*4 | (F2 F3)*4 | (E2 E3)*4 | (F2 F3)*4 | (C2 C3)*4 | (B1 B2)*4 | (A1 A2)*4 | B1 B2 B1 B2 D#2 F#2 A2 B2",
+          "noise": "(k h s k k h s h)*7 k s k s s s S:2"
+        }
+      },
+      "order": ["A"]
+    },
+
+    "boss-coil": {
+      "title": "Final Notice: Heating Coil",
+      "base": "boss",
+      "bpm": 160,
+      "voices": { "p1": { "duty": 0.25 } }
+    },
+
+    "boss-toilet": {
+      "title": "Final Notice: Clogged Toilet",
+      "base": "boss",
+      "bpm": 176,
+      "transpose": 2,
+      "voices": { "p1": { "duty": 0.5, "vibrato": 30 } }
+    },
+
+    "boss-mole": {
+      "title": "Final Notice: Mole King",
+      "base": "boss",
+      "bpm": 150,
+      "transpose": -3,
+      "voices": { "p1": { "duty": 0.125, "vol": 0.55 }, "tri": { "vol": 0.85 } }
+    },
+
+    "victory": {
+      "title": "Problem Solved (victory jingle)",
+      "bpm": 140,
+      "stepsPerBeat": 2,
+      "volume": 0.3,
+      "loop": false,
+      "voices": {
+        "p1": { "duty": 0.5, "vol": 0.45, "decay": 0.2, "sustain": 0.6 },
+        "p2": { "duty": 0.25, "vol": 0.25, "decay": 0.2, "sustain": 0.6 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "G4 C5 E5 G5 E5 G5 C6:4 r C6 B5 C6:3",
+          "p2": "E4 G4 C5 E5 C5 E5 G5:4 r G5 F5 E5:3",
+          "tri": "C3:4 G2:2 C3:2 F2:2 G2:2 C3:4",
+          "noise": "k r:3 s r:3 k r k r S:4"
+        }
+      }
+    },
+
+    "defeat": {
+      "title": "Recliner Respawn (defeat jingle)",
+      "bpm": 84,
+      "stepsPerBeat": 2,
+      "volume": 0.25,
+      "loop": false,
+      "voices": {
+        "p1": { "duty": 0.125, "vol": 0.4, "decay": 0.6, "sustain": 0.5, "vibrato": 25, "vibratoDelay": 0.2 },
+        "p2": { "duty": 0.25, "vol": 0.18, "decay": 0.6, "sustain": 0.5 }
+      },
+      "patterns": {
+        "A": {
+          "p1": "G4:2 F#4:2 F4:2 E4:6",
+          "p2": "E4:2 Eb4:2 D4:2 C4:6",
+          "tri": "C3:6 C2:6"
+        }
+      }
+    }
+  }
+}

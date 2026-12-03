@@ -1,7 +1,8 @@
 import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier } from "./content";
-import { chooseDadSkill, type DadSkillDefinition } from "./dadSkills";
+import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
   applyExperienceAndLevelUps,
+  getSkillMultiplier,
   rollDadSkillDamage,
   rollEnemyDamage,
   rollHealing,
@@ -10,6 +11,8 @@ import {
 } from "./dragonWarriorMath";
 import { matches } from "./engine/conditions";
 import { clamp, pick, random, randomInt } from "./engine/rng";
+import { useConsumable } from "./itemUse";
+import { addStatus, hasStatus, STATUSES, WOBBLY_WHIFF_CHANCE, type StatusId } from "./status";
 import type { GameState } from "./state";
 
 export interface BattleSnapshot {
@@ -32,6 +35,8 @@ export interface BattleTurnResult extends BattleSnapshot {
 export interface EnemyTurnResult extends BattleSnapshot {
   message: string;
   defeated: boolean;
+  /** The enemy ran off. The battle ends with no reward. */
+  fled?: boolean;
 }
 
 export interface BattleStartResult extends BattleSnapshot {
@@ -93,9 +98,17 @@ export class BattleManager {
   private enemy?: EnemyDefinition;
   private resolved?: ResolvedEnemy;
   private enemyHp = 0;
+  /** Wobbly at the start of this fight: it applies now and wears off after. */
+  private wobblyThisFight = false;
+
+  /** True when Dad entered this fight off balance (BattleScene clears it after). */
+  get startedWobbly(): boolean {
+    return this.wobblyThisFight;
+  }
 
   start(enemy: EnemyDefinition, state: GameState): BattleStartResult {
     this.enemy = enemy;
+    this.wobblyThisFight = hasStatus(state, "wobbly");
     this.enemyHp = enemy.hp;
     this.resolved = resolveEnemy(enemy, state);
     const modifierMessages = this.resolved.startMessages;
@@ -127,8 +140,12 @@ export class BattleManager {
     return this.resolveHeroAction(state, "fight");
   }
 
-  useDadSkill(state: GameState): BattleTurnResult {
-    const skill = chooseDadSkill(state);
+  /** Uses the chosen skill, or picks one automatically when no id is given (balance sim). */
+  useDadSkill(state: GameState, skillId?: string): BattleTurnResult {
+    const chosen = skillId
+      ? getUnlockedDadSkills(state.player.level).find((candidate) => candidate.id === skillId)
+      : undefined;
+    const skill = chosen ?? chooseDadSkill(state);
 
     if (state.player.dadPoints < skill.cost) {
       return {
@@ -154,35 +171,9 @@ export class BattleManager {
   }
 
   useItem(state: GameState, itemId: string | undefined): BattleTurnResult {
-    const itemIndex = itemId ? state.player.inventory.indexOf(itemId) : -1;
-
-    if (!itemId || itemIndex === -1) {
-      return {
-        ...this.getSnapshot(state),
-        message: "You pat every cargo pocket.\nNo useful items answer the call.",
-        victory: false,
-      };
-    }
-
-    state.player.inventory.splice(itemIndex, 1);
-    const item = getItem(itemId);
-
-    if (item?.restoreDp) {
-      const restored = Math.min(state.player.maxDadPoints - state.player.dadPoints, item.restoreDp);
-      state.player.dadPoints = Math.min(state.player.maxDadPoints, state.player.dadPoints + item.restoreDp);
-      return {
-        ...this.getSnapshot(state),
-        message: `You use ${item.name}.\nDad Points recover by ${restored}.`,
-        victory: false,
-      };
-    }
-
-    const healing = item?.heal ? rollHealing(Math.max(1, item.heal - 3), item.heal + 4) : rollHealing();
-    state.player.hp = Math.min(state.player.maxHp, state.player.hp + healing);
-
     return {
       ...this.getSnapshot(state),
-      message: `You use ${item?.name ?? "Ibuprofen"}.\nHP recovers by ${healing}.`,
+      message: useConsumable(state, itemId ?? "", true).message,
       victory: false,
     };
   }
@@ -209,14 +200,34 @@ export class BattleManager {
 
   useEnemyTurn(state: GameState): EnemyTurnResult {
     const enemy = this.requireEnemy();
+
+    if (enemy.fleeChance && random() < enemy.fleeChance) {
+      return {
+        ...this.getSnapshot(state),
+        message: enemy.fleeMessage ?? `${enemy.name} slips away.`,
+        defeated: false,
+        fled: true,
+      };
+    }
+
     const attack = pick(this.requireResolved().attackPattern);
     const damage = this.applyEnemyAttack(state, enemy, attack);
+    const inflicted = this.rollInflict(state);
 
     return {
       ...this.getSnapshot(state),
-      message: `${enemy.name} ${attack.message}.\n${damage} damage.`,
+      message: `${enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}`,
       defeated: state.player.hp <= 0,
     };
+  }
+
+  /** Maybe leave a lasting status after a hit. Returns the message, if any. */
+  private rollInflict(state: GameState): string | undefined {
+    const inflicts = this.requireEnemy().inflicts;
+    if (!inflicts || state.player.hp <= 0 || random() >= inflicts.chance) return undefined;
+    const status = STATUSES[inflicts.status as StatusId];
+    if (!status || !addStatus(state, status.id)) return undefined;
+    return status.inflictedMessage;
   }
 
   getSnapshot(state?: GameState): BattleSnapshot {
@@ -241,7 +252,9 @@ export class BattleManager {
     const damageRoll = this.getActionDamage(response, action, state, enemy, skill);
     const damage = damageRoll.amount;
     this.enemyHp = Math.max(0, this.enemyHp - damage);
-    const actionMessage = damageRoll.dodged
+    const actionMessage = damageRoll.wobbled
+      ? "Dad is still off balance. The swing goes wide."
+      : damageRoll.dodged
       ? `${enemy.name} dodges the attack.`
       : this.formatActionMessage(response, action, state, damage, skill);
 
@@ -294,7 +307,12 @@ export class BattleManager {
       message = `Dad uses ${skill.name}! ${message}`;
     }
 
-    const effect = response.effectLabel ? ` (${response.effectLabel})` : "";
+    const weakness = action === "dadSkill" && skill ? getSkillMultiplier(skill, this.requireEnemy()) : 1;
+    // For skills the label reports the real weakness/resistance; the old flavor
+    // labels ("resisted", "vulnerable") no longer matched the damage.
+    const label = action !== "dadSkill" ? response.effectLabel
+      : weakness > 1 ? "weak to it!" : weakness === 0 ? "no effect" : weakness < 1 ? "resisted" : undefined;
+    const effect = label ? ` (${label})` : "";
     return `${message}\n${damage} damage${effect}.`;
   }
 
@@ -315,11 +333,14 @@ export class BattleManager {
     state: GameState,
     enemy: EnemyDefinition,
     skill?: DadSkillDefinition,
-  ): { amount: number; dodged: boolean } {
+  ): { amount: number; dodged: boolean; wobbled?: boolean } {
     const resolved = this.requireResolved();
     const scale = (amount: number) => Math.max(1, Math.round(amount * resolved.heroDamageScale));
 
     if (action === "fight") {
+      if (this.wobblyThisFight && random() < WOBBLY_WHIFF_CHANCE) {
+        return { amount: 0, dodged: true, wobbled: true };
+      }
       const roll = rollHeroDamage(state, enemy, resolved.defenseScale);
       const tunedDamage = response.damageByWeapon?.[state.player.equipment.weaponId] ?? response.damage;
       return {
@@ -328,9 +349,12 @@ export class BattleManager {
       };
     }
 
-    const multiplier = skill?.multiplier ?? 1;
+    // Skills hit for their fixed range (times any weakness); no level scaling
+    // and no per-enemy floor, so a skill is exactly as strong as it says.
     return {
-      amount: scale(Math.max(response.damage, Math.round(rollDadSkillDamage(state, enemy) * multiplier))),
+      amount: !skill ? scale(response.damage)
+        : getSkillMultiplier(skill, enemy) === 0 ? 0
+        : scale(rollDadSkillDamage(skill, enemy)),
       dodged: false,
     };
   }

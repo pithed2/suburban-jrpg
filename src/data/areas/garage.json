@@ -1,6 +1,7 @@
 {
   "id": "garage",
   "label": "Garage",
+  "music": "utility",
   "hud": "GARAGE",
   "returnTo": {
     "scene": "NeighborhoodScene",
@@ -323,25 +324,30 @@
       {
         "when": {
           "notFlags": [
-            "foundWrench"
+            "foundWrench",
+            "seenGarageIntro"
           ]
         },
         "do": [
           {
+            "set": {
+              "seenGarageIntro": true
+            }
+          },
+          {
             "say": [
-              {
-                "speaker": "DAD'S BRAIN",
-                "voice": "brain:garage"
-              },
               [
                 "NARRATOR",
                 "The garage receives Dad with the quiet hostility of unfinished projects."
               ],
-              [
-                "DAD",
-                "The wrench is in here somewhere. Probably."
-              ]
+              {
+                "speaker": "DAD'S BRAIN",
+                "voice": "brain:garage"
+              }
             ]
+          },
+          {
+            "save": true
           }
         ]
       }
@@ -413,27 +419,11 @@
             "say": [
               [
                 "NARRATOR",
-                "Dad opens the toolbox. Inside, beneath a receipt for a drill he bought in 2019,"
-              ],
-              [
-                "NARRATOR",
-                "and never used, and a bag of mystery screws \u2014 the Adjustable Wrench."
+                "Under a receipt for a never-used drill and a bag of mystery screws: the Adjustable Wrench."
               ],
               [
                 "SYSTEM",
-                "The Dad had found ADJUSTABLE WRENCH!"
-              ],
-              [
-                "SYSTEM",
-                "You can feel your kick ass immediately improve."
-              ],
-              [
-                "DAD'S BRAIN",
-                "Somewhere in the basement, you know the dryer is already worried its days of not drying shit are numbered."
-              ],
-              [
-                "DAD'S BRAIN",
-                "When you get around to actually fixing it."
+                "The Dad found ADJUSTABLE WRENCH! Kick-ass immediately improves."
               ],
               {
                 "speaker": "DAD'S BRAIN",
@@ -442,10 +432,6 @@
               {
                 "speaker": "DAD",
                 "voice": "movie:findItem"
-              },
-              {
-                "speaker": "DAD",
-                "voice": "dad:selfTalk:victory"
               }
             ]
           }
@@ -462,31 +448,11 @@
             "say": [
               [
                 "NARRATOR",
-                "A purple Rubbermaid tub. Label: EASTER."
-              ],
-              [
-                "NARRATOR",
-                "Inside: one plastic egg with a desiccated jelly bean, a basket with no handle, seventeen feet of green plastic grass that will never fully leave this garage."
-              ],
-              [
-                "NARRATOR",
-                "And a 14-inch ceramic rabbit in a waistcoat."
+                "A tub labeled EASTER. Plastic grass, a handle-less basket, and a 14-inch ceramic rabbit in a waistcoat."
               ],
               [
                 "DAD",
-                "The bunny."
-              ],
-              [
-                "NARRATOR",
-                "The bunny watches with painted eyes that suggest he has always been watching. He will always be watching."
-              ],
-              [
-                "DAD",
-                "He comes out for three weeks a year and judges the whole family."
-              ],
-              [
-                "DAD'S BRAIN",
-                "The bunny was in here before 2019. The bunny was in here before the house."
+                "The bunny. He comes out three weeks a year and judges the whole family."
               ],
               [
                 "NARRATOR",
@@ -507,39 +473,15 @@
             "say": [
               [
                 "NARRATOR",
-                "A flat plastic case. Label in careful Sharpie: '1990 FLEER COMPLETE SET.'"
+                "A flat case in careful Sharpie: '1990 FLEER COMPLETE SET.' Three summers of allowance."
               ],
               [
                 "DAD",
-                "Oh. Oh wow."
-              ],
-              [
-                "NARRATOR",
-                "660 cards in protective sleeves. Dad spent three summers and most of his allowance on this."
-              ],
-              [
-                "DAD",
-                "These are in really good shape. Dad took care of these."
-              ],
-              [
-                "NARRATOR",
-                "Dad's kid mentioned last week that a PSA 10 Frank Thomas rookie from this exact set sold for two point five million dollars."
-              ],
-              [
-                "DAD",
-                "I have seventeen Frank Thomases."
+                "A Frank Thomas rookie from this set sold for two point five million. I have seventeen Frank Thomases."
               ],
               [
                 "DAD'S BRAIN",
-                "We do have seventeen Frank Thomases. We also have six hundred Vince Colemans and a checklist card in a magnetic holder."
-              ],
-              [
-                "DAD",
-                "I need the Beckett Baseball Card Monthly."
-              ],
-              [
-                "NARRATOR",
-                "Dad has seventeen copies of the Beckett from 1991 to 1993. They are somewhere in this garage."
+                "We also have six hundred Vince Colemans."
               ],
               [
                 "DAD",
@@ -564,15 +506,7 @@
             "say": [
               [
                 "NARRATOR",
-                "A manila folder. Label: TAXES 2017."
-              ],
-              [
-                "NARRATOR",
-                "Beneath it: TAXES 2016. TAXES 2015. A warranty card for a TV Dad no longer owns."
-              ],
-              [
-                "NARRATOR",
-                "A Bed Bath and Beyond coupon from 2011. Twenty percent off. No expiration date printed."
+                "TAXES 2017. TAXES 2016. A Bed Bath and Beyond coupon from 2011. No expiration date."
               ],
               [
                 "DAD",
@@ -585,18 +519,6 @@
               [
                 "DAD",
                 "The coupon transcends the store."
-              ],
-              [
-                "NARRATOR",
-                "There is also an envelope labeled IMPORTANT with nothing inside, and a birthday card signed only by someone named Gerald."
-              ],
-              [
-                "DAD",
-                "Who is Gerald?"
-              ],
-              [
-                "NARRATOR",
-                "This question will never be answered."
               ]
             ]
           }

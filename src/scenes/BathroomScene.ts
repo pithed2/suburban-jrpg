@@ -18,7 +18,6 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -40,14 +39,11 @@ export class BathroomScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
   private toiletSprite!: Phaser.GameObjects.Image;
+  /** Andy's 32 px boss toilet, drawn over the tile while the clog boss is alive. */
+  private bossToilet!: Phaser.GameObjects.Image;
   private readonly solid = new Set<string>();
 
   constructor() { super("BathroomScene"); }
-
-  preload(): void {
-    loadAudioOnce(this, "dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-    loadAudioOnce(this, "mini-boss", "/assets-active/audio/mini-boss.mp3");
-  }
 
   create(): void {
     this.kit = new FieldKit(this, {
@@ -65,10 +61,6 @@ export class BathroomScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("dramatic-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.kit.enter();
   }
@@ -122,10 +114,16 @@ export class BathroomScene extends Phaser.Scene {
 
   private placeToilet(): void {
     this.toiletSprite = this.tile(TOILET_PX.col, TOILET_PX.row, BATH.toiletClogged);
+    // Bottom edge on the toilet tile's bottom edge, centred on its column.
+    this.bossToilet = this.add.image(
+      TOILET_PX.col * TILE + TILE / 2, (TOILET_PX.row + 1) * TILE, "toilet-boss-world",
+    ).setOrigin(0.5, 1);
   }
 
   private syncToilet(): void {
-    this.toiletSprite.setFrame(this.kit.state.flags.clogBossDefeated ? BATH.toiletClean : BATH.toiletClogged);
+    const defeated = Boolean(this.kit.state.flags.clogBossDefeated);
+    this.toiletSprite.setFrame(defeated ? BATH.toiletClean : BATH.toiletClogged).setVisible(defeated);
+    this.bossToilet.setVisible(!defeated);
   }
 
   private placePlayer(): void {

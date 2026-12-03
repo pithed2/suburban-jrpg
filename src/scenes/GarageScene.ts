@@ -15,7 +15,6 @@
  */
 
 import Phaser from "phaser";
-import { loadAudioOnce } from "../game/audioAssets";
 import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
@@ -45,10 +44,6 @@ export class GarageScene extends Phaser.Scene {
 
   constructor() { super("GarageScene"); }
 
-  preload(): void {
-    loadAudioOnce(this, "dramatic-bg", "/assets-active/audio/dramatic-bg.mp3");
-  }
-
   create(): void {
     this.kit = new FieldKit(this, { areaId: "garage", mover: () => this.mover, statsPanel: true });
 
@@ -59,10 +54,6 @@ export class GarageScene extends Phaser.Scene {
 
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.startFollow(this.mover.phaserSprite, true, 0.1, 0.1);
-
-    const bgMusic = this.sound.add("dramatic-bg", { loop: true, volume: 0.4 });
-    bgMusic.play();
-    this.events.once("shutdown", () => bgMusic.stop());
 
     this.kit.enter();
   }

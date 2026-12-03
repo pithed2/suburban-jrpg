@@ -9,8 +9,13 @@ export interface DadSkillDefinition {
   levelRequired: number;
   cost: number;
   kind: DadSkillKind;
-  /** Damage skills: multiplies the base dadSkill damage roll. */
-  multiplier?: number;
+  /**
+   * Damage skills: fixed damage range (Dragon Warrior style). A skill hits as
+   * hard the day Dad learns it as it ever will; only an enemy's skillMultiplier
+   * (enemies.json) changes it.
+   */
+  damageMin?: number;
+  damageMax?: number;
   /** Heal skills: HP restored range. */
   healMin?: number;
   healMax?: number;

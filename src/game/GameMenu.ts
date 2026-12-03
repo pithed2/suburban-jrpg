@@ -1,8 +1,10 @@
 import Phaser from "phaser";
 import { items } from "./content";
 import { getUnlockedDadSkills } from "./dadSkills";
+import { getUsableItems, useConsumable } from "./itemUse";
 import { getQuest, getQuestStepLabel } from "./quests";
 import { saveGameState } from "./session";
+import { statusLabel } from "./status";
 import type { GameState } from "./state";
 import { addPixelText, setPixelText } from "./uiText";
 
@@ -23,6 +25,9 @@ export class GameMenu {
   private selectedIndex = 0;
   private visible = false;
   private saveMessage = "PRESS SPACE TO SAVE";
+  /** Set while picking a consumable on the Items page; index into getUsableItems(). */
+  private itemCursor?: number;
+  private itemMessage = "";
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -75,6 +80,11 @@ export class GameMenu {
       return;
     }
 
+    if (this.itemCursor !== undefined) {
+      this.updateItemPicker();
+      return;
+    }
+
     if (Phaser.Input.Keyboard.JustDown(this.escapeKey)) {
       this.setVisible(false);
       return;
@@ -105,10 +115,58 @@ export class GameMenu {
 
     if (visible) {
       this.render();
+    } else {
+      this.itemCursor = undefined;
+      this.itemMessage = "";
+    }
+  }
+
+  private updateItemPicker(): void {
+    const usable = getUsableItems(this.getState());
+
+    if (Phaser.Input.Keyboard.JustDown(this.escapeKey) || usable.length === 0) {
+      this.itemCursor = undefined;
+      this.render();
+      return;
+    }
+
+    if (Phaser.Input.Keyboard.JustDown(this.cursors.up)) {
+      this.itemCursor = Phaser.Math.Wrap(this.itemCursor! - 1, 0, usable.length);
+      this.itemMessage = "";
+      this.render();
+    }
+
+    if (Phaser.Input.Keyboard.JustDown(this.cursors.down)) {
+      this.itemCursor = Phaser.Math.Wrap(this.itemCursor! + 1, 0, usable.length);
+      this.itemMessage = "";
+      this.render();
+    }
+
+    if (Phaser.Input.Keyboard.JustDown(this.confirmKey)) {
+      const state = this.getState();
+      const result = useConsumable(state, usable[this.itemCursor!].item.id, false);
+      this.itemMessage = result.message.replace("\n", " ");
+
+      if (result.used) {
+        saveGameState(state);
+        const remaining = getUsableItems(state).length;
+        this.itemCursor = remaining === 0 ? undefined : Math.min(this.itemCursor!, remaining - 1);
+      }
+
+      this.render();
     }
   }
 
   private activate(): void {
+    if (options[this.selectedIndex] === "Items") {
+      if (getUsableItems(this.getState()).length > 0) {
+        this.itemCursor = 0;
+        this.itemMessage = "";
+        this.render();
+      }
+      return;
+    }
+
     if (options[this.selectedIndex] !== "Save") {
       return;
     }
@@ -146,7 +204,17 @@ export class GameMenu {
       return `${quest.title}\nACTIVE: ${active}\n\nDONE:\n${completed}`;
     }
 
+    if (option === "Items" && this.itemCursor !== undefined) {
+      const usable = getUsableItems(state)
+        .map(({ item, count }, index) =>
+          `${index === this.itemCursor ? ">" : " "}${item.name}${count > 1 ? ` x${count}` : ""}`)
+        .join("\n");
+      const footer = this.itemMessage || "SPACE=USE  ESC=BACK";
+      return `USE ITEM\nHP ${state.player.hp}/${state.player.maxHp}  DP ${state.player.dadPoints}/${state.player.maxDadPoints}\n\n${usable}\n\n${footer}`;
+    }
+
     if (option === "Items") {
+      const hasUsable = getUsableItems(state).length > 0;
       const inventory = state.player.inventory.length === 0
         ? "EMPTY"
         : state.player.inventory
@@ -157,13 +225,15 @@ export class GameMenu {
           .join("\n");
       const weapon = items.find((item) => item.id === state.player.equipment.weaponId);
       const armor  = items.find((item) => item.id === state.player.equipment.armorId);
-      return `EQUIPPED:\nWPN: ${weapon?.name ?? "NONE"}\nARM: ${armor?.name ?? "NONE"}\n\nBAG:\n${inventory}`;
+      const useHint = this.itemMessage || (hasUsable ? "SPACE=USE AN ITEM" : "");
+      return `EQUIPPED:\nWPN: ${weapon?.name ?? "NONE"}\nARM: ${armor?.name ?? "NONE"}\n\nBAG:\n${inventory}${useHint ? `\n\n${useHint}` : ""}`;
     }
 
     const player = state.player;
     const armor = items.find((item) => item.id === player.equipment.armorId);
     const totalDefense = player.defense + (armor?.defense ?? 0);
-    const skills = getUnlockedDadSkills(player.level).map((skill) => skill.name).join(", ");
-    return `${player.name || "DAD"}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
+    const skills = getUnlockedDadSkills(player.level).map((skill) => `${skill.name} ${skill.cost}DP`).join(", ");
+    const status = statusLabel(state);
+    return `${player.name || "DAD"}${status ? `  [${status}]` : ""}\nLV ${player.level}\nHP ${player.hp}/${player.maxHp}\nDP ${player.dadPoints}/${player.maxDadPoints}\nSTR ${player.strength}\nAGI ${player.agility}\nDEF ${totalDefense} (${player.defense}+${armor?.defense ?? 0} armor)\nLOVE ${player.cash}\nXP ${player.xp}\n\nDAD SKILLS:\n${skills}`;
   }
 }

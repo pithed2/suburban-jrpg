@@ -71,6 +71,17 @@
     "description": "Microwaved twice, finished anyway. Restores HP through sheer caffeine spite."
   },
   {
+    "id": "calamine-lotion",
+    "name": "Calamine Lotion",
+    "kind": "consumable",
+    "price": 10,
+    "cures": [
+      "itchy"
+    ],
+    "cureMessage": "Pink, chalky, glorious. The itching stops.",
+    "description": "Cures ITCHY from spider and ant bites. Smells like 1987."
+  },
+  {
     "id": "energy-drink",
     "name": "Energy Drink",
     "kind": "consumable",

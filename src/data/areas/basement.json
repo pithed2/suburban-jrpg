@@ -1,6 +1,7 @@
 {
   "id": "basement",
   "label": "Basement",
+  "music": "basement",
   "hud": "BASEMENT",
   "returnTo": {
     "scene": "NeighborhoodScene",
@@ -331,10 +332,16 @@
       {
         "when": {
           "notFlags": [
-            "bossDefeated"
+            "bossDefeated",
+            "seenBasementIntro"
           ]
         },
         "do": [
+          {
+            "set": {
+              "seenBasementIntro": true
+            }
+          },
           {
             "say": [
               {
@@ -345,6 +352,9 @@
                 "narrate": "basementIntro"
               }
             ]
+          },
+          {
+            "save": true
           }
         ]
       }

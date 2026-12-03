@@ -13,6 +13,7 @@ Content is in JSON. You do not change TypeScript to add a normal quest beat.
 | `src/data/items.json` | Weapons, armor, consumables, prices. |
 | `src/data/skills.json` | Dad Skills and the level that unlocks each one. |
 | `src/data/balance.json` | Level curve, defeat penalty, run chance, tuning targets per area. |
+| `src/data/music.json` | Chiptune tracks (or audio file paths) for areas, battles, bosses and jingles. |
 | `src/data/dialogue.json` | Random line pools (`brain:`, `dad:`, `movie:`, `banter:` voices). |
 
 Register a new quest file in `src/game/quests.ts`. Register a new area file in `src/game/areaData.ts`.
@@ -149,7 +150,13 @@ Use two tools to make a side quest matter for a boss:
 ```
 
 - Each drop rolls one time after a win. The battle text shows "IT DROPPED X!".
-- `tint` colors the enemy art. Use it to make a new enemy from old art.
+- `tint` colors the enemy art. Do not use it for new enemies: a tint moves the colors off the NES palette. Make a palette-swapped copy instead (add it to `scripts/art/enemy_variants.py`).
+
+## Enemy sprites
+
+- Standard: 48x48 regular, 96x96 boss, 32x32 world object. Indexed PNG-8, NES palette (`tools/nes-palette.json`), alpha 0 or 255 only.
+- Check a sprite: `python3 tools/validate_sprite.py check <png>`. Make a 48/96 sprite from a large render: `python3 tools/validate_sprite.py snap <src> <out> --kind regular`.
+- Do not set `battleView.width`, `height` or `y` for these sprites. The battle window shows them at native size (1 texel = 1 game pixel) and gets taller for a boss. Only the quest 3 art still uses `width`/`height`.
 
 The Evil Heating Coil uses modifiers. With `circuitBreakerOff` its attacks drop from 10-15 to 6-8 and RUN gets easier.
 
@@ -182,6 +189,19 @@ An entry with `regions` rolls only when Dad stands in one of the boxes. A box is
 Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `src/game/mapBuild.ts`. It puts the old map in the top-left corner and carves new rooms (`room`), horizontal halls (`h`) and vertical halls (`v`).
 
 `npm run check` does a walk test on each map from the spawn tile. It fails when a hotspot cannot be reached or a solid hotspot is not on a floor tile.
+
+## Music
+
+- `src/game/music/MusicDirector.ts` selects the music. Do not play music from a scene directly.
+- An area sets its track with `"music"` in `src/data/areas/<id>.json`. FieldKit starts it when the scene starts. When the next area uses the same track, the track continues and does not restart.
+- Regular fights use the area `"battleMusic"`, or `"battle"` if the area does not set one. A boss sets `"music"` in `enemies.json`.
+- After a fight, the area track starts again from the beginning. A win plays `"victory"`. A loss plays `"defeat"`.
+- Tracks are note data for four NES channels (pulse 1, pulse 2, triangle, noise). The notation is at the top of `src/game/music/notation.ts`. A track can use `"base"` to copy another track and change the tempo, key (`"transpose"`), mode (`"minor"`) or voices.
+- To use an audio file for a track, replace its patterns with `"file": "/assets-active/audio/<name>.mp3"`.
+- Volume targets (rendered loudness): area tracks about -23 dB, regular battle about -21 dB, bosses about -13 dB.
+- `npm run music`: compiles every track and checks that every area and boss names a track that exists.
+- `node tools/music/render.mjs <outDir> [trackId...]`: renders tracks to MP3 in headless Chromium, so you can listen without playing the game.
+- Press N in game to mute or unmute. The setting is kept in localStorage.
 
 ## Checks and tuning
 
@@ -219,4 +239,4 @@ Each quest file has a `devJump` block. A new quest must add one. `npm run check`
 
 - `start`: the loadout when a jump starts this quest. Use the level and gear of a player who just finished the quest before. Stats, HP, DP and XP come from the `balance.json` level row. `step` and `completedSteps` must match what the previous quest's ending sets. `flags` is for flags that the quest's own opening sets.
 - `done`: what this quest leaves after the player finishes it. A jump to a later quest applies it. Put all the story flags here, also the side quest flags. Put event chests in `openChests`. Do not put loot chests there. Put key items and found gear that the player keeps in `items`.
-- In `npm run dev`, `window.__game` is the Phaser game.
+- In `npm run dev`, `window.__game` is the Phaser game and `window.__music` is the music director.
