@@ -52,7 +52,12 @@
     "kind": "armor",
     "defense": 3,
     "price": 30,
-    "description": "Heavy with pouches Dad has never once used correctly. Surprisingly protective."
+    "description": "Heavy with pouches Dad has never once used correctly. Surprisingly protective.",
+    "review": {
+      "stars": 4,
+      "text": "Holds 40 tools. I own 6. Still feel like a contractor.",
+      "by": "WEEKENDWARRIOR"
+    }
   },
   {
     "id": "steel-toe-boots",
@@ -60,7 +65,12 @@
     "kind": "armor",
     "defense": 5,
     "price": 200,
-    "description": "Dome Hepot's finest footwear. Stub a toe on a clog and the clog loses."
+    "description": "Dome Hepot's finest footwear. Stub a toe on a clog and the clog loses.",
+    "review": {
+      "stars": 3,
+      "text": "Paid MORE than the Bew Nalances and got LESS defense. Toes are safe though. My wallet is not.",
+      "by": "DAVEINDULUTH"
+    }
   },
   {
     "id": "cold-coffee",
@@ -68,7 +78,12 @@
     "kind": "consumable",
     "heal": 20,
     "price": 6,
-    "description": "Microwaved twice, finished anyway. Restores HP through sheer caffeine spite."
+    "description": "Microwaved twice, finished anyway. Restores HP through sheer caffeine spite.",
+    "review": {
+      "stars": 3,
+      "text": "It's cold. It's coffee. Label is accurate.",
+      "by": "NIGHTSHIFTNANCY"
+    }
   },
   {
     "id": "calamine-lotion",
@@ -79,7 +94,12 @@
       "itchy"
     ],
     "cureMessage": "Pink, chalky, glorious. The itching stops.",
-    "description": "Cures ITCHY from spider and ant bites. Smells like 1987."
+    "description": "Cures ITCHY from spider and ant bites. Smells like 1987.",
+    "review": {
+      "stars": 5,
+      "text": "Stopped the itch. Turned me pink. Worth it.",
+      "by": "ITCHYINITASCA"
+    }
   },
   {
     "id": "energy-drink",
@@ -87,7 +107,12 @@
     "kind": "consumable",
     "restoreDp": 4,
     "price": 8,
-    "description": "Tastes like a battery. Restores Dad Points. Wife disapproves."
+    "description": "Tastes like a battery. Restores Dad Points. Wife disapproves.",
+    "review": {
+      "stars": 2,
+      "text": "Heart is beating in Morse code. Got the gutters done though.",
+      "by": "JITTERYJIM"
+    }
   },
   {
     "id": "adjustable-wrench",
@@ -120,7 +145,12 @@
       "Dad mutters 'just a little further' to a 25-foot length of flexible steel.",
       "Dad performs the ancient ritual: insert, twist, pray."
     ],
-    "description": "Cheap, effective, and deeply unpleasant. Dome Hepot aisle 14."
+    "description": "Cheap, effective, and deeply unpleasant. Dome Hepot aisle 14.",
+    "review": {
+      "stars": 4,
+      "text": "Works great. Do not look at what comes out. Do not.",
+      "by": "GARYINGARAGE"
+    }
   },
   {
     "id": "plunger-of-the-gods",
@@ -137,7 +167,12 @@
       "Dad swings it like Excalibur, if Excalibur was rated for 6-inch drains.",
       "With great suction comes great responsibility."
     ],
-    "description": "THEE Dome Hepot's finest. Expensive. Mythic. Worth the drive."
+    "description": "THEE Dome Hepot's finest. Expensive. Mythic. Worth the drive.",
+    "review": {
+      "stars": 5,
+      "text": "Bought it for the toilet. Now I plunge things that aren't clogged. For fun.",
+      "by": "DADOF3"
+    }
   },
   {
     "id": "leftover-pizza",
@@ -145,7 +180,12 @@
     "kind": "consumable",
     "heal": 35,
     "price": 18,
-    "description": "Cold. Folded. Eaten over the sink. Restores a lot of HP."
+    "description": "Cold. Folded. Eaten over the sink. Restores a lot of HP.",
+    "review": {
+      "stars": 4,
+      "text": "How is this sold in a hardware store. Ate it anyway.",
+      "by": "CONFUSEDCUSTOMER"
+    }
   },
   {
     "id": "rubber-mallet",
@@ -182,7 +222,12 @@
       "The spade goes CHUNK. Dad nods at the sound.",
       "Dad turns the enemy over like spring soil.",
       "Dad leans on the handle, wipes his brow, then strikes again."
-    ]
+    ],
+    "review": {
+      "stars": 5,
+      "text": "Edged the lawn, the driveway, and my neighbor's attitude.",
+      "by": "LAWNLORD"
+    }
   },
   {
     "id": "grass-stained-sneakers",
@@ -190,7 +235,12 @@
     "kind": "armor",
     "defense": 6,
     "price": 180,
-    "description": "Dome Hepot's knockoff dad shoe. Sold pre-grass-stained, like a ball cap that comes pre-torn. No better than boots. Way more Dad cred."
+    "description": "Dome Hepot's knockoff dad shoe. Sold pre-grass-stained, like a ball cap that comes pre-torn. No better than boots. Way more Dad cred.",
+    "review": {
+      "stars": 5,
+      "text": "One more DEF than the boots and cheaper. Also my kids finally think I'm cool. Kidding. They don't.",
+      "by": "BEWDAD"
+    }
   },
   {
     "id": "grilled-bratwurst",
@@ -198,7 +248,12 @@
     "kind": "consumable",
     "heal": 60,
     "price": 30,
-    "description": "Charred, juicy, eaten standing up next to the grill. Restores a lot of HP."
+    "description": "Charred, juicy, eaten standing up next to the grill. Restores a lot of HP.",
+    "review": {
+      "stars": 5,
+      "text": "A hardware store brat at 9 AM. No regrets.",
+      "by": "SAUSAGESTEVE"
+    }
   },
   {
     "id": "castor-oil-pellets",

@@ -152,6 +152,7 @@ Code: `src/game/gear.ts`.
 - An area with `"home": true` (house, backyard) moves every weapon and armor Dad is not wearing to `player.shed` when he enters.
 - The Shed (backyard shed; the back door before quest 3) rests Dad and lets him put on stored gear. What he takes off goes into the Shed.
 - `items` and `equipped` conditions count only gear Dad carries, not the Shed. To make a tool matter for a boss, check it with `items` in a modifier: the Equip page then shows "WEAKENS <boss>".
+- Shop: LEFT/RIGHT opens the Dome Hepot app: the item's `review` (stars, text, by) and a side-by-side of every same-kind item in the store (stat and price).
 - Stat info is read from data: ATK = STR + power, DEF = base defense + armor. "GOOD VS" / "BAD VS" come from `damageByWeapon` (tuned damage at least 1.7x or at most 0.6x the enemy's default). An item's optional `special` text is shown too.
 
 ## Drops and tint

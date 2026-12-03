@@ -181,6 +181,8 @@ export interface ItemDefinition {
   cureMessage?: string;
   /** Weapons and armor: a special ability, shown in the shop, Equip page and Shed. */
   special?: string;
+  /** Shop only: the Dome Hepot app review (LEFT/RIGHT in the shop). */
+  review?: { stars: number; text: string; by: string };
   description: string;
 }
 

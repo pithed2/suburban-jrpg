@@ -89,6 +89,8 @@ export class HardwareStoreScene extends Phaser.Scene {
   private shopSelected = 0;
   /** Gear just bought: A puts it on, anything else keeps it in the bag. */
   private pendingEquip?: string;
+  /** Showing the Dome Hepot app (reviews and a side-by-side) instead of the blurb. */
+  private appView = false;
   private readonly blocked = new Set<string>();
 
   constructor() {
@@ -217,6 +219,7 @@ export class HardwareStoreScene extends Phaser.Scene {
     this.shopOpen = true;
     this.shopSelected = 0;
     this.pendingEquip = undefined;
+    this.appView = false;
     this.setShopVisible(true);
     this.renderShop();
   }
@@ -241,7 +244,7 @@ export class HardwareStoreScene extends Phaser.Scene {
   private handleShopInput(): void {
     if (this.pendingEquip) {
       this.handleEquipPrompt();
-      if (!this.pendingEquip) setPixelText(this.shopHintText, `${KEY.confirm} BUY  ${KEY.cancel} CLOSE`);
+      if (!this.pendingEquip) setPixelText(this.shopHintText, `${KEY.confirm} BUY ${KEY.cancel} CLOSE <> APP`);
       return;
     }
     if (Phaser.Input.Keyboard.JustDown(this.escapeKey)) {
@@ -254,6 +257,10 @@ export class HardwareStoreScene extends Phaser.Scene {
     }
     if (Phaser.Input.Keyboard.JustDown(this.kit.cursors.down)) {
       this.shopSelected = Phaser.Math.Wrap(this.shopSelected + 1, 0, SHOP_ITEMS.length + 1);
+      this.renderShop();
+    }
+    if (Phaser.Input.Keyboard.JustDown(this.kit.cursors.left) || Phaser.Input.Keyboard.JustDown(this.kit.cursors.right)) {
+      this.appView = !this.appView;
       this.renderShop();
     }
     if (Phaser.Input.Keyboard.JustDown(this.kit.interactKey)) {
@@ -355,10 +362,36 @@ export class HardwareStoreScene extends Phaser.Scene {
       const item = items.find((it) => it.id === itemId);
       // Gear: what it would change against what Dad wears now, then the blurb.
       const gear = isGear(itemId) ? `${describeGear(this.kit.state, itemId)}\n\n` : "";
-      setPixelText(this.shopDetailText, `${gear}${item?.description ?? ""}`);
+      setPixelText(this.shopDetailText, this.appView && item
+        ? this.appText(item)
+        : `${gear}${item?.description ?? ""}`);
     } else {
       setPixelText(this.shopDetailText, "");
     }
+  }
+
+  /**
+   * Dad pulls out the Dome Hepot app: stars, a customer review, and every item
+   * of the same kind in this store side by side (stat and price).
+   */
+  private appText(item: (typeof items)[number]): string {
+    const review = item.review;
+    const stars = review ? `RATED ${review.stars}/5` : "NO REVIEWS YET";
+    const quote = review ? `"${review.text}"\n - ${review.by}` : "";
+    let compare = "";
+    if (isGear(item.id)) {
+      const stat = item.kind === "weapon" ? "ATK" : "DEF";
+      const rows = SHOP_ITEMS
+        .map((id) => items.find((candidate) => candidate.id === id))
+        .filter((other): other is (typeof items)[number] => other?.kind === item.kind)
+        .map((other) => {
+          const value = item.kind === "weapon" ? other.power ?? 0 : other.defense ?? 0;
+          const name = other.name.length > 14 ? `${other.name.slice(0, 13).trimEnd()}.` : other.name;
+          return `${other.id === item.id ? ">" : " "}${name} +${value} ${other.price}`;
+        });
+      compare = `\n\nCOMPARE (${stat} / PRICE):\n${rows.join("\n")}`;
+    }
+    return `DOME HEPOT APP\n${stars}\n${quote}${compare}`;
   }
 
   // ── UI ─────────────────────────────────────────────────────────────────────
@@ -420,7 +453,7 @@ export class HardwareStoreScene extends Phaser.Scene {
       .setDepth(102);
 
     // Controls hint
-    this.shopHintText = addPixelText(this, LEFT + 6, TOP + PH - 12, `${KEY.confirm} BUY  ${KEY.cancel} CLOSE`, 6)
+    this.shopHintText = addPixelText(this, LEFT + 6, TOP + PH - 12, `${KEY.confirm} BUY ${KEY.cancel} CLOSE <> APP`, 6)
       .setTint(0x556677)
       .setScrollFactor(0)
       .setVisible(false)
