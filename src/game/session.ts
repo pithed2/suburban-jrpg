@@ -6,6 +6,15 @@ import { createInitialGameState, type GameState } from "./state";
 const saveKey = "the-in-laws-are-coming-save";
 const legacySaveKey = "suburban-jrpg-save";
 let currentState = createInitialGameState();
+/** The last JSON written, so a save with no changes does not flash "SAVED". */
+let lastWritten: string | null = null;
+const saveListeners = new Set<() => void>();
+
+/** Called after each save that changed something. Returns an unsubscribe. */
+export function onGameSaved(listener: () => void): () => void {
+  saveListeners.add(listener);
+  return () => saveListeners.delete(listener);
+}
 
 export function getGameState(): GameState {
   return currentState;
@@ -21,6 +30,7 @@ export function resetGameState(): GameState {
 export function clearSavedGameState(): GameState {
   localStorage.removeItem(saveKey);
   localStorage.removeItem(legacySaveKey);
+  lastWritten = null;
   currentState = createInitialGameState();
   return currentState;
 }
@@ -50,7 +60,16 @@ export function jumpToQuestGameState(questNumber: number): boolean {
 }
 
 export function saveGameState(state: GameState = currentState): void {
-  localStorage.setItem(saveKey, JSON.stringify(state));
+  const json = JSON.stringify(state);
+  if (json === lastWritten) return;
+  localStorage.setItem(saveKey, json);
+  lastWritten = json;
+  saveListeners.forEach((listener) => listener());
+}
+
+/** True when the loaded game has a named Dad (a save worth continuing). */
+export function hasSavedGame(): boolean {
+  return Boolean(localStorage.getItem(saveKey) ?? localStorage.getItem(legacySaveKey)) && Boolean(currentState.player.name);
 }
 
 export function loadSavedGameState(): GameState | undefined {
@@ -61,6 +80,7 @@ export function loadSavedGameState(): GameState | undefined {
   }
 
   currentState = normalizeGameState(JSON.parse(saved) as GameState);
+  lastWritten = JSON.stringify(currentState);
   return currentState;
 }
 

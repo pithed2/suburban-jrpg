@@ -36,12 +36,19 @@ export interface PlayerState {
  */
 export type GameFlags = Record<string, boolean>;
 
+/** The field scene Dad was last in, and the door he came in by. Continue resumes there. */
+export interface SavedLocation {
+  scene: string;
+  spawn?: string;
+}
+
 export interface GameState {
   player: PlayerState;
   quest: QuestProgress;
   flags: GameFlags;
   openedChestIds: string[];
   completedQuestIds: string[];
+  location?: SavedLocation;
 }
 
 export function createInitialGameState(): GameState {

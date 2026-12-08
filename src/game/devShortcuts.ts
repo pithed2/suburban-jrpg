@@ -19,7 +19,10 @@ export function installDevShortcuts(scene: Phaser.Scene): void {
       return;
     }
 
-    if (event.code === "KeyD") {
+    // Shift+D and Shift+C throw away progress, so they only work in `npm run dev`.
+    // In a real build the dev menu's CLEAR SAVE (with a confirm) or the title
+    // screen's NEW GAME do it.
+    if (event.code === "KeyD" && import.meta.env.DEV) {
       event.preventDefault();
       event.stopImmediatePropagation();
       startFirstQuestGameState(getGameState().player.name || "DAD");
@@ -44,7 +47,7 @@ export function installDevShortcuts(scene: Phaser.Scene): void {
       return;
     }
 
-    if (event.code === "KeyC") {
+    if (event.code === "KeyC" && import.meta.env.DEV) {
       event.preventDefault();
       event.stopImmediatePropagation();
       clearSavedGameState();

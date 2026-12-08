@@ -37,7 +37,7 @@ import { stashSpareGear } from "./gear";
 import { PlayerStatsPanel } from "./PlayerStatsPanel";
 import { tickFieldStatus } from "./status";
 import { getQuest, getQuestStepLabel } from "./quests";
-import { getGameState, saveGameState } from "./session";
+import { getGameState, onGameSaved, saveGameState } from "./session";
 import type { GameState } from "./state";
 import { SCREEN } from "./screen";
 import { addPixelText, setPixelText } from "./uiText";
@@ -95,6 +95,8 @@ export class FieldKit implements ScriptHost {
   private busy = 0;
   private inBattle = false;
   private leaving = false;
+  private savedToast?: Phaser.GameObjects.BitmapText;
+  private savedToastBack?: Phaser.GameObjects.Rectangle;
 
   constructor(private readonly scene: Phaser.Scene, private readonly options: FieldKitOptions) {
     this.areaId = options.areaId;
@@ -131,12 +133,34 @@ export class FieldKit implements ScriptHost {
     // The dev code works in the field only while the M menu is open.
     allowDevCode(scene, () => this.menu.isOpen());
 
+    // A small "SAVED" blink whenever an autosave changed something. Saves made
+    // while a battle has this scene paused blink once the field resumes.
+    this.savedToast = addPixelText(scene, SCREEN.w - 5, 5, "SAVED", 6).setOrigin(1, 0)
+      .setTint(0xfacc15).setScrollFactor(0).setDepth(201).setAlpha(0);
+    this.savedToastBack = scene.add.rectangle(SCREEN.w - 2, 2, this.savedToast.width + 6, this.savedToast.height + 6, 0x050505, 0.85)
+      .setOrigin(1, 0).setStrokeStyle(1, 0xfacc15).setScrollFactor(0).setDepth(200).setAlpha(0);
+    let savedWhilePaused = false;
+    const stopListening = onGameSaved(() => {
+      if (!scene.sys.isPaused()) this.flashSaved();
+      else savedWhilePaused = true;
+    });
+
     // Keys pressed during a battle must not leak into the field on resume.
-    scene.events.on(Phaser.Scenes.Events.RESUME, () => scene.input.keyboard?.resetKeys());
+    scene.events.on(Phaser.Scenes.Events.RESUME, () => {
+      scene.input.keyboard?.resetKeys();
+      if (savedWhilePaused) this.flashSaved();
+      savedWhilePaused = false;
+    });
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       scene.events.off(Phaser.Scenes.Events.RESUME);
+      stopListening();
       this.resolveSay = undefined;
     });
+
+    // Remember the room (and the door Dad came in by) so Continue resumes here.
+    const entry = scene.sys.settings.data as { spawn?: string } | undefined;
+    this.state.location = { scene: scene.scene.key, ...(entry?.spawn ? { spawn: entry.spawn } : {}) };
+    saveGameState(this.state);
 
     this.refresh();
   }
@@ -372,6 +396,14 @@ export class FieldKit implements ScriptHost {
   }
 
   // ── Internals ──────────────────────────────────────────────────────────────
+
+  private flashSaved(): void {
+    const parts = [this.savedToast, this.savedToastBack].filter((part) => part?.active);
+    if (parts.length === 0) return;
+    this.scene.tweens.killTweensOf(parts);
+    parts.forEach((part) => part!.setAlpha(1));
+    this.scene.tweens.add({ targets: parts, alpha: 0, delay: 900, duration: 400 });
+  }
 
   private endScript(): void {
     this.busy = Math.max(0, this.busy - 1);
