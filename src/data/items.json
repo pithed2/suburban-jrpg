@@ -260,5 +260,11 @@
     "name": "Castor Oil Pellets",
     "kind": "key",
     "description": "Mrs. Okafor's mole repellent. Moles hate the smell. So does everyone else."
+  },
+  {
+    "id": "bathroom-key",
+    "name": "Bathroom Key",
+    "kind": "key",
+    "description": "A bent metal stick that opens a privacy lock. Lives in the junk drawer. Lived."
   }
 ]

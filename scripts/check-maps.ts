@@ -14,7 +14,7 @@ interface MapModule { MAP: number[][]; F: number; X: number }
 const DUNGEONS: Array<{ id: string; map: MapModule; spawn: [number, number]; blocked?: string[]; brickMargin?: boolean }> = [
   { id: "garage", map: garage, spawn: [13, 1] },
   { id: "basement", map: basement, spawn: [17, 1], blocked: ["32,19", "33,19", "32,20", "33,20"], brickMargin: true },
-  { id: "bathroom", map: bathroom, spawn: [11, 2] },
+  { id: "bathroom", map: bathroom, spawn: [11, 1] },
   { id: "backyard", map: backyard, spawn: [17, 2], blocked: ["33,11"] },
   { id: "tunnels", map: tunnels, spawn: [4, 2], blocked: tunnels.ORNAMENTS.map(([c, r]) => `${c},${r}`) },
 ];
@@ -24,7 +24,8 @@ export function checkMaps(print = false): string[] {
   for (const dungeon of DUNGEONS) {
     const { MAP, F, X } = dungeon.map;
     const area = getArea(dungeon.id);
-    const solid = new Set([...(dungeon.blocked ?? []), ...(area.hotspots ?? []).filter((s) => s.solid).map((s) => `${s.col},${s.row}`)]);
+    // Locked doors count as open: the quest walkthrough checks that they unlock.
+    const solid = new Set([...(dungeon.blocked ?? []), ...(area.hotspots ?? []).filter((s) => s.solid && !s.door).map((s) => `${s.col},${s.row}`)]);
     const walkable = (c: number, r: number) => (MAP[r]?.[c] === F || MAP[r]?.[c] === X) && !solid.has(`${c},${r}`);
 
     const seen = new Set<string>();

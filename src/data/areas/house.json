@@ -9,6 +9,12 @@
   "home": true,
   "hotspots": [
     {
+      "id": "junk-drawer",
+      "col": 30,
+      "row": 3,
+      "adjacent": true
+    },
+    {
       "id": "wife",
       "col": 7,
       "row": 6,
@@ -187,6 +193,90 @@
           },
           {
             "shed": true
+          }
+        ]
+      }
+    ],
+    "junk-drawer": [
+      {
+        "when": {
+          "any": [
+            {
+              "flags": [
+                "bathroomUnlocked"
+              ]
+            },
+            {
+              "items": [
+                "bathroom-key"
+              ]
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The junk drawer gave up the key. It will not give up anything else today."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "bathroomLockSeen"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad opens the junk drawer and starts digging."
+              ],
+              [
+                "NARRATOR",
+                "Takeout menus. Nine dead batteries. A key to a car the family sold years ago."
+              ],
+              [
+                "NARRATOR",
+                "Birthday candles, used. A screw that belongs to something important."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Keep digging."
+              ],
+              [
+                "NARRATOR",
+                "Under the soy sauce packets: a small bent metal stick."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND BATHROOM KEY!"
+              ]
+            ]
+          },
+          {
+            "give": "bathroom-key"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The junk drawer. Rubber bands, twist ties, a battery of unknown charge."
+              ],
+              [
+                "DAD",
+                "Nothing I need. Yet."
+              ]
+            ]
           }
         ]
       }

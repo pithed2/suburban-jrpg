@@ -111,6 +111,26 @@
   },
   "hotspots": [
     {
+      "id": "door:bathroom",
+      "col": 11,
+      "row": 2,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "bathroomUnlocked",
+          "toiletInspected",
+          "clogBossDefeated"
+        ],
+        "not": {
+          "questsDone": [
+            "fix-bathroom"
+          ]
+        }
+      }
+    },
+    {
       "id": "toilet",
       "col": 11,
       "row": 13,
@@ -646,6 +666,182 @@
                 "speaker": "DAD",
                 "voice": "movie:deadEnd"
               }
+            ]
+          }
+        ]
+      }
+    ],
+    "door:bathroom": [
+      {
+        "when": {
+          "items": [
+            "bathroom-key"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad pokes the little key into the little hole in the knob. Click."
+              ],
+              [
+                "NARRATOR",
+                "The door swings open. Nobody is in there."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Nobody is ever in there. Who locks these?"
+              ]
+            ]
+          },
+          {
+            "set": {
+              "bathroomUnlocked": true
+            }
+          },
+          {
+            "take": "bathroom-key"
+          },
+          {
+            "say": [
+              [
+                "SYSTEM",
+                "Dad leaves the key on top of the door frame, where it belongs."
+              ]
+            ]
+          },
+          {
+            "complete": "find-bathroom-key"
+          },
+          {
+            "if": {
+              "step": "find-bathroom-key"
+            },
+            "then": [
+              {
+                "if": {
+                  "flags": [
+                    "ownsPlunger"
+                  ]
+                },
+                "then": [
+                  {
+                    "step": "inspect-toilet"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "stepsDone": [
+                        "visit-home-depot"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "step": "find-plunger"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "step": "visit-home-depot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "quest": "fix-bathroom",
+          "flags": [
+            "bathroomLockSeen"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Still locked. Still nobody in there."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Junk drawer. Kitchen. Everything ends up in the junk drawer."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "quest": "fix-bathroom"
+        },
+        "do": [
+          {
+            "set": {
+              "bathroomLockSeen": true
+            }
+          },
+          {
+            "step": "find-bathroom-key"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The bathroom door is locked. From the inside."
+              ],
+              [
+                "DAD",
+                "Hello?"
+              ],
+              [
+                "NARRATOR",
+                "Nobody answers. The smell answers."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Push-button privacy lock. There's a little key for these. A bent metal stick."
+              ],
+              [
+                "DAD'S BRAIN",
+                "It's on top of the door frame. It's always on top of the door frame."
+              ],
+              [
+                "NARRATOR",
+                "Dad checks the top of the door frame. Dust. One dead moth. No key."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Then it's in the junk drawer. Kitchen. Everything ends up in the junk drawer."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The bathroom door is locked from the inside."
+              ],
+              [
+                "DAD",
+                "Anybody in there?"
+              ],
+              [
+                "NARRATOR",
+                "Silence. Dad decides this is a problem for future Dad."
+              ]
             ]
           }
         ]

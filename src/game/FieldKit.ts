@@ -194,6 +194,25 @@ export class FieldKit implements ScriptHost {
       spot.solid && spot.col === col && spot.row === row && matches(this.state, spot.when));
   }
 
+  /** True while the locked-door hotspot `id` still blocks the way. */
+  isDoorLocked(id: string): boolean {
+    const spot = (this.area.hotspots ?? []).find((candidate) => candidate.id === id);
+    return Boolean(spot?.door && matches(this.state, spot.when));
+  }
+
+  /**
+   * Dad walked into a blocked tile. A locked door there runs its event (the
+   * "it's locked" beat, or the unlock). Returns true when something ran.
+   */
+  bump(col: number, row: number): boolean {
+    if (!this.isIdle) return false;
+    const spot = (this.area.hotspots ?? []).find((candidate) =>
+      candidate.door && candidate.col === col && candidate.row === row && matches(this.state, candidate.when));
+    if (!spot) return false;
+    void this.run(spot.id);
+    return true;
+  }
+
   /** Space pressed while exploring. */
   interact(): void {
     const spot = this.findHotspot();

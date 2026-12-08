@@ -97,6 +97,48 @@ def wall_face() -> Image.Image:
     return img
 
 
+# Bathroom door at the top of the stairs (2026-12). Closed: white door, brass
+# privacy knob with the little hole on the outside. Open: the door leaf is
+# swung back against the left jamb and the tile floor shows through.
+DOOR = """
+BttttttttttttttB
+BtKKKKKKKKKKKKtB
+BtKwwwwwwwwweKtB
+BtKweeeeeeeweKtB
+BtKwewwwwweweKtB
+BtKwewwwwweweKtB
+BtKweeeeeeeweKtB
+BtKwwwwwwwwweKtB
+BtKwwwwwwwyyeKtB
+BtKwwwwwwwyKeKtB
+BtKweeeeeeeweKtB
+BtKwewwwwweweKtB
+BtKweeeeeeeweKtB
+BtKwwwwwwwwweKtB
+BtKeeeeeeeeeeKtB
+bbbbbbbbbbbbbbbb
+"""
+
+DOOR_OPEN_FRAME = """
+BttttttttttttttB
+BtKKKKKKKKKKKKtB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btye..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+Btwe..........tB
+bbbb..........bb
+"""
+
+
 STAIRS = """
 KKKKKKKKKKKKKKKK
 KeeeeeeeeeeeeeeK
@@ -358,6 +400,8 @@ def build() -> Image.Image:
         old_l, old_r,        # 15, 16
         over(wall_face(), PIPE),  # 17
         grid(HAMPER),        # 18
+        grid(DOOR),          # 19
+        over(floor, DOOR_OPEN_FRAME),  # 20
     ]
     sheet = Image.new("RGBA", (16 * len(frames), 16), (0, 0, 0, 0))
     for i, frame in enumerate(frames):

@@ -13,6 +13,10 @@
  *  F = 2  floor (walkable)
  *  X = 3  exit tile (stairs), returns to the house
  *
+ * The stairs land on a short stretch of upstairs hallway, then the bathroom
+ * door. The door is a locked-door hotspot ("door:bathroom") until Dad finds
+ * the privacy key (quest 2).
+ *
  * Art: original tiles from scripts/art/bathroom_art.py (bathroom-tiles sheet).
  * Fixtures (tub, vanity, shelves) are listed in src/game/maps/bathroom.ts.
  */
@@ -24,7 +28,8 @@ import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { BATH } from "../game/bathroomTiles";
-import { F, FIXTURES, isGrimy, MAP, PIPE_ROW, W, X } from "../game/maps/bathroom";
+import { HOUSE } from "../game/houseTiles";
+import { DOOR, F, FIXTURES, isGrimy, isLanding, MAP, PIPE_ROW, W, X } from "../game/maps/bathroom";
 
 const TILE = 16;
 
@@ -42,6 +47,7 @@ export class BathroomScene extends Phaser.Scene {
   private toiletSprite!: Phaser.GameObjects.Image;
   /** Andy's 32 px boss toilet, drawn over the tile while the clog boss is alive. */
   private bossToilet!: Phaser.GameObjects.Image;
+  private door!: Phaser.GameObjects.Image;
   private readonly solid = new Set<string>();
 
   constructor() { super("BathroomScene"); }
@@ -51,12 +57,13 @@ export class BathroomScene extends Phaser.Scene {
       areaId: "bathroom",
       mover: () => this.mover,
       statsPanel: true,
-      onRefresh: () => this.syncToilet(),
+      onRefresh: () => { this.syncToilet(); this.syncDoor(); },
     });
 
     this.drawTiles();
     this.placeDecorations();
     this.placeToilet();
+    this.door = this.tile(DOOR.col, DOOR.row, BATH.door);
     this.placePlayer();
     this.kit.create();
 
@@ -74,6 +81,7 @@ export class BathroomScene extends Phaser.Scene {
       delta,
       (c, r) => this.canWalkTo(c, r),
       (c, r) => this.onLand(c, r),
+      (c, r) => this.kit.bump(c, r),
     );
   }
 
@@ -95,6 +103,8 @@ export class BathroomScene extends Phaser.Scene {
         if (t === 0) continue;
         if (t === X) {
           this.tile(c, r, BATH.stairs);
+        } else if (isLanding(c, r)) {
+          this.add.image(c * TILE + TILE / 2, r * TILE + TILE / 2, "house-tiles", HOUSE.hallFloor);
         } else if (t === W) {
           const pipe = r === PIPE_ROW.row && c >= PIPE_ROW.from && c <= PIPE_ROW.to;
           const face = this.isFloor(c, r + 1);
@@ -127,9 +137,13 @@ export class BathroomScene extends Phaser.Scene {
     this.bossToilet.setVisible(!defeated);
   }
 
+  private syncDoor(): void {
+    this.door.setFrame(this.kit.isDoorLocked("door:bathroom") ? BATH.door : BATH.doorOpen);
+  }
+
   private placePlayer(): void {
     const char = new CharacterSprite(this, 0, 0, DAD_DEF);
-    this.mover = new GridMover(this, char, TILE, 11, 2);
+    this.mover = new GridMover(this, char, TILE, 11, 1);
   }
 
   // ── Collision and exits ──────────────────────────────────────────────────

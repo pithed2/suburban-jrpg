@@ -32,12 +32,12 @@ const K = 3;   // kitchen floor      (cool)
 const H = 4;   // hallway floor      (neutral)
 const M = 5;   // mudroom floor      (concrete)
 const D = 6;   // garage door        (solid wall bump marker)
-const S = 7;   // basement stairs    (walkable exit marker)
+const S = 7;   // basement door      (solid wall bump marker: opens, then down)
 const U = 8;   // bathroom stairs up (walkable exit marker)
 const P = 9;   // front door         (solid wall bump marker — Dome Hepot)
 const B = 10;  // back door          (solid wall bump marker — backyard, quest 3)
 
-const WALKABLE = new Set([L, K, H, M, S, U]);
+const WALKABLE = new Set([L, K, H, M, U]);
 
 // ── Five rooms, Dragon Warrior style ──────────────────────────────────────
 //
@@ -79,7 +79,7 @@ const MAP: number[][] = [
   [_,_,W,L,L,L,L,L,L,L,L,L,L,L,W,L,L,L,L,L,L,L,W,K,K,K,K,K,K,K,K,K,K,K,B,_,_], //  9  back door at col 33
   [_,_,W,W,W,W,W,L,L,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,K,K,W,W,W,W,W,W,_,_], // 10  south walls + door gaps
   [_,_,_,_,_,_,_,L,L,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,K,K,_,_,_,_,_,_,_], // 11  passage tiles
-  [_,_,W,W,W,W,W,H,H,W,W,W,W,S,S,W,W,W,W,W,U,U,W,W,W,W,W,H,H,W,W,W,W,W,_,_], // 12  hallway top wall (bathroom stairs 20-21)
+  [_,_,W,W,W,W,W,H,H,W,W,W,W,S,W,W,W,W,W,W,U,U,W,W,W,W,W,H,H,W,W,W,W,W,_,_], // 12  hallway top wall (basement door 13, stairs up 20-21)
   [_,_,W,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,W,_,_], // 13
   [_,_,W,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,W,_,_], // 14
   [_,_,W,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,W,_,_], // 15
@@ -110,6 +110,8 @@ const WIFE_COL    = 7;
 const WIFE_ROW    = 6;
 const SPAWN_COL   = 8;
 const SPAWN_ROW   = 20;
+const BASEMENT_DOOR_COL = 13;
+const BASEMENT_DOOR_ROW = 12;
 const BASEMENT_RETURN_COL = 13;
 const BASEMENT_RETURN_ROW = 13;
 const GARAGE_RETURN_COL   = 8;
@@ -131,8 +133,6 @@ const FLOOR_FRAME: Record<number, number> = {
   [K]: HOUSE.kitchenFloor,
   [H]: HOUSE.hallFloor,
   [M]: HOUSE.mudFloor,
-  [S]: HOUSE.stairsDown,
-  [U]: HOUSE.stairsUp,
 };
 
 // ── Furniture: [col, row, frame, solid] ───────────────────────────────────
@@ -159,7 +159,7 @@ const FURNITURE: [number, number, HouseFrame, boolean?][] = [
   [24, 2, "window"], [30, 2, "window"],
   [23, 3, "counter", true], [24, 3, "sink", true], [25, 3, "counter", true],
   [26, 3, "stove", true], [27, 3, "dryer", true], [28, 3, "washer", true],
-  [29, 3, "counter", true], [30, 3, "counter", true], [31, 3, "counter", true],
+  [29, 3, "counter", true], [30, 3, "junkDrawer", true], [31, 3, "counter", true],
   [33, 3, "fridge", true],
   [29, 7, "tableLeft", true], [30, 7, "tableRight", true],
   [28, 7, "chair", true], [31, 7, "chair", true],
@@ -168,6 +168,8 @@ const FURNITURE: [number, number, HouseFrame, boolean?][] = [
   [4, 12, "picture"], [11, 12, "picture"], [17, 12, "picture"], [24, 12, "picture"], [31, 12, "picture"],
   [3, 13, "plant", true], [32, 13, "plant", true],
   [28, 16, "utilityDoor"],
+  [14, 12, "lightSwitch"],
+  [20, 12, "stairsUpLeft"], [21, 12, "stairsUpRight"],
   // Mudroom
   [4, 18, "coatHooks"], [11, 18, "coatHooks"],
   [4, 19, "bench", true], [5, 19, "bench", true],
@@ -186,6 +188,8 @@ export class NeighborhoodScene extends Phaser.Scene {
   // Tiles occupied by solid NPCs — player cannot walk into them
   private npcTiles = new Set<string>();
   private spawn: NeighborhoodSpawn = "default";
+  private basementDoor!: Phaser.GameObjects.Image;
+  private doorOpening = false;
 
   constructor() {
     super("NeighborhoodScene");
@@ -256,6 +260,16 @@ export class NeighborhoodScene extends Phaser.Scene {
       this.tile(col, row, HOUSE[frame]);
       if (solid) this.npcTiles.add(`${col},${row}`);
     }
+    this.doorOpening = false;
+    this.basementDoor = this.tile(BASEMENT_DOOR_COL, BASEMENT_DOOR_ROW, HOUSE.basementDoor);
+  }
+
+  /** Dad walks into the basement door: it swings open, a beat, then down he goes. */
+  private openBasementDoor(): void {
+    if (this.doorOpening || !this.kit.isIdle) return;
+    this.doorOpening = true;
+    this.basementDoor.setFrame(HOUSE.basementDoorOpen);
+    this.time.delayedCall(260, () => this.kit.goto("BasementScene"));
   }
 
   // ── Characters ─────────────────────────────────────────────────────────────
@@ -291,15 +305,15 @@ export class NeighborhoodScene extends Phaser.Scene {
   }
 
   private onLand(col: number, row: number): void {
-    if (MAP[row]?.[col] === S) {
-      this.kit.goto("BasementScene");
-    }
     if (MAP[row]?.[col] === U) {
       this.kit.goto("BathroomScene");
     }
   }
 
   private onBump(col: number, row: number): void {
+    if (MAP[row]?.[col] === S) {
+      this.openBasementDoor();
+    }
     if (MAP[row]?.[col] === D) {
       this.kit.goto("GarageScene");
     }
