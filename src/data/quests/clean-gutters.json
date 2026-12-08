@@ -1,0 +1,287 @@
+{
+  "id": "clean-gutters",
+  "title": "Clean the Gutters",
+  "countdownLabel": "9 DAYS UNTIL ARRIVAL",
+  "devJump": {
+    "start": {
+      "level": 11,
+      "weapon": "flat-edge-spade",
+      "armor": "grass-stained-sneakers",
+      "inventory": [
+        "leftover-pizza",
+        "energy-drink",
+        "cold-coffee"
+      ],
+      "cash": 120,
+      "completedSteps": [
+        "talk-to-wife-gutters"
+      ],
+      "step": "check-gutters"
+    },
+    "done": {
+      "flags": {
+        "seenFrontYard": true,
+        "daveGarageOpen": true,
+        "seenDaveGarage": true,
+        "hasLadder": true,
+        "ladderPlaced": true,
+        "enteredRoof": true,
+        "droneAsked": true,
+        "foundDrone": true,
+        "droneReturned": true,
+        "hasGutterScoop": true,
+        "hydraDefeated": true,
+        "guttersCleaned": true,
+        "guttersFixed": true
+      },
+      "openChests": [
+        "davesgarage:cooler",
+        "davesgarage:casserole"
+      ],
+      "items": [
+        "extension-ladder",
+        "gutter-scoop"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "talk-to-wife-gutters",
+      "label": "Talk to wife"
+    },
+    {
+      "id": "check-gutters",
+      "label": "Go out the front door"
+    },
+    {
+      "id": "get-ladder",
+      "label": "Get the ladder back from Dave"
+    },
+    {
+      "id": "climb-roof",
+      "label": "Climb onto the roof"
+    },
+    {
+      "id": "defeat-hydra",
+      "label": "Clear the downspout"
+    },
+    {
+      "id": "return-to-wife-gutters",
+      "label": "Return to wife"
+    }
+  ],
+  "defeat": {
+    "lines": [
+      [
+        "WIFE",
+        "You're soaked. And there's a leaf in your ear. A whole leaf."
+      ]
+    ],
+    "hints": [
+      {
+        "when": {
+          "notFlags": [
+            "hasLadder"
+          ]
+        },
+        "text": "Dave has our ladder. Dave's garage. Next door."
+      },
+      {
+        "when": {
+          "notFlags": [
+            "hasGutterScoop"
+          ],
+          "flags": [
+            "enteredRoof"
+          ]
+        },
+        "text": "Dave's kid lost a drone on the chimney peak. Dave would pay us back. Dave has a scoop."
+      },
+      {
+        "when": {
+          "notItems": [
+            "leaf-blower"
+          ]
+        },
+        "text": "Dome Hepot sells a Leaf Blower. Leaves hate it. Take the car."
+      },
+      {
+        "text": "Grind the eaves, then the gutters. The heads hit hard. Pack food."
+      }
+    ]
+  },
+  "events": {
+    "house:frontdoor": [
+      {
+        "do": [
+          {
+            "goto": "FrontYardScene",
+            "spawn": "house"
+          }
+        ]
+      }
+    ],
+    "house:wife": [
+      {
+        "when": {
+          "flags": [
+            "guttersFixed"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "The front step is dry. I stood on it. In socks. Again."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "hydraDefeated"
+          ]
+        },
+        "do": [
+          {
+            "complete": "return-to-wife-gutters"
+          },
+          {
+            "set": {
+              "guttersFixed": true
+            }
+          },
+          {
+            "hud": "GUTTERS CLEAN"
+          },
+          {
+            "say": [
+              [
+                "DAD",
+                "The gutters are clean."
+              ],
+              [
+                "WIFE",
+                "You were on the roof for six hours."
+              ],
+              [
+                "DAD",
+                "There was a hydra."
+              ],
+              [
+                "WIFE",
+                "Of course there was."
+              ],
+              [
+                "WIFE",
+                "Is that my casserole dish? From DAVE'S?"
+              ],
+              [
+                "DAD",
+                "I took back what was ours."
+              ],
+              [
+                "NARRATOR",
+                "That night Dad gets in the shower. The water is ice cold. It stays ice cold."
+              ],
+              [
+                "DAD",
+                "...Honey? How old is the water heater?"
+              ],
+              [
+                "NARRATOR",
+                "TO BE CONTINUED."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          },
+          {
+            "completeQuest": "clean-gutters"
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "notFlags": [
+            "seenFrontYard"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "The gutters. Front of the house. The waterfall. You can't miss it."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "notFlags": [
+            "hasLadder"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "Isn't our ladder at Dave's?"
+              ],
+              [
+                "DAD",
+                "Since 2019."
+              ],
+              [
+                "WIFE",
+                "So go get it."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "Be careful up there. I mean it. Three points of contact."
+              ],
+              [
+                "DAD",
+                "You watched the videos too?"
+              ],
+              [
+                "WIFE",
+                "I watched them FOR you."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      }
+    ]
+  }
+}

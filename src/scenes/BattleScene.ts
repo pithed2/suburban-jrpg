@@ -183,6 +183,16 @@ export class BattleScene extends Phaser.Scene {
 
       await this.say([{ speaker: "BATTLE", text: result.message }]);
 
+      // Mid-fight phase (the Hydra loses a head, then grows it back).
+      for (const phase of result.phases ?? []) {
+        if (phase.texture) this.enemySprite.setTexture(phase.texture);
+        // Every phase gets a hit of feedback, art swap or not.
+        this.cameras.main.flash(180, 248, 248, 248);
+        this.cameras.main.shake(220, 0.012);
+        this.renderPanels(this.battle.getSnapshot(this.state));
+        await this.say([{ speaker: "BATTLE", text: phase.message }]);
+      }
+
       const enemyTurn = this.battle.useEnemyTurn(this.state);
       this.renderPanels(enemyTurn);
 

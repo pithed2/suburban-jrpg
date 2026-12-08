@@ -185,11 +185,31 @@ Code: `src/game/gear.ts`.
 
 ## Enemy sprites
 
-- Standard: 48x48 regular, 96x96 boss, 32x32 world object. Indexed PNG-8, NES palette (`tools/nes-palette.json`), alpha 0 or 255 only.
+- Standard: 48x48 regular, 64x64 large (a big regular enemy, for example the Shingle Golem), 96x96 boss, 32x32 world object. Indexed PNG-8, NES palette (`tools/nes-palette.json`), alpha 0 or 255 only.
 - Check a sprite: `python3 tools/validate_sprite.py check <png>`. Make a 48/96 sprite from a large render: `python3 tools/validate_sprite.py snap <src> <out> --kind regular`.
 - Do not set `battleView.width`, `height` or `y` for these sprites. The battle window shows them at native size (1 texel = 1 game pixel) and gets taller for a boss. Only the quest 3 art still uses `width`/`height`.
 
 The Evil Heating Coil uses modifiers. With `circuitBreakerOff` its attacks drop from 10-15 to 6-8 and RUN gets easier.
+
+## Boss phases and named attackers
+
+An enemy can change mid-fight. Each entry in `phases` starts one time, the first time a hit from Dad takes the enemy to `atHpFraction` of its max HP or lower. Phases start in list order.
+
+```json
+"phases": [
+  { "atHpFraction": 0.6, "texture": "downspout-hydra-2heads", "message": "Dad knocks the Left Head clean off!",
+    "attackPattern": [ { "actor": "The Middle Head", "message": "clogs", "damage": 37, "damageMin": 35, "damageMax": 39 } ] },
+  { "atHpFraction": 0.3, "texture": "downspout-hydra", "heal": 40, "message": "The Left Head grows back." }
+]
+```
+
+- `texture` (optional) changes the enemy art from now on. Load the key in `BootScene`. The screen flashes and shakes at every phase start.
+- `attackPattern` replaces the attacks from now on. Modifier scales (for example the Gutter Scoop) still apply.
+- `heal` gives HP back, up to max HP.
+- The battle shows the hit first, then the phase line.
+- An attack with `actor` names who attacks in place of the enemy name: "The Left Head sloshes." Without it the line is "<enemy name> <message>."
+
+The Downspout Hydra (quest 4) uses both. Andy's art has no head-missing variants, so its phases change attacks and HP only. Every phase start flashes and shakes the battle screen. To add phase art later, put a `texture` on the phase and load it in `BootScene`.
 
 ## Random encounters
 
@@ -237,6 +257,7 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 ## Checks and tuning
 
 - `npm run check`: validates every id in the data (also loot tables, drops and textures), checks the maps, then plays quests 1 to 3 headless through the real scripts. Run it after each content change.
+- `npm run hydra`: quest 4 per-zone fights (yard, Dave's garage, each roof level) and the real boss run from the roof ladder to the Downspout. `npm run mole` is the same for quest 3.
 - `npm run balance`: simulates fights per area and level. It prints win rates, HP lost, and the number of random fights to the next level. It uses `balance.json` → `areas` for the target levels and gear. Add an entry for each new area.
 
 ## Dev shortcuts

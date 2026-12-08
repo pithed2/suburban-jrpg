@@ -280,6 +280,28 @@
           }
         ]
       }
+    ],
+    "frontdoor": [
+      {
+        "when": {
+          "questsDone": [
+            "clean-gutters"
+          ]
+        },
+        "do": [
+          {
+            "goto": "FrontYardScene",
+            "spawn": "house"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "goto": "HDCutScene"
+          }
+        ]
+      }
     ]
   }
 }

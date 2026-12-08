@@ -25,7 +25,7 @@ interface AreaTuning {
   note?: string;
 }
 
-function dadAt(level: number, gear: AreaTuning["gear"], flags: Record<string, boolean> = {}): GameState {
+function dadAt(level: number, gear: AreaTuning["gear"], flags: Record<string, boolean> = {}, extraItems: string[] = []): GameState {
   const row = levelTable.find((entry) => entry.level === level) ?? levelTable[levelTable.length - 1];
   const state = createInitialGameState();
   Object.assign(state.player, {
@@ -35,7 +35,7 @@ function dadAt(level: number, gear: AreaTuning["gear"], flags: Record<string, bo
     defense: level === 1 ? state.player.defense : Math.floor(row.agility / 2),
   });
   state.player.equipment = { weaponId: gear.weapon, armorId: gear.armor };
-  state.player.inventory = [gear.weapon, gear.armor];
+  state.player.inventory = [gear.weapon, gear.armor, ...extraItems];
   Object.assign(state.flags, flags);
   return state;
 }
@@ -100,16 +100,17 @@ for (const [areaId, tuning] of Object.entries(tunings)) {
 
   if (tuning.boss) {
     const boss = getEnemy(tuning.boss);
-    const variants: Array<{ label: string; flags: Record<string, boolean> }> = [{ label: "base", flags: {} }];
+    const variants: Array<{ label: string; flags: Record<string, boolean>; items: string[] }> = [{ label: "base", flags: {}, items: [] }];
     for (const modifier of boss.modifiers ?? []) {
       const flags = Object.fromEntries((modifier.when.flags ?? []).map((flag) => [flag, true]));
-      variants.push({ label: `with ${Object.keys(flags).join("+") || "modifier"}`, flags });
+      const items = modifier.when.items ?? [];
+      variants.push({ label: `with ${[...Object.keys(flags), ...items].join("+") || "modifier"}`, flags, items });
     }
     console.log(`  BOSS ${boss.name}`);
     for (const variant of variants) {
       const row = [];
-      for (let level = 1; level <= hi + 2; level++) {
-        const stats = simulate(boss, () => dadAt(level, tuning.gear, variant.flags));
+      for (let level = Math.max(1, lo - 3); level <= hi + 2; level++) {
+        const stats = simulate(boss, () => dadAt(level, tuning.gear, variant.flags, variant.items));
         row.push(`LV${level} ${pct(stats.winRate)}`);
       }
       console.log(`    ${variant.label.padEnd(26)} ${row.join("  ")}`);

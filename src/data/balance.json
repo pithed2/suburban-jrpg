@@ -100,105 +100,105 @@
     {
       "level": 13,
       "xp": 4000,
-      "maxHp": 139,
+      "maxHp": 148,
       "maxDadPoints": 45,
-      "strength": 59,
+      "strength": 63,
       "agility": 35
     },
     {
       "level": 14,
       "xp": 5300,
-      "maxHp": 146,
+      "maxHp": 155,
       "maxDadPoints": 47,
-      "strength": 62,
+      "strength": 66,
       "agility": 37
     },
     {
       "level": 15,
       "xp": 6900,
-      "maxHp": 153,
+      "maxHp": 162,
       "maxDadPoints": 50,
-      "strength": 65,
+      "strength": 69,
       "agility": 40
     },
     {
       "level": 16,
       "xp": 8800,
-      "maxHp": 160,
+      "maxHp": 169,
       "maxDadPoints": 52,
-      "strength": 68,
+      "strength": 72,
       "agility": 42
     },
     {
       "level": 17,
       "xp": 11000,
-      "maxHp": 167,
+      "maxHp": 176,
       "maxDadPoints": 55,
-      "strength": 71,
+      "strength": 75,
       "agility": 45
     },
     {
       "level": 18,
       "xp": 13600,
-      "maxHp": 174,
+      "maxHp": 183,
       "maxDadPoints": 57,
-      "strength": 74,
+      "strength": 78,
       "agility": 47
     },
     {
       "level": 19,
       "xp": 16600,
-      "maxHp": 181,
+      "maxHp": 190,
       "maxDadPoints": 60,
-      "strength": 77,
+      "strength": 81,
       "agility": 50
     },
     {
       "level": 20,
       "xp": 20000,
-      "maxHp": 188,
+      "maxHp": 197,
       "maxDadPoints": 62,
-      "strength": 80,
+      "strength": 84,
       "agility": 52
     },
     {
       "level": 21,
       "xp": 24000,
-      "maxHp": 195,
+      "maxHp": 204,
       "maxDadPoints": 65,
-      "strength": 83,
+      "strength": 87,
       "agility": 55
     },
     {
       "level": 22,
       "xp": 28600,
-      "maxHp": 202,
+      "maxHp": 211,
       "maxDadPoints": 67,
-      "strength": 86,
+      "strength": 90,
       "agility": 57
     },
     {
       "level": 23,
       "xp": 33800,
-      "maxHp": 209,
+      "maxHp": 218,
       "maxDadPoints": 70,
-      "strength": 89,
+      "strength": 93,
       "agility": 60
     },
     {
       "level": 24,
       "xp": 39600,
-      "maxHp": 216,
+      "maxHp": 225,
       "maxDadPoints": 72,
-      "strength": 92,
+      "strength": 96,
       "agility": 62
     },
     {
       "level": 25,
       "xp": 46000,
-      "maxHp": 223,
+      "maxHp": 232,
       "maxDadPoints": 75,
-      "strength": 95,
+      "strength": 99,
       "agility": 65
     }
   ],
@@ -279,6 +279,43 @@
       },
       "boss": "mole-king",
       "note": "Mole King. Needs 3 burrows plugged. Win rates here start at full HP/DP; run `npm run mole` for the real run (walk down, chests, drops). Target with castor oil, sneakers and spade after the walk down: about 30% LV10, 60% LV11, 90% LV12, 0% LV9 (Duct Tape Solution is LV10)."
+    },
+    "frontyard": {
+      "quest": "clean-gutters",
+      "targetLevel": [
+        10,
+        11
+      ],
+      "gear": {
+        "weapon": "flat-edge-spade",
+        "armor": "grass-stained-sneakers"
+      },
+      "note": "Rainy front yard. Light encounters. Farm cash for the Leaf Blower (340) and the Good Hoodie (280)."
+    },
+    "davesgarage": {
+      "quest": "clean-gutters",
+      "targetLevel": [
+        10,
+        11
+      ],
+      "gear": {
+        "weapon": "flat-edge-spade",
+        "armor": "grass-stained-sneakers"
+      },
+      "note": "Short dungeon. The ladder is on the back wall."
+    },
+    "roof": {
+      "quest": "clean-gutters",
+      "targetLevel": [
+        11,
+        13
+      ],
+      "gear": {
+        "weapon": "leaf-blower",
+        "armor": "good-hoodie"
+      },
+      "boss": "downspout-hydra",
+      "note": "Tower: eaves LV10-11, gutters LV11-12, chimney peak (drone, golems) LV12+. This table mixes all three levels; run `npm run hydra` for per-level numbers and the real boss run. Target with the scoop, blower and hoodie after the walk to the boss: about 30% LV11, 75% LV12, 95% LV13."
     }
   }
 }

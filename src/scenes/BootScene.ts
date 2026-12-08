@@ -67,10 +67,22 @@ export class BootScene extends Phaser.Scene {
     this.load.image("vole-lieutenant", "/assets-active/enemies/Vole_Lieutenant.png");
     this.load.image("lucky-clover", "/assets-active/enemies/Lucky_Clover.png");
     this.load.image("mole-king", "/assets-active/enemies/Mole_King.png");
+    // Quest 4: Andy's v1.4 sprites. The Shingle Golem is 64x64 on purpose (large tier).
+    this.load.image("gutter-slime", `${V14}/gutter_slime.png`);
+    this.load.image("maple-helicopter-swarm", `${V14}/maple_helicopter_swarm.png`);
+    this.load.image("soggy-tennis-ball", `${V14}/soggy_tennis_ball.png`);
+    this.load.image("paper-wasp", `${V14}/paper_wasp.png`);
+    this.load.image("pigeon-of-judgment", `${V14}/pigeon_of_judgment.png`);
+    this.load.image("shingle-golem", `${V14}/shingle_golem.png`);
+    this.load.image("lost-frisbee", `${V14}/lost_frisbee.png`);
+    // Downspout Hydra (Andy, 2026-12-08): 96x96 battle sprite and a 16x16 boss-room map sprite.
+    this.load.image("downspout-hydra", `${V14}/downspout_hydra.png`);
+    this.load.image("downspout-hydra-world", `${V14}/downspout_hydra_world.png`);
     this.load.spritesheet("utility-tiles", "/assets-active/tilesets/utility_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("store-tiles", "/assets-active/tilesets/store_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("bathroom-tiles", "/assets-active/tilesets/bathroom_16x16.png", { frameWidth: 16, frameHeight: 16 });
+    this.load.spritesheet("gutter-tiles", "/assets-active/tilesets/gutters_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("lawn-tiles", "/assets-active/tilesets/lawn_16x16.png", { frameWidth: 16, frameHeight: 16 });
     // Andy's v1.4 cast (2026-11-29): 32x32 faces, 32x64 walk sheets (2 frames x down/left/right/up).
     this.load.image("intro-scene", "/assets-active/props/v14/opener_background.png");

@@ -266,5 +266,58 @@
     "name": "Bathroom Key",
     "kind": "key",
     "description": "A bent metal stick that opens a privacy lock. Lives in the junk drawer. Lived."
+  },
+  {
+    "id": "leaf-blower",
+    "name": "Leaf Blower",
+    "kind": "weapon",
+    "power": 21,
+    "price": 340,
+    "description": "Gas-powered. Two-stroke. Loud enough to start a neighborhood group chat.",
+    "battleMessage": "Dad pulls the cord on the Leaf Blower. Third pull. It roars.",
+    "battleMessages": [
+      "Dad pulls the cord on the Leaf Blower. Third pull. It roars.",
+      "Dad blasts the enemy at full throttle, like it is 7 AM on a Saturday.",
+      "The Leaf Blower screams. Every dog on the street answers.",
+      "Dad sweeps the nozzle side to side with real technique.",
+      "Dad blows. The enemy un-piles."
+    ],
+    "review": {
+      "stars": 4,
+      "text": "Moved every leaf in my yard into my neighbor's yard. Five stars for that. Minus one for the HOA letter.",
+      "by": "BLOWHARD"
+    }
+  },
+  {
+    "id": "good-hoodie",
+    "name": "The Good Hoodie",
+    "kind": "armor",
+    "defense": 9,
+    "price": 280,
+    "description": "Heavy cotton. Kangaroo pocket. Survives rain, ladders and one (1) wasp. Do not let the kids borrow it.",
+    "review": {
+      "stars": 5,
+      "text": "Wore it on the roof in the rain. Dry. Wore it to my daughter's recital. Shamed. Worth it.",
+      "by": "HOODED_DAD"
+    }
+  },
+  {
+    "id": "extension-ladder",
+    "name": "Extension Ladder",
+    "kind": "key",
+    "description": "Dad's 24-foot extension ladder. Dave borrowed it in 2019. It has Dave's name on it in Sharpie now."
+  },
+  {
+    "id": "teen-drone",
+    "name": "Dave's Kid's Drone",
+    "kind": "key",
+    "description": "A quadcopter with one bent rotor and 400 photos of the inside of our gutters."
+  },
+  {
+    "id": "gutter-scoop",
+    "name": "Gutter Scoop",
+    "kind": "key",
+    "description": "Dave's orange gutter scoop. Shaped exactly like a gutter. The Downspout Hydra fears it.",
+    "special": "Weakens the Downspout Hydra"
   }
 ]

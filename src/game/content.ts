@@ -54,6 +54,25 @@ export interface EnemyDefinition {
    * side-quest item or a switch makes a boss beatable.
    */
   modifiers?: EnemyModifier[];
+  /**
+   * Mid-fight changes, in order. Each starts once, the first time the enemy's
+   * HP falls to `atHpFraction` of max or below after one of Dad's hits.
+   * Example: the Downspout Hydra loses a head, then grows it back.
+   */
+  phases?: EnemyPhase[];
+}
+
+export interface EnemyPhase {
+  /** 0-1. The phase starts when HP is at or below this share of max HP. */
+  atHpFraction: number;
+  /** Battle line when the phase starts. */
+  message: string;
+  /** Replaces the attack pattern from now on (modifier scales still apply). */
+  attackPattern?: EnemyAttack[];
+  /** Texture key for the enemy from now on (loaded in BootScene). */
+  texture?: string;
+  /** HP the enemy gets back (capped at max). */
+  heal?: number;
 }
 
 export interface BattleView {
@@ -88,6 +107,8 @@ export interface EnemyModifier {
 
 export interface EnemyAttack {
   message: string;
+  /** Who does it, in place of the enemy name (the Hydra's heads: "The Left Head"). */
+  actor?: string;
   damage: number;
   /** When both are set, the listed damage is rolled in [damageMin, damageMax]. */
   damageMin?: number;

@@ -109,15 +109,52 @@
         },
         "do": [
           {
+            "startQuest": "clean-gutters"
+          },
+          {
             "say": [
               [
+                "NARRATOR",
+                "That night it rains. Hard."
+              ],
+              [
+                "NARRATOR",
+                "In the morning, the wife stands at the front door, looking at the front step."
+              ],
+              [
                 "WIFE",
-                "The lawn is flat. I walked on it in socks. You did good."
+                "There is a waterfall on our front step."
+              ],
+              [
+                "DAD",
+                "It's a water feature."
+              ],
+              [
+                "WIFE",
+                "Your mother... MY mother is not walking through a waterfall to get in the house."
+              ],
+              [
+                "WIFE",
+                "The gutters. Today. Please."
+              ],
+              [
+                "NARRATOR",
+                "Dad does not like the roof. Dad has watched every ladder video on the internet."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Front door. Look up. Don't look down. Well, look down a little. For safety."
               ]
             ]
           },
           {
-            "checkIn": true
+            "complete": "talk-to-wife-gutters"
+          },
+          {
+            "step": "check-gutters"
+          },
+          {
+            "save": true
           }
         ]
       },
@@ -176,6 +213,51 @@
           },
           {
             "completeQuest": "reclaim-lawn"
+          },
+          {
+            "startQuest": "clean-gutters"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "That night it rains. Hard."
+              ],
+              [
+                "NARRATOR",
+                "In the morning, the wife stands at the front door, looking at the front step."
+              ],
+              [
+                "WIFE",
+                "There is a waterfall on our front step."
+              ],
+              [
+                "DAD",
+                "It's a water feature."
+              ],
+              [
+                "WIFE",
+                "Your mother... MY mother is not walking through a waterfall to get in the house."
+              ],
+              [
+                "WIFE",
+                "The gutters. Today. Please."
+              ],
+              [
+                "NARRATOR",
+                "Dad does not like the roof. Dad has watched every ladder video on the internet."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Front door. Look up. Don't look down. Well, look down a little. For safety."
+              ]
+            ]
+          },
+          {
+            "complete": "talk-to-wife-gutters"
+          },
+          {
+            "step": "check-gutters"
           },
           {
             "save": true

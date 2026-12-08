@@ -38,6 +38,7 @@ WHITE = (0xF8, 0xF8, 0xF8)
 
 KINDS = {
     "regular": {"size": 48, "max_colors": 8},
+    "large": {"size": 64, "max_colors": 10},
     "boss": {"size": 96, "max_colors": 12},
     "world": {"size": 32, "max_colors": 8},
 }
@@ -98,7 +99,7 @@ def components(mask: np.ndarray) -> list[list[tuple[int, int]]]:
 
 
 def guess_kind(size: tuple[int, int]) -> str:
-    return {48: "regular", 96: "boss", 32: "world"}.get(max(size), "regular")
+    return {48: "regular", 64: "large", 96: "boss", 32: "world"}.get(max(size), "regular")
 
 
 def check(path: Path, kind: str | None = None) -> dict:

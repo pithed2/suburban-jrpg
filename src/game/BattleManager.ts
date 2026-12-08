@@ -1,4 +1,4 @@
-import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier } from "./content";
+import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier, type EnemyPhase } from "./content";
 import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
   applyExperienceAndLevelUps,
@@ -30,6 +30,8 @@ export interface BattleTurnResult extends BattleSnapshot {
   xpReward?: number;
   cashReward?: number;
   leveledUp?: boolean;
+  /** Phases that started on this hit, in order (see EnemyDefinition.phases). */
+  phases?: EnemyPhase[];
 }
 
 export interface EnemyTurnResult extends BattleSnapshot {
@@ -98,6 +100,8 @@ export class BattleManager {
   private enemy?: EnemyDefinition;
   private resolved?: ResolvedEnemy;
   private enemyHp = 0;
+  /** Index of the next phase that can start. */
+  private nextPhase = 0;
   /** Wobbly at the start of this fight: it applies now and wears off after. */
   private wobblyThisFight = false;
 
@@ -110,6 +114,7 @@ export class BattleManager {
     this.enemy = enemy;
     this.wobblyThisFight = hasStatus(state, "wobbly");
     this.enemyHp = enemy.hp;
+    this.nextPhase = 0;
     this.resolved = resolveEnemy(enemy, state);
     const modifierMessages = this.resolved.startMessages;
     const ambushChance = this.getAmbushChance(enemy, state);
@@ -216,7 +221,7 @@ export class BattleManager {
 
     return {
       ...this.getSnapshot(state),
-      message: `${enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}`,
+      message: `${attack.actor ?? enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}`,
       defeated: state.player.hp <= 0,
     };
   }
@@ -274,11 +279,31 @@ export class BattleManager {
       };
     }
 
+    // Snapshot first: the hit message shows the HP before a phase heals.
+    const snapshot = this.getSnapshot(state);
+    const phases = this.startPhases();
     return {
-      ...this.getSnapshot(state),
+      ...snapshot,
       message: actionMessage,
       victory: false,
+      ...(phases.length ? { phases } : {}),
     };
+  }
+
+  /** Starts every phase whose HP line this hit crossed. Returns them in order. */
+  private startPhases(): EnemyPhase[] {
+    const enemy = this.requireEnemy();
+    const resolved = this.requireResolved();
+    const started: EnemyPhase[] = [];
+    const phases = enemy.phases ?? [];
+    while (this.nextPhase < phases.length && this.enemyHp > 0 && this.enemyHp <= phases[this.nextPhase].atHpFraction * enemy.hp) {
+      const phase = phases[this.nextPhase];
+      this.nextPhase += 1;
+      if (phase.attackPattern) resolved.attackPattern = phase.attackPattern;
+      if (phase.heal) this.enemyHp = Math.min(enemy.hp, this.enemyHp + phase.heal);
+      started.push(phase);
+    }
+    return started;
   }
 
   private rollDrops(enemy: EnemyDefinition, state: GameState): string {

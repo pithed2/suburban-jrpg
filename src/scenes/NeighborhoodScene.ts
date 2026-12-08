@@ -187,7 +187,7 @@ const FURNITURE: [number, number, HouseFrame, boolean?][] = [
 ];
 
 // ── Scene ─────────────────────────────────────────────────────────────────
-type NeighborhoodSpawn = "default" | "basement" | "garage" | "bathroom" | "homedepot" | "backyard" | "recliner";
+type NeighborhoodSpawn = "default" | "basement" | "garage" | "bathroom" | "homedepot" | "frontyard" | "backyard" | "recliner";
 
 export class NeighborhoodScene extends Phaser.Scene {
   private mover!: GridMover;
@@ -301,6 +301,7 @@ export class NeighborhoodScene extends Phaser.Scene {
       garage: { col: GARAGE_RETURN_COL, row: GARAGE_RETURN_ROW },
       bathroom: { col: BATHROOM_RETURN_COL, row: BATHROOM_RETURN_ROW },
       homedepot: { col: HOMEDEPOT_RETURN_COL, row: HOMEDEPOT_RETURN_ROW },
+      frontyard: { col: HOMEDEPOT_RETURN_COL, row: HOMEDEPOT_RETURN_ROW },
       backyard: { col: BACKYARD_RETURN_COL, row: BACKYARD_RETURN_ROW },
       recliner: { col: RECLINER_COL, row: RECLINER_ROW },
     };
@@ -387,8 +388,9 @@ export class NeighborhoodScene extends Phaser.Scene {
     if (MAP[row]?.[col] === D) {
       this.kit.goto("GarageScene");
     }
-    if (MAP[row]?.[col] === P) {
-      this.kit.goto("HDCutScene");
+    if (MAP[row]?.[col] === P && this.kit.isIdle) {
+      // Before quest 4 the front door is the drive to Dome Hepot; after, it opens on the front yard.
+      void this.kit.run("frontdoor");
     }
     if (MAP[row]?.[col] === B && this.kit.isIdle) {
       void this.kit.run("backdoor");
