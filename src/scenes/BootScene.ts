@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { generatePlaceholders } from "../game/characterDefs";
 import { logger } from "../game/logger";
-import { getGameState, jumpToQuestGameState, loadSavedGameState, resetGameState } from "../game/session";
+import { jumpToQuestGameState, loadSavedGameState, resetGameState } from "../game/session";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -323,15 +323,15 @@ export class BootScene extends Phaser.Scene {
     generatePlaceholders(this);
 
     loadSavedGameState() ?? resetGameState();
-    // Dev: ?quest=N starts quest N with earlier quests done (same as Shift+N).
+    // Dev: ?quest=N starts quest N with earlier quests done (same as Shift+N)
+    // and skips the title screen.
     const jumpTo = Number(new URLSearchParams(window.location.search).get("quest"));
     if (jumpTo >= 1 && jumpToQuestGameState(jumpTo)) {
       window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      this.scene.start("NeighborhoodScene");
+      return;
     }
-    // New game: name entry, then the intro. A save past the intro continues in the house.
-    const saved = getGameState();
-    const pastIntro = saved.flags.talkedToWife || saved.quest.completedStepIds.includes("talk-to-wife") || saved.completedQuestIds.length > 0;
-    const nextScene = !saved.player.name ? "NameEntryScene" : pastIntro ? "NeighborhoodScene" : "StoryIntroScene";
-    this.scene.start(nextScene);
+    // Title screen: CONTINUE the save or start a NEW GAME.
+    this.scene.start("TitleScene");
   }
 }
