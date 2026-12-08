@@ -488,13 +488,13 @@ function checkBossPhases(): void {
     const before = battle.getSnapshot(s).enemyHp;
     const result = battle.useFight(s);
     for (const phase of result.phases ?? []) {
-      seen.push(phase.texture ?? "");
+      seen.push(phase.heal ? "regrow" : "knockoff");
       if (phase.heal) healed = battle.getSnapshot(s).enemyHp > result.enemyHp && result.enemyHp < before;
     }
     if (result.victory) break;
     s.player.hp = 999;
   }
-  check("Hydra knocks off a head, then regrows it, once each", seen.join(",") === "downspout-hydra-2heads,downspout-hydra", seen.join(","));
+  check("Hydra knocks off a head, then regrows it, once each", seen.join(",") === "knockoff,regrow", seen.join(","));
   check("regrow heals the Hydra", healed);
   check("Hydra attacks name the head", hydra.attackPattern.every((attack) => attack.actor?.includes("Head")));
 }

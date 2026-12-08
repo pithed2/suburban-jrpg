@@ -1861,7 +1861,6 @@
     "phases": [
       {
         "atHpFraction": 0.6,
-        "texture": "downspout-hydra-2heads",
         "message": "Dad knocks the Left Head clean off! It lands in the flower bed with a wet slap.\nTwo heads left.",
         "attackPattern": [
           {
@@ -1882,7 +1881,6 @@
       },
       {
         "atHpFraction": 0.3,
-        "texture": "downspout-hydra",
         "heal": 40,
         "message": "Something squelches. The Left Head grows back, wetter and angrier.\nThe Hydra gets 40 HP back.",
         "attackPattern": [

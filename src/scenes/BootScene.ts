@@ -75,10 +75,9 @@ export class BootScene extends Phaser.Scene {
     this.load.image("pigeon-of-judgment", `${V14}/pigeon_of_judgment.png`);
     this.load.image("shingle-golem", `${V14}/shingle_golem.png`);
     this.load.image("lost-frisbee", `${V14}/lost_frisbee.png`);
-    // Downspout Hydra: three heads, then the left head knocked off (phase art).
-    // PLACEHOLDERS. To drop in the real sprite, replace these two paths (96x96 each).
-    this.load.image("downspout-hydra", `${V14}/downspout_hydra_placeholder.png`);
-    this.load.image("downspout-hydra-2heads", `${V14}/downspout_hydra_2heads_placeholder.png`);
+    // Downspout Hydra (Andy, 2026-12-08): 96x96 battle sprite and a 16x16 boss-room map sprite.
+    this.load.image("downspout-hydra", `${V14}/downspout_hydra.png`);
+    this.load.image("downspout-hydra-world", `${V14}/downspout_hydra_world.png`);
     this.load.spritesheet("utility-tiles", "/assets-active/tilesets/utility_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("store-tiles", "/assets-active/tilesets/store_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });

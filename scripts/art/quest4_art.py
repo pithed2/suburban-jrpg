@@ -2,14 +2,9 @@
 Original pixel art for quest 4 (Clean the Gutters).
 
 Run:  python3 scripts/art/quest4_art.py
-Writes:
-  public/assets-active/tilesets/gutters_16x16.png   front yard, Dave's garage and roof tiles
-  public/assets-active/enemies/v14/downspout_hydra_placeholder.png          96x96 boss stand-in
-  public/assets-active/enemies/v14/downspout_hydra_2heads_placeholder.png   same, left head gone
+Writes public/assets-active/tilesets/gutters_16x16.png (front yard, Dave's garage and roof tiles).
 
 Frame numbers are in src/game/gutterTiles.ts. Keep FRAMES below in the same order.
-The Hydra files are placeholders until Andy's cleaned-up sprite lands
-(see docs/engine.md "Boss phases" for the drop-in slot).
 
 Each piece is an ASCII grid. One character is one pixel. "." is clear.
 Colors come from the NES palette (tools/nes-palette.json).
@@ -21,7 +16,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 TILESETS = ROOT / "public/assets-active/tilesets"
-ENEMIES = ROOT / "public/assets-active/enemies/v14"
 
 
 def hexrgb(h: str) -> tuple[int, int, int]:
@@ -618,79 +612,12 @@ FRAMES = [
 ]
 
 
-# ── Downspout Hydra placeholder (96x96) ─────────────────────────────────────
-def hydra(heads=(True, True, True)) -> Image.Image:
-    """A wet leaf mass with three heads on gutter-pipe necks. Stand-in art only."""
-    img = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
-    px = img.load()
-    rng = random.Random(96)
-
-    def put(x, y, c):
-        if 0 <= x < 96 and 0 <= y < 96:
-            px[x, y] = PALETTE[c] + (255,)
-
-    # Body: leaf mound on a downspout elbow.
-    for y in range(56, 95):
-        half = int(34 * (1 - ((94 - y) / 40) ** 2) ** 0.5) if y > 54 else 0
-        for x in range(48 - half, 48 + half):
-            put(x, y, rng.choice("BBoOgGb"))
-    for y in range(56, 95):
-        for x in range(96):
-            if px[x, y][3] and (px[x - 1, y][3] == 0 if x else True):
-                put(x, y, "K")
-            if px[x, y][3] and (x == 95 or px[x + 1, y][3] == 0):
-                put(x, y, "K")
-    for x in range(14, 82):
-        put(x, 94, "K")
-    # Neck pipes and heads.
-    necks = [(-1, 22, 26), (0, 48, 14), (1, 74, 26)]
-    for (side, hx, hy), alive in zip(necks, heads):
-        if not alive:
-            # Stump: a cut pipe dripping water.
-            for y in range(56, 62):
-                for x in range(hx - 4 + side * -6, hx + 4 + side * -6):
-                    put(x, y, "e" if x % 3 else "d")
-            for x in range(hx - 4 + side * -6, hx + 4 + side * -6):
-                put(x, 55, "K")
-            put(hx + side * -6, 63, "U"); put(hx + side * -6, 66, "U")
-            continue
-        steps = 30
-        for i in range(steps + 1):
-            t = i / steps
-            x = int(48 + (hx - 48) * t)
-            y = int(70 + (hy + 12 - 70) * t)
-            for dx in range(-3, 4):
-                put(x + dx, y, "K" if abs(dx) == 3 else ("e" if dx < 1 else "d"))
-        # Head: leafy blob with eyes and a dripping mouth.
-        for y in range(hy - 9, hy + 10):
-            for x in range(hx - 11, hx + 12):
-                if ((x - hx) / 11) ** 2 + ((y - hy) / 9) ** 2 <= 1:
-                    put(x, y, rng.choice("GGgBo"))
-        for y in range(hy - 10, hy + 11):
-            for x in range(hx - 12, hx + 13):
-                inside = ((x - hx) / 11) ** 2 + ((y - hy) / 9) ** 2 <= 1
-                edge = ((x - hx) / 12) ** 2 + ((y - hy) / 10) ** 2 <= 1
-                if edge and not inside:
-                    put(x, y, "K")
-        for ex in (hx - 5, hx + 3):
-            for dy in range(-3, 1):
-                for dx in range(3):
-                    put(ex + dx, hy + dy, "W")
-            put(ex + 1, hy - 1, "K"); put(ex + 1, hy, "K")
-        for x in range(hx - 5, hx + 6):
-            put(x, hy + 4, "K")
-        put(hx - 3, hy + 5, "U"); put(hx - 3, hy + 6, "U"); put(hx + 2, hy + 5, "U")
-    return img
-
-
 def main() -> None:
     sheet = Image.new("RGBA", (16 * len(FRAMES), 16), (0, 0, 0, 0))
     for i, frame in enumerate(FRAMES):
         sheet.alpha_composite(frame, (16 * i, 0))
     sheet.save(TILESETS / "gutters_16x16.png")
-    hydra().save(ENEMIES / "downspout_hydra_placeholder.png")
-    hydra((False, True, True)).save(ENEMIES / "downspout_hydra_2heads_placeholder.png")
-    print("wrote gutters_16x16.png", len(FRAMES), "frames, and the Hydra placeholders")
+    print("wrote gutters_16x16.png", len(FRAMES), "frames")
 
 
 if __name__ == "__main__":

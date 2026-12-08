@@ -203,13 +203,13 @@ An enemy can change mid-fight. Each entry in `phases` starts one time, the first
 ]
 ```
 
-- `texture` changes the enemy art from now on. Load the key in `BootScene`.
+- `texture` (optional) changes the enemy art from now on. Load the key in `BootScene`. The screen flashes and shakes at every phase start.
 - `attackPattern` replaces the attacks from now on. Modifier scales (for example the Gutter Scoop) still apply.
 - `heal` gives HP back, up to max HP.
 - The battle shows the hit first, then the phase line.
 - An attack with `actor` names who attacks in place of the enemy name: "The Left Head sloshes." Without it the line is "<enemy name> <message>."
 
-The Downspout Hydra (quest 4) uses both. Its art is a placeholder: `public/assets-active/enemies/v14/downspout_hydra_placeholder.png` (three heads) and `downspout_hydra_2heads_placeholder.png` (left head gone), both 96x96, made by `scripts/art/quest4_art.py`. To drop in the real art, change the two paths in `BootScene` (keys `downspout-hydra` and `downspout-hydra-2heads`). For a different head to go, change the phase texture and the phase attacks in `enemies.json`.
+The Downspout Hydra (quest 4) uses both. Andy's art has no head-missing variants, so its phases change attacks and HP only. Every phase start flashes and shakes the battle screen. To add phase art later, put a `texture` on the phase and load it in `BootScene`.
 
 ## Random encounters
 

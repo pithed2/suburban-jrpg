@@ -97,9 +97,8 @@ export class RoofScene extends Phaser.Scene {
     this.tile(HYDRA[0], HYDRA[1] + 1, GUTTER.downspoutHole);
     this.leaves = [[14, 20], [26, 20], [33, 29], [16, 40]].map(([c, r]) => this.tile(c, r, GUTTER.leafPile));
     this.drone = this.tile(DRONE[0], DRONE[1], GUTTER.drone);
-    // Boss on the field: the battle art drawn at one third size (96 -> 32).
-    this.hydra = this.add.image(HYDRA[0] * TILE + TILE / 2, HYDRA[1] * TILE + TILE / 2, "downspout-hydra")
-      .setDisplaySize(32, 32);
+    // Boss on the field: Andy's 16x16 map sprite at native size.
+    this.hydra = this.add.image(HYDRA[0] * TILE + TILE / 2, HYDRA[1] * TILE + TILE / 2, "downspout-hydra-world");
   }
 
   private syncSprites(): void {
