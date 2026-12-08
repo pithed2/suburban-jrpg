@@ -115,6 +115,12 @@ Arrive at LV 8. Grind depth 1 to LV 9 (about 12 fights). Depth 2 to LV 10 (about
 
 **Countdown:** 9 DAYS UNTIL ARRIVAL. **Band:** LV 10 to 13. **Boss:** The Downspout Hydra.
 
+> **Built (2026-12-08).** `quests/clean-gutters.json`, areas `frontyard`, `davesgarage`, `roof`. Changes from this plan:
+> - Enemy and boss numbers below were a first pass. The built numbers are in `enemies.json` (listed damage is higher, because armor now subtracts from it). Hydra: HP 380, three named heads, a head knocked off at 60% HP and grown back (+40 HP) at 30%.
+> - Duct Tape Solution already unlocks at LV 10 (Mole King retune), so quest 4 adds no new skill.
+> - Level rows 13 to 25 got +9 max HP and +4 STR. Before, LV 12 to 13 was almost no gain, so no boss could get the 75% to 95% step over that level.
+> - Boss run (`npm run hydra`, scoop + Leaf Blower + Good Hoodie, after the climb, no shop food): about 16% LV 11, 74% LV 12, 92% LV 13. Without the scoop the Hydra is near 0% at every level, so the scoop is a de facto hard gate.
+
 ### Premise and hook
 
 It rains. Water pours over the gutters onto the front step. The wife says, "Your mom is not walking through a waterfall to get in the house." Dad must go up on the roof. Dad does not like the roof. The Brain reminds him of every ladder video he ever watched.

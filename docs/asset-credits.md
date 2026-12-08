@@ -34,3 +34,7 @@ Confirm and expand license/source notes before wider distribution.
 - `public/assets-active/portraits/v14/*_face.png`: 32x32 dialogue faces (Dad, Wife, Kid, Mrs. Okafor, Frank the clerk, Dave, Dave's son, Dad's Brain, mother-in-law, narrator gnome), by Andy, 2026-11-29.
 - `public/assets-active/characters/v14/*_walk.png`: 32x64 walk sheets (2 frames x down/left/right/up), by Andy, 2026-11-29.
 - `public/assets-active/props/v14/`: `opener_background.png` (144x192 living room), `car_cutscene.png` (32x16), `biscuit_idle.png` (2-frame idle), by Andy, 2026-11-29.
+- `public/assets-active/enemies/v14/{paper_wasp,soggy_tennis_ball,maple_helicopter_swarm,gutter_slime,pigeon_of_judgment,lost_frisbee}.png` (48x48) and `shingle_golem.png` (64x64, large tier): quest 4 enemies, by Andy, 2026-12-08.
+- `public/assets-active/enemies/v14/downspout_hydra_placeholder.png`, `downspout_hydra_2heads_placeholder.png`: stand-in boss art until Andy's Hydra lands.
+- `public/assets-active/tilesets/gutters_16x16.png`: front yard, Dave's garage and roof tiles.
+- Source for both: `scripts/art/quest4_art.py` (ASCII pixel grids, NES palette).

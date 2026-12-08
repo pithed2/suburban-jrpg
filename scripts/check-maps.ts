@@ -6,7 +6,10 @@ import { getArea } from "../src/game/content";
 import * as backyard from "../src/game/maps/backyard";
 import * as basement from "../src/game/maps/basement";
 import * as bathroom from "../src/game/maps/bathroom";
+import * as davesgarage from "../src/game/maps/davesgarage";
+import * as frontyard from "../src/game/maps/frontyard";
 import * as garage from "../src/game/maps/garage";
+import * as roof from "../src/game/maps/roof";
 import * as tunnels from "../src/game/maps/tunnels";
 
 interface MapModule { MAP: number[][]; F: number; X: number }
@@ -17,6 +20,10 @@ const DUNGEONS: Array<{ id: string; map: MapModule; spawn: [number, number]; blo
   { id: "bathroom", map: bathroom, spawn: [11, 1] },
   { id: "backyard", map: backyard, spawn: [17, 2], blocked: ["33,11"] },
   { id: "tunnels", map: tunnels, spawn: [4, 2], blocked: tunnels.ORNAMENTS.map(([c, r]) => `${c},${r}`) },
+  // The waterfall tiles block the front step until the boss is down; the son stands still.
+  { id: "frontyard", map: frontyard, spawn: [8, 6], blocked: [...frontyard.WATERFALL.map(([c, r]) => `${c},${r}`)] },
+  { id: "davesgarage", map: davesgarage, spawn: [12, 18] },
+  { id: "roof", map: roof, spawn: [5, 42] },
 ];
 
 export function checkMaps(print = false): string[] {

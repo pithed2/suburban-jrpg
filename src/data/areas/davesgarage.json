@@ -1,0 +1,396 @@
+{
+  "id": "davesgarage",
+  "label": "Dave's Garage",
+  "music": "davesgarage",
+  "hud": "DAVE'S GARAGE",
+  "returnTo": {
+    "scene": "FrontYardScene",
+    "spawn": "davesgarage"
+  },
+  "backdrop": "#2a2418",
+  "randomEncounters": {
+    "enabled": true,
+    "stepDistance": 80,
+    "baseChance": 0.2,
+    "cooldownRolls": 3,
+    "introMessages": [
+      "A box shifts on a shelf.",
+      "Something rolls out from under the workbench."
+    ],
+    "entries": [
+      {
+        "enemyId": "soggy-tennis-ball",
+        "weight": 3,
+        "introMessages": [
+          "A tennis ball rolls out of a bucket labeled DOG STUFF. There is no dog."
+        ]
+      },
+      {
+        "enemyId": "gutter-slime",
+        "weight": 2,
+        "introMessages": [
+          "Something drips out of a bucket labeled GUTTER STUFF."
+        ]
+      },
+      {
+        "enemyId": "maple-helicopter-swarm",
+        "weight": 1,
+        "introMessages": [
+          "The garage door rattles. A swarm of maple seeds blows in under it."
+        ]
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "ladder-rack",
+      "col": 3,
+      "row": 1,
+      "adjacent": true
+    },
+    {
+      "id": "chest:cooler",
+      "col": 19,
+      "row": 2,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "davesgarage:cooler",
+        "frame": 4
+      }
+    },
+    {
+      "id": "chest:casserole",
+      "col": 24,
+      "row": 4,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "davesgarage:casserole",
+        "frame": 4
+      }
+    },
+    {
+      "id": "chest:bench",
+      "col": 14,
+      "row": 9,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "davesgarage:bench",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              24,
+              48
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "cold-coffee"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:aisle",
+      "col": 22,
+      "row": 13,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "davesgarage:aisle",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              24,
+              48
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "cold-coffee"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "workbench",
+      "col": 12,
+      "row": 10,
+      "adjacent": true
+    }
+  ],
+  "events": {
+    "enter": [
+      {
+        "when": {
+          "notFlags": [
+            "seenDaveGarage"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "seenDaveGarage": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dave's garage is bigger inside than outside. That should not be possible. It is a garage."
+              ],
+              [
+                "NARRATOR",
+                "Shelves. Bins. A kayak in the rafters. Dad's leaf rake, with DAVE written on it in Sharpie."
+              ],
+              [
+                "DAD'S BRAIN",
+                "That's our rake. That's our cooler. That's our CASSEROLE DISH."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Ladder first. The back wall. Then we take back what is ours."
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Bins of cables. A box labeled MISC 2. A box labeled MISC 3. No MISC 1."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "ladder-rack": [
+      {
+        "when": {
+          "flags": [
+            "hasLadder"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Two empty hooks and a ladder-shaped clean spot on the pegboard."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "There it is. Dad's 24-foot extension ladder, on two hooks, behind a kayak paddle."
+              ],
+              [
+                "NARRATOR",
+                "It says DAVE on the side in Sharpie. Under that, in older Sharpie, it says DAD."
+              ],
+              [
+                "DAD",
+                "Hello, old friend."
+              ],
+              [
+                "SYSTEM",
+                "YOU GOT THE EXTENSION LADDER!"
+              ]
+            ]
+          },
+          {
+            "give": "extension-ladder"
+          },
+          {
+            "set": {
+              "hasLadder": true
+            }
+          },
+          {
+            "if": {
+              "step": "get-ladder"
+            },
+            "then": [
+              {
+                "complete": "get-ladder"
+              },
+              {
+                "step": "climb-roof"
+              }
+            ]
+          },
+          {
+            "say": [
+              [
+                "DAD'S BRAIN",
+                "Lean it on the house, by the flower bed. Then up. Up where the ground isn't."
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "chest:cooler": [
+      {
+        "when": {
+          "opened": [
+            "davesgarage:cooler"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad's cooler. Empty now. His again."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "open": "davesgarage:cooler"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad's good cooler. Borrowed for a tailgate in 2020."
+              ],
+              [
+                "NARRATOR",
+                "Somehow there is still a bratwurst in it, and an energy drink. Both still cold. Dave's garage has its own weather."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND GRILLED BRATWURST AND ENERGY DRINK!"
+              ]
+            ]
+          },
+          {
+            "give": "grilled-bratwurst"
+          },
+          {
+            "give": "energy-drink"
+          }
+        ]
+      }
+    ],
+    "chest:casserole": [
+      {
+        "when": {
+          "opened": [
+            "davesgarage:casserole"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A clean spot where the casserole dish was."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "open": "davesgarage:casserole"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The casserole dish. The good one. The one the wife asks about every Thanksgiving."
+              ],
+              [
+                "NARRATOR",
+                "There is leftover pizza in it. Dad decides not to ask."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND LEFTOVER PIZZA!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "We're bringing the dish home. This is bigger than the gutters."
+              ]
+            ]
+          },
+          {
+            "give": "leftover-pizza"
+          },
+          {
+            "cash": 40
+          },
+          {
+            "say": [
+              [
+                "SYSTEM",
+                "DAD LOVE +40. The wife will be very glad about the dish."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "workbench": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dave's workbench. Dad's stud finder is on it. Dad leaves it. He picks his battles. Today's battle is on the roof."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

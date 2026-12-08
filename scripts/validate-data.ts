@@ -18,7 +18,7 @@ const textures = new Set(
 
 const SCENES = [
   "NeighborhoodScene", "BasementScene", "GarageScene", "BathroomScene", "HardwareStoreScene",
-  "HDCutScene", "TileRoomScene", "NameEntryScene", "StoryIntroScene", "BackyardScene", "TunnelScene",
+  "HDCutScene", "TileRoomScene", "NameEntryScene", "StoryIntroScene", "BackyardScene", "TunnelScene", "FrontYardScene", "DaveGarageScene", "RoofScene",
 ];
 
 export function validateContent(): string[] {

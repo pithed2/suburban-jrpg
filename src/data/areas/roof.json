@@ -1,0 +1,656 @@
+{
+  "id": "roof",
+  "label": "The Roof",
+  "music": "roof",
+  "hud": "THE ROOF",
+  "returnTo": {
+    "scene": "FrontYardScene",
+    "spawn": "roof"
+  },
+  "backdrop": "#12303f",
+  "randomEncounters": {
+    "enabled": true,
+    "stepDistance": 80,
+    "baseChance": 0.22,
+    "cooldownRolls": 3,
+    "disabledWhen": {
+      "flags": [
+        "hydraDefeated"
+      ]
+    },
+    "introMessages": [
+      "The shingles creak.",
+      "Rain runs down the slope. Something runs with it."
+    ],
+    "entries": [
+      {
+        "enemyId": "gutter-slime",
+        "weight": 3,
+        "regions": [
+          [
+            0,
+            29,
+            26,
+            43
+          ],
+          [
+            0,
+            13,
+            35,
+            23
+          ],
+          [
+            0,
+            24,
+            12,
+            28
+          ]
+        ]
+      },
+      {
+        "enemyId": "maple-helicopter-swarm",
+        "weight": 2,
+        "regions": [
+          [
+            0,
+            29,
+            26,
+            43
+          ],
+          [
+            0,
+            13,
+            35,
+            23
+          ],
+          [
+            0,
+            24,
+            12,
+            28
+          ]
+        ]
+      },
+      {
+        "enemyId": "paper-wasp",
+        "weight": 3,
+        "regions": [
+          [
+            0,
+            29,
+            26,
+            43
+          ]
+        ],
+        "introMessages": [
+          "The nest under the eave buzzes. One wasp comes out to see who's asking."
+        ]
+      },
+      {
+        "enemyId": "soggy-tennis-ball",
+        "weight": 2,
+        "regions": [
+          [
+            0,
+            13,
+            35,
+            23
+          ],
+          [
+            0,
+            24,
+            12,
+            28
+          ]
+        ]
+      },
+      {
+        "enemyId": "pigeon-of-judgment",
+        "weight": 2,
+        "regions": [
+          [
+            0,
+            13,
+            35,
+            23
+          ],
+          [
+            0,
+            24,
+            12,
+            28
+          ],
+          [
+            0,
+            0,
+            39,
+            12
+          ]
+        ],
+        "introMessages": [
+          "A pigeon lands. It looks at Dad. It says nothing."
+        ]
+      },
+      {
+        "enemyId": "shingle-golem",
+        "weight": 3,
+        "regions": [
+          [
+            0,
+            0,
+            39,
+            12
+          ]
+        ],
+        "introMessages": [
+          "A pile of loose shingles stands up. It is taller than Dad."
+        ]
+      },
+      {
+        "enemyId": "lost-frisbee",
+        "weight": 1,
+        "regions": [
+          [
+            0,
+            13,
+            35,
+            23
+          ],
+          [
+            0,
+            24,
+            12,
+            28
+          ],
+          [
+            0,
+            0,
+            39,
+            12
+          ]
+        ]
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "hydra",
+      "col": 34,
+      "row": 40,
+      "radius": 2,
+      "solid": true
+    },
+    {
+      "id": "drone",
+      "col": 33,
+      "row": 3,
+      "radius": 1.6,
+      "solid": true,
+      "when": {
+        "notFlags": [
+          "foundDrone"
+        ]
+      }
+    },
+    {
+      "id": "chest:eaves",
+      "col": 25,
+      "row": 40,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "roof:eaves",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              30,
+              60
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "cold-coffee"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:valley",
+      "col": 26,
+      "row": 15,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "roof:valley",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 2,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:dormer",
+      "col": 2,
+      "row": 3,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "roof:dormer",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 2,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:peak",
+      "col": 24,
+      "row": 3,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "roof:peak",
+        "frame": 0,
+        "tint": "#ffd54f",
+        "loot": [
+          {
+            "weight": 2,
+            "items": [
+              "grilled-bratwurst",
+              "energy-drink"
+            ]
+          },
+          {
+            "weight": 1,
+            "items": [
+              "leftover-pizza",
+              "leftover-pizza"
+            ]
+          },
+          {
+            "weight": 1,
+            "items": [
+              "grilled-bratwurst",
+              "grilled-bratwurst"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wasp-nest",
+      "col": 24,
+      "row": 36,
+      "radius": 1.6,
+      "solid": true
+    },
+    {
+      "id": "roof-vent",
+      "col": 20,
+      "row": 16,
+      "radius": 1.4,
+      "solid": true
+    },
+    {
+      "id": "dormer",
+      "col": 4,
+      "row": 2,
+      "radius": 1.4,
+      "solid": true
+    },
+    {
+      "id": "chimney",
+      "col": 28,
+      "row": 6,
+      "radius": 2.2
+    },
+    {
+      "id": "dish",
+      "col": 31,
+      "row": 9,
+      "radius": 1.4,
+      "solid": true
+    }
+  ],
+  "events": {
+    "enter": [
+      {
+        "when": {
+          "notFlags": [
+            "enteredRoof"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "enteredRoof": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad climbs. Rung by rung. He does not look down. He looks down."
+              ],
+              [
+                "NARRATOR",
+                "The roof goes up a lot further than any two-story house should allow."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Eaves first. Then the gutters. The chimney peak is up top. Don't go up top yet."
+              ],
+              [
+                "DAD'S BRAIN",
+                "The clog is where the downspout starts. Bottom corner. Follow the gutter."
+              ]
+            ]
+          },
+          {
+            "if": {
+              "step": "climb-roof"
+            },
+            "then": [
+              {
+                "complete": "climb-roof"
+              },
+              {
+                "step": "defeat-hydra"
+              }
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet shingles. Dad moves like a man on ice. Which he basically is."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "wasp-nest": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A paper wasp nest the size of a football, under the eave."
+              ],
+              [
+                "DAD'S BRAIN",
+                "This is level one. You could still go back down. Nobody would know. Your will would know."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "roof-vent": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A plumbing vent. It smells faintly of the bathroom. Some fights follow you."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Level two. Who gets the good recliner in the will? Decide now. Just in case."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "dormer": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The top of a dormer window. Dad has never seen it from this side. Nobody should."
+              ],
+              [
+                "DAD'S BRAIN",
+                "The peak. If we fall from here, the will says the kids get the leaf blower. Write that down."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "dish": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The satellite dish. Dad cancelled that service in 2014. The dish stayed."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "chimney": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The chimney. Bricks, a cap, and a smell of every fire since 1987."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "drone": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A small drone sits wedged against the chimney cap. One rotor is bent. The light still blinks."
+              ],
+              [
+                "DAD",
+                "Gotcha."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND DAVE'S KID'S DRONE!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "Back down. Give it to Dave or the kid. They said they'd make it worth it."
+              ]
+            ]
+          },
+          {
+            "give": "teen-drone"
+          },
+          {
+            "set": {
+              "foundDrone": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "hydra": [
+      {
+        "when": {
+          "flags": [
+            "hydraDefeated"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The downspout. Clear. Water runs down it with a happy rushing sound."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The gutter ends at the downspout. The downspout is packed with wet leaves."
+              ],
+              [
+                "NARRATOR",
+                "The leaves move. They rise. Three heads on three pipe necks turn toward Dad."
+              ],
+              [
+                "THE DOWNSPOUT HYDRA",
+                "We are the leaves of nine autumns. We are the reason it floods."
+              ],
+              [
+                "THE DOWNSPOUT HYDRA",
+                "You said 'next weekend' nine years in a row. Now we have heads."
+              ],
+              [
+                "DAD",
+                "I'm cleaning my gutters. All of you. Today."
+              ]
+            ]
+          },
+          {
+            "if": {
+              "items": [
+                "gutter-scoop"
+              ]
+            },
+            "then": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Dad pulls out Dave's Gutter Scoop. All three heads flinch."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "battle": "downspout-hydra",
+            "victory": [
+              {
+                "set": {
+                  "hydraDefeated": true,
+                  "guttersCleaned": true
+                }
+              },
+              {
+                "complete": "defeat-hydra"
+              },
+              {
+                "step": "return-to-wife-gutters"
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The last head flops over the edge. The leaves slump into a wet pile."
+                  ],
+                  [
+                    "NARRATOR",
+                    "Dad scoops the pile out by the armful. Something under it goes GLUNK."
+                  ],
+                  [
+                    "NARRATOR",
+                    "Water rushes down the downspout. Far below, the waterfall on the front step stops."
+                  ],
+                  [
+                    "speaker",
+                    "voice"
+                  ]
+                ]
+              },
+              {
+                "save": true
+              },
+              {
+                "goto": "FrontYardScene",
+                "spawn": "roof"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

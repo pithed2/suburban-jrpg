@@ -1399,5 +1399,530 @@
       "y": 93,
       "backdrop": "#1a0f08"
     }
+  },
+  {
+    "id": "gutter-slime",
+    "name": "Gutter Slime",
+    "battleTexture": "gutter-slime",
+    "level": 10,
+    "hp": 84,
+    "attack": 30,
+    "agility": 16,
+    "dodgeChance": 0.03,
+    "xpReward": 42,
+    "cashReward": 30,
+    "emotionalMeaning": "Procrastination, given a body and a smell",
+    "attackPattern": [
+      {
+        "message": "oozes over Dad's shoe. It was a nice shoe",
+        "damage": 22,
+        "damageMin": 21,
+        "damageMax": 23
+      },
+      {
+        "message": "reminds Dad he said he'd do this in April",
+        "damage": 23,
+        "damageMin": 22,
+        "damageMax": 24
+      },
+      {
+        "message": "splorts",
+        "damage": 21,
+        "damageMin": 20,
+        "damageMax": 22
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 24,
+        "damageByWeapon": {
+          "leaf-blower": 30
+        },
+        "message": "Dad scoops at the slime. Some of it stays scooped.",
+        "effectLabel": "scooped"
+      },
+      "dadSkill": {
+        "damage": 16,
+        "message": "The slime will deal with that later.",
+        "effectLabel": "later"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.05,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.15,
+      "ambushMessage": "A Gutter Slime slides off the eave onto Dad's head."
+    },
+    "drops": [
+      {
+        "item": "cold-coffee",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "maple-helicopter-swarm",
+    "name": "Maple Helicopter Swarm",
+    "battleTexture": "maple-helicopter-swarm",
+    "level": 10,
+    "hp": 66,
+    "attack": 30,
+    "agility": 34,
+    "dodgeChance": 0.22,
+    "skillMultiplier": {
+      "deep-sigh": 2,
+      "authoritative-sigh": 2
+    },
+    "xpReward": 45,
+    "cashReward": 28,
+    "emotionalMeaning": "Every seed the maple ever made, still looking for a place to land",
+    "attackPattern": [
+      {
+        "message": "spins into Dad's ear",
+        "damage": 21,
+        "damageMin": 20,
+        "damageMax": 22
+      },
+      {
+        "message": "helicopters down the back of Dad's shirt",
+        "damage": 22,
+        "damageMin": 21,
+        "damageMax": 23
+      },
+      {
+        "message": "lands in Dad's coffee. All of it",
+        "damage": 20,
+        "damageMin": 19,
+        "damageMax": 21
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 22,
+        "damageByWeapon": {
+          "leaf-blower": 34
+        },
+        "message": "Dad swats. Most of the swarm keeps spinning.",
+        "effectLabel": "spun"
+      },
+      "dadSkill": {
+        "damage": 16,
+        "message": "The seeds scatter on the breath.",
+        "effectLabel": "blown"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.12,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.25,
+      "ambushMessage": "A gust. The maple lets go of everything at once."
+    }
+  },
+  {
+    "id": "soggy-tennis-ball",
+    "name": "Soggy Tennis Ball",
+    "battleTexture": "soggy-tennis-ball",
+    "level": 11,
+    "hp": 118,
+    "attack": 32,
+    "agility": 14,
+    "dodgeChance": 0.02,
+    "xpReward": 48,
+    "cashReward": 34,
+    "emotionalMeaning": "It has been up here since the kid was 6",
+    "attackPattern": [
+      {
+        "message": "bounces once. Squelch",
+        "damage": 20,
+        "damageMin": 19,
+        "damageMax": 21
+      },
+      {
+        "message": "leaks something brown onto Dad",
+        "damage": 21,
+        "damageMin": 20,
+        "damageMax": 22
+      },
+      {
+        "message": "rolls toward Dad with a sad, wet weight",
+        "damage": 19,
+        "damageMin": 18,
+        "damageMax": 20
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 22,
+        "message": "Dad whacks the ball. It does not bounce. It just absorbs it.",
+        "effectLabel": "absorbed"
+      },
+      "dadSkill": {
+        "damage": 18,
+        "message": "The ball remembers better days.",
+        "effectLabel": "nostalgic"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.02,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.08,
+      "ambushMessage": "A tennis ball rolls out of the gutter. It has been waiting."
+    },
+    "drops": [
+      {
+        "item": "energy-drink",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "paper-wasp",
+    "name": "Paper Wasp",
+    "battleTexture": "paper-wasp",
+    "level": 11,
+    "hp": 92,
+    "attack": 34,
+    "agility": 28,
+    "dodgeChance": 0.08,
+    "inflicts": {
+      "status": "itchy",
+      "chance": 0.2
+    },
+    "xpReward": 55,
+    "cashReward": 32,
+    "emotionalMeaning": "The eaves are hers. She has paperwork",
+    "attackPattern": [
+      {
+        "message": "stings Dad on the knuckle",
+        "damage": 25,
+        "damageMin": 24,
+        "damageMax": 26
+      },
+      {
+        "message": "hovers at eye level, then stings",
+        "damage": 26,
+        "damageMin": 25,
+        "damageMax": 27
+      },
+      {
+        "message": "calls a cousin",
+        "damage": 24,
+        "damageMin": 23,
+        "damageMax": 25
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 26,
+        "damageByWeapon": {
+          "leaf-blower": 32
+        },
+        "message": "Dad swings at the wasp with full commitment and no grace.",
+        "effectLabel": "swatted"
+      },
+      "dadSkill": {
+        "damage": 20,
+        "message": "The wasp does not respect Dad. It never will.",
+        "effectLabel": "unmoved"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.1,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.22,
+      "ambushMessage": "A Paper Wasp leaves the nest. Just one. That's worse."
+    },
+    "battleStartMood": "spider"
+  },
+  {
+    "id": "pigeon-of-judgment",
+    "name": "Pigeon of Judgment",
+    "battleTexture": "pigeon-of-judgment",
+    "level": 12,
+    "hp": 116,
+    "attack": 36,
+    "agility": 26,
+    "dodgeChance": 0.05,
+    "xpReward": 55,
+    "cashReward": 34,
+    "emotionalMeaning": "Looks at Dad. Says nothing",
+    "attackPattern": [
+      {
+        "message": "looks at Dad. Says nothing. It hurts",
+        "damage": 27,
+        "damageMin": 26,
+        "damageMax": 28
+      },
+      {
+        "message": "flaps directly into Dad's face",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      },
+      {
+        "message": "does what pigeons do, from above",
+        "damage": 26,
+        "damageMin": 25,
+        "damageMax": 27
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 26,
+        "message": "Dad shoos the pigeon. It takes one step back. Then one step forward.",
+        "effectLabel": "unimpressed"
+      },
+      "dadSkill": {
+        "damage": 18,
+        "message": "The pigeon has judged worse men than Dad.",
+        "effectLabel": "judged"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.06,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.18,
+      "ambushMessage": "A pigeon is already standing there. It has been for a while."
+    },
+    "drops": [
+      {
+        "item": "leftover-pizza",
+        "chance": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shingle-golem",
+    "name": "Shingle Golem",
+    "battleTexture": "shingle-golem",
+    "level": 13,
+    "hp": 165,
+    "attack": 40,
+    "agility": 20,
+    "dodgeChance": 0.03,
+    "xpReward": 80,
+    "cashReward": 50,
+    "emotionalMeaning": "Every loose shingle from the last storm, holding a grudge",
+    "attackPattern": [
+      {
+        "message": "drops a load of shingles on Dad",
+        "damage": 27,
+        "damageMin": 26,
+        "damageMax": 28
+      },
+      {
+        "message": "slides at Dad down the slope",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      },
+      {
+        "message": "throws a nail. Roofing grade",
+        "damage": 26,
+        "damageMin": 25,
+        "damageMax": 27
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 26,
+        "damageByWeapon": {
+          "leaf-blower": 28
+        },
+        "message": "Dad pries at the golem. A shingle comes loose. It wanted that one.",
+        "effectLabel": "pried"
+      },
+      "dadSkill": {
+        "damage": 22,
+        "message": "The golem is from a sturdy 30-year roof.",
+        "effectLabel": "sturdy"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.04,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.12,
+      "ambushMessage": "The chimney peak shifts. Part of it stands up."
+    },
+    "drops": [
+      {
+        "item": "grilled-bratwurst",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "lost-frisbee",
+    "name": "Lost Frisbee",
+    "battleTexture": "lost-frisbee",
+    "skillMultiplier": {
+      "*": 0
+    },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Lost Frisbee catches a gust and sails off the roof. Gone again.",
+    "level": 10,
+    "hp": 14,
+    "attack": 8,
+    "agility": 50,
+    "dodgeChance": 0.55,
+    "xpReward": 220,
+    "cashReward": 80,
+    "emotionalMeaning": "Thrown in 2016. Never came down. It has opinions about that",
+    "attackPattern": [
+      {
+        "message": "spins smugly",
+        "damage": 8
+      },
+      {
+        "message": "glints in the sun",
+        "damage": 8
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 11,
+        "message": "Dad grabs for it. Somehow, contact.",
+        "effectLabel": "lucky"
+      },
+      "dadSkill": {
+        "damage": 8,
+        "message": "The frisbee is too aerodynamic for that.",
+        "effectLabel": "aerodynamic"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.02,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.05,
+      "ambushMessage": "Something orange in the gutter. A frisbee. It sees Dad."
+    }
+  },
+  {
+    "id": "downspout-hydra",
+    "name": "The Downspout Hydra",
+    "battleTexture": "downspout-hydra",
+    "level": 13,
+    "hp": 380,
+    "attack": 40,
+    "agility": 30,
+    "dodgeChance": 0.06,
+    "xpReward": 400,
+    "cashReward": 200,
+    "emotionalMeaning": "Nine years of leaves, and they all have opinions",
+    "attackPattern": [
+      {
+        "actor": "The Left Head",
+        "message": "sloshes",
+        "damage": 35,
+        "damageMin": 33,
+        "damageMax": 37
+      },
+      {
+        "actor": "The Middle Head",
+        "message": "clogs",
+        "damage": 37,
+        "damageMin": 35,
+        "damageMax": 39
+      },
+      {
+        "actor": "The Right Head",
+        "message": "drips menacingly",
+        "damage": 33,
+        "damageMin": 31,
+        "damageMax": 35
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 26,
+        "damageByWeapon": {
+          "two-hands": 6,
+          "flat-edge-spade": 24,
+          "leaf-blower": 32
+        },
+        "message": "Dad hacks at the leaf mass. Wet leaves fly everywhere.",
+        "effectLabel": "mulched"
+      },
+      "dadSkill": {
+        "damage": 18,
+        "message": "Three heads stare at Dad. One of them blinks.",
+        "effectLabel": "outnumbered"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.03,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.12,
+      "ambushMessage": "The downspout gurgles. Three heads rise out of the gutter."
+    },
+    "boss": true,
+    "music": "boss-hydra",
+    "banter": "downspoutHydra",
+    "phases": [
+      {
+        "atHpFraction": 0.6,
+        "texture": "downspout-hydra-2heads",
+        "message": "Dad knocks the Left Head clean off! It lands in the flower bed with a wet slap.\nTwo heads left.",
+        "attackPattern": [
+          {
+            "actor": "The Middle Head",
+            "message": "clogs",
+            "damage": 37,
+            "damageMin": 35,
+            "damageMax": 39
+          },
+          {
+            "actor": "The Right Head",
+            "message": "drips menacingly",
+            "damage": 33,
+            "damageMin": 31,
+            "damageMax": 35
+          }
+        ]
+      },
+      {
+        "atHpFraction": 0.3,
+        "texture": "downspout-hydra",
+        "heal": 40,
+        "message": "Something squelches. The Left Head grows back, wetter and angrier.\nThe Hydra gets 40 HP back.",
+        "attackPattern": [
+          {
+            "actor": "The New Left Head",
+            "message": "sloshes with fresh resentment",
+            "damage": 39,
+            "damageMin": 37,
+            "damageMax": 41
+          },
+          {
+            "actor": "The Middle Head",
+            "message": "clogs",
+            "damage": 37,
+            "damageMin": 35,
+            "damageMax": 39
+          },
+          {
+            "actor": "All three heads",
+            "message": "gush at once",
+            "damage": 41,
+            "damageMin": 39,
+            "damageMax": 43
+          }
+        ]
+      }
+    ],
+    "modifiers": [
+      {
+        "when": {
+          "items": [
+            "gutter-scoop"
+          ]
+        },
+        "startMessage": "Dad raises the Gutter Scoop. The Hydra recognizes it. Gutter people know.\nGUTTER SCOOP: Dad hits harder and the heads hit softer.",
+        "defenseScale": 0.5,
+        "heroDamageScale": 1.5,
+        "attackScale": 0.8,
+        "banter": "downspoutHydraScooped"
+      }
+    ]
   }
 ]

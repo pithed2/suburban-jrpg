@@ -1,11 +1,12 @@
 /**
  * Headless quest walkthrough. Drives the real event scripts from src/data with
- * a fake host and checks each beat of quests 1 to 3. Run: npm run check
+ * a fake host and checks each beat of quests 1 to 4. Run: npm run check
  *
  * It does not draw anything. Battles resolve to the outcome the test picks.
  */
 import { areas } from "../src/game/areaData";
-import { enemies, items } from "../src/game/content";
+import { BattleManager } from "../src/game/BattleManager";
+import { enemies, getEnemy, items } from "../src/game/content";
 import { matches, type Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
 import { quests, repairQuestProgress } from "../src/game/quests";
@@ -265,9 +266,66 @@ async function main(): Promise<void> {
 
   await at("house", "wife");
   check("wife finishes quest 3", state.flags.lawnFixed && state.completedQuestIds.includes("reclaim-lawn"));
+  check("quest 4 starts at check-gutters", state.quest.questId === "clean-gutters" && step() === "check-gutters" && said("waterfall"));
   snap(4);
+
+  console.log("Quest 4: Clean the Gutters");
   await at("house", "wife");
-  check("wife after quest 3 just checks in", said("socks"));
+  check("wife asks about the gutters", said("You can't miss it"));
+  await at("house", "frontdoor");
+  check("quest 4: front door opens on the front yard", host.gotos[0] === "FrontYardScene:house");
+  await at("frontyard", "enter");
+  check("front yard intro sets step get-ladder", step() === "get-ladder" && said("Since 2019"));
+  await at("frontyard", "enter");
+  check("front yard intro plays once", !said("Since 2019"));
+  await at("frontyard", "ladder");
+  check("no ladder yet: cannot climb", host.gotos.length === 0 && said("Ladder. Ours is at Dave's"));
+  await at("frontyard", "dave-garage");
+  check("Dave's garage is shut before Dave says so", host.gotos.length === 0);
+  await at("frontyard", "dave");
+  check("Dave opens his garage", state.flags.daveGarageOpen === true && said("2019"));
+  await at("frontyard", "dave-garage");
+  check("Dave's garage door leads in", host.gotos[0] === "DaveGarageScene");
+  await at("davesgarage", "enter");
+  check("garage intro", said("CASSEROLE DISH"));
+  await at("davesgarage", "chest:casserole");
+  check("casserole chest gives pizza and Love Points once", state.player.inventory.includes("leftover-pizza") && said("YOU FOUND LEFTOVER PIZZA!"));
+  await at("davesgarage", "chest:casserole");
+  check("casserole chest second time is empty", said("A clean spot"));
+  await at("davesgarage", "ladder-rack");
+  check("ladder rack gives the ladder, step climb-roof", state.player.inventory.includes("extension-ladder") && step() === "climb-roof");
+  await at("frontyard", "ladder");
+  check("ladder goes up and Dad climbs", state.flags.ladderPlaced && host.gotos[0] === "RoofScene");
+  await at("frontyard", "ladder");
+  check("placed ladder: straight up, no lines", host.gotos[0] === "RoofScene" && host.lines.length === 0);
+  await at("roof", "enter");
+  check("roof intro sets step defeat-hydra", state.flags.enteredRoof && step() === "defeat-hydra");
+  await at("frontyard", "car");
+  check("the car still drives to Dome Hepot", host.gotos[0] === "HDCutScene");
+
+  await at("frontyard", "son");
+  check("Dave's son asks about the drone", state.flags.droneAsked && said("chimney"));
+  await at("roof", "drone");
+  check("drone found on the chimney peak", state.flags.foundDrone && state.player.inventory.includes("teen-drone"));
+  await at("frontyard", "dave");
+  check("Dave trades the drone for the Gutter Scoop", state.flags.hasGutterScoop && state.player.inventory.includes("gutter-scoop") && !state.player.inventory.includes("teen-drone") && said("ladder was yours"));
+  await at("frontyard", "son");
+  check("reward is given once", state.player.inventory.filter((id) => id === "gutter-scoop").length === 1 && said("400 pictures"));
+
+  host.nextOutcome = "defeat";
+  await at("roof", "hydra");
+  check("Hydra defeat wakes Dad in the living room", host.battles[0] === "downspout-hydra" && host.gotos[0] === "NeighborhoodScene:recliner" && !state.flags.hydraDefeated);
+  host.nextOutcome = "victory";
+  await at("roof", "hydra");
+  check("Hydra fight starts with the scoop line", said("Gutter Scoop. All three heads flinch"));
+  check("Hydra victory: step return-to-wife-gutters, back to the yard", state.flags.hydraDefeated && state.flags.guttersCleaned && step() === "return-to-wife-gutters" && host.gotos[0] === "FrontYardScene:roof");
+  await at("house", "wife");
+  check("wife finishes quest 4", state.flags.guttersFixed && state.completedQuestIds.includes("clean-gutters") && said("water heater"));
+  snap(5);
+  await at("house", "wife");
+  check("wife after quest 4 just checks in", said("socks"));
+  await at("house", "frontdoor");
+  check("after quest 4 the front door still opens on the yard", host.gotos[0] === "FrontYardScene:house");
 
   console.log("Quest 3 from an old save that finished quest 2");
   {
@@ -283,6 +341,19 @@ async function main(): Promise<void> {
     state.flags.ownsSpade = true;
     await at("backyard", "enter");
     check("spade bought early skips find-spade", step() === "plug-burrows");
+  }
+
+  console.log("Quest 4 from an old save that finished quest 3");
+  {
+    Object.assign(state, createInitialGameState());
+    state.flags.lawnFixed = true;
+    state.flags.moleKingDefeated = true;
+    state.completedQuestIds = ["fix-dryer", "fix-bathroom", "reclaim-lawn"];
+    state.quest = { questId: "reclaim-lawn", activeStepId: "return-to-wife-lawn", completedStepIds: ["return-to-wife-lawn"] };
+    await at("house", "frontdoor");
+    check("quest 3 save: front door still drives to Dome Hepot", host.gotos[0] === "HDCutScene");
+    await at("house", "wife");
+    check("wife starts quest 4 on an old save", state.quest.questId === "clean-gutters" && step() === "check-gutters");
   }
 
   console.log("Back door before quest 3");
@@ -343,6 +414,7 @@ async function main(): Promise<void> {
   await at("bathroom", "door:bathroom");
   check("unlocking with the plunger in hand goes to inspect-toilet", !bathroomLocked() && step() === "inspect-toilet" && state.quest.completedStepIds.includes("find-plunger"));
 
+  checkBossPhases();
   checkDevJump();
   checkDevCode();
 
@@ -400,6 +472,31 @@ function checkDevJump(): void {
   keep.flags.devRandomEncountersDisabled = true;
   check("jump keeps the no-randoms toggle", buildQuestJumpState(2, "DAD", keep)?.flags.devRandomEncountersDisabled === true);
   check("jump to a quest with no data returns nothing", buildQuestJumpState(quests.length + 1) === undefined);
+}
+
+/** Mid-fight phases: the Hydra loses its left head, then grows it back. */
+function checkBossPhases(): void {
+  console.log("Boss phases");
+  const hydra = { ...getEnemy("downspout-hydra"), dodgeChance: 0 };
+  const s = createInitialGameState();
+  Object.assign(s.player, { level: 12, strength: 56, agility: 32, maxHp: 999, hp: 999 });
+  const battle = new BattleManager();
+  battle.start(hydra, s);
+  const seen: string[] = [];
+  let healed = false;
+  for (let i = 0; i < 60; i++) {
+    const before = battle.getSnapshot(s).enemyHp;
+    const result = battle.useFight(s);
+    for (const phase of result.phases ?? []) {
+      seen.push(phase.texture ?? "");
+      if (phase.heal) healed = battle.getSnapshot(s).enemyHp > result.enemyHp && result.enemyHp < before;
+    }
+    if (result.victory) break;
+    s.player.hp = 999;
+  }
+  check("Hydra knocks off a head, then regrows it, once each", seen.join(",") === "downspout-hydra-2heads,downspout-hydra", seen.join(","));
+  check("regrow heals the Hydra", healed);
+  check("Hydra attacks name the head", hydra.attackPattern.every((attack) => attack.actor?.includes("Head")));
 }
 
 /** The dev menu code: exact sequence, time window, gestures. */

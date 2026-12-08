@@ -1,0 +1,647 @@
+{
+  "id": "frontyard",
+  "label": "Front Yard",
+  "music": "frontyard",
+  "hud": "FRONT YARD",
+  "returnTo": {
+    "scene": "NeighborhoodScene",
+    "spawn": "frontyard"
+  },
+  "backdrop": "#1f3a4d",
+  "randomEncounters": {
+    "enabled": true,
+    "stepDistance": 96,
+    "baseChance": 0.14,
+    "cooldownRolls": 4,
+    "disabledWhen": {
+      "flags": [
+        "hydraDefeated"
+      ]
+    },
+    "introMessages": [
+      "Rain drums on the mailbox.",
+      "Something drops out of the gutter."
+    ],
+    "entries": [
+      {
+        "enemyId": "gutter-slime",
+        "weight": 3,
+        "introMessages": [
+          "The gutter overflows. Part of the overflow has a face."
+        ]
+      },
+      {
+        "enemyId": "maple-helicopter-swarm",
+        "weight": 2,
+        "introMessages": [
+          "The maple out front shakes. Every seed lets go at once."
+        ]
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "son",
+      "col": 31,
+      "row": 9,
+      "radius": 1.6,
+      "solid": true
+    },
+    {
+      "id": "dave",
+      "col": 25,
+      "row": 8,
+      "radius": 1.6,
+      "solid": true
+    },
+    {
+      "id": "ladder",
+      "col": 15,
+      "row": 5,
+      "adjacent": true
+    },
+    {
+      "id": "waterfall",
+      "col": 9,
+      "row": 6,
+      "radius": 1.6
+    },
+    {
+      "id": "downspout",
+      "col": 19,
+      "row": 5,
+      "adjacent": true
+    },
+    {
+      "id": "mailbox",
+      "col": 6,
+      "row": 15,
+      "adjacent": true
+    },
+    {
+      "id": "car",
+      "col": 4,
+      "row": 10,
+      "adjacent": true
+    }
+  ],
+  "events": {
+    "enter": [
+      {
+        "when": {
+          "quest": "clean-gutters",
+          "notFlags": [
+            "seenFrontYard"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "seenFrontYard": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Rain. Water pours over the gutter in a sheet, right onto the front step."
+              ],
+              [
+                "NARRATOR",
+                "It is less a gutter now and more a water feature."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Up there. On the roof. Where the ground isn't."
+              ],
+              [
+                "DAD",
+                "I'll need the extension ladder. My ladder. Which is..."
+              ],
+              [
+                "NARRATOR",
+                "Dad looks across the hedge at Dave's garage."
+              ],
+              [
+                "DAD",
+                "Dave. Dave has my ladder. Since 2019."
+              ]
+            ]
+          },
+          {
+            "if": {
+              "step": "check-gutters"
+            },
+            "then": [
+              {
+                "complete": "check-gutters"
+              },
+              {
+                "step": "get-ladder"
+              }
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet grass. A soggy newspaper. Somewhere a gutter gurgles."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "dave": [
+      {
+        "when": {
+          "flags": [
+            "droneReturned"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "DAVE",
+                "How's the scoop treating you? Like a dream, right? Like a dream."
+              ],
+              [
+                "DAVE",
+                "Hey, while I have you. Do you still have that tile saw? Asking for me."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "foundDrone"
+          ]
+        },
+        "do": [
+          {
+            "run": "return-drone"
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "hasLadder"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "DAVE",
+                "Found it? Great! Hey, if you see my kid's drone up there, grab it, would you?"
+              ],
+              [
+                "DAVE",
+                "He flew it onto your chimney. I'd go up, but, you know. Ladder."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "daveGarageOpen"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "DAVE",
+                "Garage is open, buddy. Ladder's in the back. Probably. Watch your step."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dave from next door. Red cap. Beard. A cup of coffee in the rain."
+              ],
+              [
+                "DAVE",
+                "Neighbor! Wet one, huh? What can I do you for?"
+              ],
+              [
+                "DAD",
+                "Dave. My extension ladder. You borrowed it."
+              ],
+              [
+                "DAVE",
+                "Did I? When?"
+              ],
+              [
+                "DAD",
+                "2019."
+              ],
+              [
+                "DAVE",
+                "Oh! THAT ladder. Sure, sure. It's in the garage. In the back. Somewhere."
+              ],
+              [
+                "DAVE",
+                "Go on in, door's open. Fair warning, it's... a garage."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Every item Dave ever borrowed is in there. It's a dungeon. It's Dave's dungeon."
+              ]
+            ]
+          },
+          {
+            "set": {
+              "daveGarageOpen": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "son": [
+      {
+        "when": {
+          "flags": [
+            "droneReturned"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "DAVE'S SON",
+                "Drone's got 400 pictures of your gutters on it now. You want them?"
+              ],
+              [
+                "DAD",
+                "No."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "foundDrone"
+          ]
+        },
+        "do": [
+          {
+            "run": "return-drone"
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "droneAsked"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "DAVE'S SON",
+                "It's on the chimney. Like, the very top. The peak."
+              ],
+              [
+                "DAVE'S SON",
+                "There's a lot of stuff up there. Big stuff. Made of shingles."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dave's son stands in the rain holding a remote control. Nothing is attached to it."
+              ],
+              [
+                "DAVE'S SON",
+                "Hey. So. My drone is on your roof."
+              ],
+              [
+                "DAD",
+                "On my roof."
+              ],
+              [
+                "DAVE'S SON",
+                "On your chimney. Top of it. I was getting a shot of the clouds."
+              ],
+              [
+                "DAVE'S SON",
+                "If you get it, my dad will give you something. He has, like, everything."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Side quest. Chimney peak. That's the top of the roof. The very, very top."
+              ]
+            ]
+          },
+          {
+            "set": {
+              "droneAsked": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "return-drone": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad holds up the drone. One rotor is bent. It smells like gutter."
+              ],
+              [
+                "DAVE'S SON",
+                "No way. You went up there? On the roof? In the rain?"
+              ],
+              [
+                "DAVE",
+                "Ha! Look at that! Hey, you know what, hold on."
+              ],
+              [
+                "NARRATOR",
+                "Dave jogs into his garage and comes back with an orange plastic scoop."
+              ],
+              [
+                "DAVE",
+                "Gutter Scoop. Best eight dollars I ever spent. Keep it. And the ladder."
+              ],
+              [
+                "DAVE",
+                "I think the ladder was yours anyway."
+              ],
+              [
+                "NARRATOR",
+                "It was."
+              ],
+              [
+                "SYSTEM",
+                "YOU RECEIVED THE GUTTER SCOOP!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "The boss item. Shaped exactly like a gutter. The Hydra will know what this is."
+              ]
+            ]
+          },
+          {
+            "take": "teen-drone"
+          },
+          {
+            "give": "gutter-scoop"
+          },
+          {
+            "set": {
+              "droneReturned": true,
+              "hasGutterScoop": true
+            }
+          },
+          {
+            "xp": 120
+          },
+          {
+            "say": [
+              [
+                "SYSTEM",
+                "Dad gained 120 XP. {levelUp}"
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "dave-garage": [
+      {
+        "when": {
+          "flags": [
+            "daveGarageOpen"
+          ]
+        },
+        "do": [
+          {
+            "goto": "DaveGarageScene"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dave's garage door. Shut. Dave is right there in the driveway, drinking coffee in the rain."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "ladder": [
+      {
+        "when": {
+          "flags": [
+            "ladderPlaced"
+          ]
+        },
+        "do": [
+          {
+            "goto": "RoofScene"
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "hasLadder"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad extends the ladder. It clanks. He sets the feet in the flower bed and leans it on the gutter."
+              ],
+              [
+                "NARRATOR",
+                "He shakes it. It wobbles. He shakes it again. It still wobbles."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Three points of contact. That's what the video said. Three. Points."
+              ]
+            ]
+          },
+          {
+            "set": {
+              "ladderPlaced": true
+            }
+          },
+          {
+            "save": true
+          },
+          {
+            "goto": "RoofScene"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The gutter is right up there. About 12 feet. Dad is 6 feet. The math is not good."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Ladder. Ours is at Dave's. Since 2019."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "waterfall": [
+      {
+        "when": {
+          "flags": [
+            "guttersCleaned"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The front step is dry. Dad stands on it for a moment, just because he can."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The gutter overflows onto the front step in a steady, decorative sheet."
+              ],
+              [
+                "DAD",
+                "Your mother is not walking through a waterfall to get in the house. I know. I know."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "downspout": [
+      {
+        "when": {
+          "flags": [
+            "hydraDefeated"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The downspout runs clear and fast. It sounds proud of itself."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The downspout. Not a drop comes out the bottom. Something up there is holding it all back."
+              ],
+              [
+                "NARRATOR",
+                "Dad puts his ear to the pipe. Something gurgles back. Something with more than one mouth."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "mailbox": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A water bill. A gutter cleaning flyer. Dad throws the flyer away with dignity."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "car": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The old cruiser. Dome Hepot is open till 9."
+              ]
+            ]
+          },
+          {
+            "goto": "HDCutScene"
+          }
+        ]
+      }
+    ]
+  }
+}

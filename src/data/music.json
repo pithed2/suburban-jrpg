@@ -205,6 +205,39 @@
       "voices": { "p1": { "duty": 0.125, "vol": 0.55 }, "tri": { "vol": 0.85 } }
     },
 
+    "boss-hydra": {
+      "title": "Final Notice: Downspout Hydra",
+      "base": "boss",
+      "bpm": 156,
+      "transpose": -1,
+      "voices": { "p1": { "duty": 0.25, "vibrato": 22 }, "tri": { "vol": 0.8 } }
+    },
+
+    "frontyard": {
+      "title": "Home Sweet Mortgage, in the rain (front yard)",
+      "base": "home",
+      "bpm": 84,
+      "transpose": -2,
+      "volume": 0.21
+    },
+
+    "davesgarage": {
+      "title": "Below the Water Heater, next door (Dave's garage)",
+      "base": "utility",
+      "bpm": 84,
+      "transpose": 3,
+      "volume": 0.2
+    },
+
+    "roof": {
+      "title": "The Lawn Must Be Defended, up high (the roof)",
+      "base": "backyard",
+      "bpm": 96,
+      "mode": "minor",
+      "transpose": 2,
+      "volume": 0.21
+    },
+
     "victory": {
       "title": "Problem Solved (victory jingle)",
       "bpm": 140,
