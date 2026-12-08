@@ -6,6 +6,7 @@
                                           [--colors N] [--keep RRGGBB,...]
   python tools/validate_sprite.py clean  <src.png> <out.png> [--kind ...]
   python tools/validate_sprite.py preview <png>... --out sheet.png [--scale 3] [--bg 1c2630]
+  python tools/validate_sprite.py sheet  <png>... --out sheet.png [--scales 1,4] [--bg 1c2630]
 
 check    measure a sprite and report FAIL/WARN lines. Exit code 1 if any FAIL.
 snap     turn a large source render (for example a 1254 px upload) into a
@@ -15,6 +16,11 @@ clean    for a sprite that is already the right size: optional --map recolours,
          force alpha to 0/255, snap every opaque colour to the NES palette,
          drop lone 1 px specks that touch nothing, write indexed PNG-8.
 preview  contact sheet at integer scale on the battle backdrop colour.
+sheet    one row per sprite, drawn from the PNG itself at each scale (1x is the
+         size it has in battle), with its name and check numbers printed under it.
+
+check also counts lone pixels: opaque pixels whose 8 neighbours all have other
+colours. A high share is the "speckle noise" look of a straight downsample.
 
 Kind is guessed from the canvas size when not given (48 regular, 96 boss, 32 world).
 Hard ceilings (opaque colours, outline and eye white included): regular 8, boss 12, world 8.
@@ -42,6 +48,7 @@ KINDS = {
     "world": {"size": 32, "max_colors": 8},
 }
 MIN_OCCUPANCY = 0.75   # body bbox longest side / canvas
+MAX_LONE = 0.04        # lone pixels / opaque pixels before a warning
 EFFECT_REACH = 1 / 12  # detached bits must sit within this fraction of canvas width of the body
 
 
@@ -168,11 +175,35 @@ def check(path: Path, kind: str | None = None) -> dict:
         if kind != "world" and (bbox[0] == 0 or bbox[2] == w or bbox[1] == 0):
             warns.append("touches the left/right/top edge (no margin)")
 
+    lone = lone_pixels(rgba)
+    n_op = int(opaque.sum())
+    lone_share = lone / n_op if n_op else 0.0
+    if lone_share > MAX_LONE:
+        warns.append(f"{lone} lone pixels = {lone_share:.1%} of the sprite (speckle), want <= {MAX_LONE:.0%}")
+    fill = n_op / (w * h)
+    bbox_area = ((bbox[2] - bbox[0]) * (bbox[3] - bbox[1]) / (w * h)) if bbox else 0.0
+
     return {
-        "file": str(path), "kind": kind, "size": [w, h], "mode": img.mode,
+        "file": str(path), "kind": kind, "fill": round(fill, 3), "bbox_area": round(bbox_area, 3),
+        "lone_px": lone, "lone_share": round(lone_share, 4), "size": [w, h], "mode": img.mode,
         "opaque_colors": len(cols), "colors": {hexc(c): n for c, n in sorted(cols.items(), key=lambda kv: -kv[1])},
         "bbox": bbox, "occupancy": round(occupancy, 3), "fails": fails, "warns": warns,
     }
+
+
+def lone_pixels(rgba: np.ndarray) -> int:
+    """Opaque pixels that share their colour with none of their 8 neighbours."""
+    op = rgba[..., 3] > 0
+    key = np.where(op, (rgba[..., 0].astype(np.int64) << 16) | (rgba[..., 1].astype(np.int64) << 8)
+                   | rgba[..., 2], -1)
+    p = np.pad(key, 1, constant_values=-2)
+    h, w = key.shape
+    same = np.zeros(key.shape, bool)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy or dx:
+                same |= p[1 + dy:1 + dy + h, 1 + dx:1 + dx + w] == key
+    return int((op & ~same).sum())
 
 
 # ── writers ───────────────────────────────────────────────────────────────────
@@ -304,6 +335,38 @@ def preview(paths: list[Path], out: Path, scale: int, bg: str) -> None:
     sheet.save(out)
 
 
+def sheet(paths: list[Path], out: Path, scales: list[int], bg: str) -> None:
+    """Contact sheet built from the PNG files themselves: one row per sprite, one column per scale."""
+    from PIL import ImageDraw
+    ims = [Image.open(p).convert("RGBA") for p in paths]
+    side = max(max(i.size) for i in ims)
+    pad, text_h = 12, 28
+    col_w = [side * s + pad for s in scales]
+    row_h = side * max(scales) + pad + text_h
+    W = sum(col_w) + pad + 360
+    out_im = Image.new("RGBA", (W, row_h * len(ims) + pad), "#" + bg)
+    d = ImageDraw.Draw(out_im)
+    for r, (p, im) in enumerate(zip(paths, ims)):
+        y = pad + r * row_h
+        x = pad
+        for s in scales:
+            big = im.resize((im.size[0] * s, im.size[1] * s), Image.NEAREST)
+            out_im.alpha_composite(big, (x, y + side * max(scales) - big.size[1]))
+            d.text((x, y + side * max(scales) + 4), f"{s}x", fill="#bcbcbc")
+            x += side * s + pad
+        rep = check(p)
+        status = "FAIL" if rep["fails"] else ("WARN" if rep["warns"] else "OK")
+        lines = [Path(p).name, f"{status}  {rep['size'][0]}x{rep['size'][1]} {rep['mode']}",
+                 f"colours {rep['opaque_colors']}  fill {rep['fill']:.0%}",
+                 f"bbox {rep['bbox_area']:.0%}  longest side {rep['occupancy']:.0%}",
+                 f"lone px {rep['lone_px']} ({rep['lone_share']:.1%})"]
+        lines += [("FAIL " + m)[:56] for m in rep["fails"]] + [("warn " + m)[:56] for m in rep["warns"]]
+        for i, t in enumerate(lines):
+            d.text((x + 8, y + 4 + 14 * i), t, fill="#f8f8f8" if i == 0 else "#bcbcbc")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out_im.save(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -321,6 +384,9 @@ def main() -> int:
     p = sp.add_parser("preview"); p.add_argument("files", nargs="+", type=Path)
     p.add_argument("--out", type=Path, required=True); p.add_argument("--scale", type=int, default=3)
     p.add_argument("--bg", default="1c2630")
+    h = sp.add_parser("sheet"); h.add_argument("files", nargs="+", type=Path)
+    h.add_argument("--out", type=Path, required=True); h.add_argument("--scales", default="1,4")
+    h.add_argument("--bg", default="1c2630")
     a = ap.parse_args()
 
     if a.cmd == "check":
@@ -331,7 +397,8 @@ def main() -> int:
             for r in reports:
                 status = "FAIL" if r["fails"] else ("WARN" if r["warns"] else "OK")
                 print(f"{status:4} {Path(r['file']).name}  {r['kind']} {r['size'][0]}x{r['size'][1]} "
-                      f"{r['mode']} colours={r['opaque_colors']} occupancy={r['occupancy']:.0%}")
+                      f"{r['mode']} colours={r['opaque_colors']} occupancy={r['occupancy']:.0%} "
+                      f"fill={r['fill']:.0%} lone={r['lone_px']} ({r['lone_share']:.1%})")
                 for m in r["fails"]:
                     print("     FAIL", m)
                 for m in r["warns"]:
@@ -344,6 +411,8 @@ def main() -> int:
         clean(a.src, a.out, a.kind, {rgb(m.split("=")[0]): rgb(m.split("=")[1]) for m in a.map})
     elif a.cmd == "preview":
         preview(a.files, a.out, a.scale, a.bg)
+    elif a.cmd == "sheet":
+        sheet(a.files, a.out, [int(v) for v in a.scales.split(",")], a.bg)
     return 0
 
 
