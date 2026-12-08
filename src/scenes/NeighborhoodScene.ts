@@ -17,10 +17,11 @@
 import Phaser from "phaser";
 import { setFieldBounds } from "../game/screen";
 import { CharacterSprite } from "../game/CharacterSprite";
-import { DAD_DEF, WIFE_DEF } from "../game/characterDefs";
+import { DAD_DEF, KID_DEF, WIFE_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { HOUSE, type HouseFrame } from "../game/houseTiles";
+import { characterBody, Wanderer } from "../game/Wanderer";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
 const TILE = 16;
@@ -98,16 +99,23 @@ const COLS    = MAP[0].length;
 const WORLD_W = COLS * TILE;
 const WORLD_H = ROWS * TILE;
 
-// ── Object positions — tile centres in world pixels ───────────────────────
-// Derived from the new room layout above.
-// tc(col, row) = { x: col*TILE + TILE/2, y: row*TILE + TILE/2 }
-function px(col: number, row: number) {
-  return { x: col * TILE + TILE / 2, y: row * TILE + TILE / 2 };
-}
+// ── Object positions (tile col/row) ──────────────────────────────────────
 
-const WIFE_PX     = px(7,  6);   // living room centre
-const WIFE_COL    = 7;
+const WIFE_COL    = 7;           // living room centre (house.json hotspot)
 const WIFE_ROW    = 6;
+// The wife wanders this box: [minCol, minRow, maxCol, maxRow]. It stays clear
+// of the front door (row 3 under 11-12), the hallway doorway (7-8, rows 9-10)
+// and the recliner respawn on the rug (10, 7).
+const WIFE_BOX: [number, number, number, number] = [4, 4, 8, 7];
+// The kid's walk-on after quest 1: down the bathroom stairs, along the
+// hallway and up through the living room doorway (col 8), stopping short of
+// whoever is in the way. He leaves the same way.
+const KID_PATH: Array<[number, number]> = [
+  [20, 12],
+  ...Array.from({ length: 13 }, (_, i): [number, number] => [20 - i, 13]),
+  [8, 12], [8, 11], [8, 10], [8, 9],
+];
+const KID_STEP_MS = 150;
 const SPAWN_COL   = 8;
 const SPAWN_ROW   = 20;
 const BASEMENT_RETURN_COL = 13;
@@ -182,7 +190,7 @@ type NeighborhoodSpawn = "default" | "basement" | "garage" | "bathroom" | "homed
 export class NeighborhoodScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
-  private wifeChar!: CharacterSprite;
+  private wife!: Wanderer;
   // Tiles occupied by solid NPCs — player cannot walk into them
   private npcTiles = new Set<string>();
   private spawn: NeighborhoodSpawn = "default";
@@ -198,7 +206,16 @@ export class NeighborhoodScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.kit = new FieldKit(this, { areaId: "house", mover: () => this.mover });
+    this.kit = new FieldKit(this, {
+      areaId: "house",
+      mover: () => this.mover,
+      hotspotAt: (id) => (id === "wife" ? this.wife.tile : undefined),
+      onHotspot: (id) => {
+        if (id === "wife") this.wife.faceToward(this.mover.col, this.mover.row);
+        return false;
+      },
+      cameo: (id, move) => (id === "kid" ? this.kidCameo(move) : Promise.resolve()),
+    });
     this.npcTiles.clear();
 
     this.drawTiles();
@@ -213,7 +230,9 @@ export class NeighborhoodScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    if (!this.kit.update(delta)) return;
+    const free = this.kit.update(delta);
+    this.wife.update(delta, free && this.kit.isIdle);
+    if (!free) return;
 
     this.mover.update(
       this.kit.cursors,
@@ -276,10 +295,60 @@ export class NeighborhoodScene extends Phaser.Scene {
     const spawnRow = spawn.row;
     this.mover = new GridMover(this, dadChar, TILE, spawnCol, spawnRow);
 
-    this.wifeChar = new CharacterSprite(this, WIFE_PX.x, WIFE_PX.y, WIFE_DEF);
-    this.wifeChar.face("down");
+    this.wife = new Wanderer(this, characterBody(new CharacterSprite(this, 0, 0, WIFE_DEF)), {
+      home: [WIFE_COL, WIFE_ROW],
+      box: WIFE_BOX,
+      restFacing: "down",
+      canStand: (col, row) => this.isFloor(col, row) && !this.npcTiles.has(`${col},${row}`),
+      player: () => this.mover,
+    });
+  }
 
-    this.npcTiles.add(`${WIFE_COL},${WIFE_ROW}`);
+  // ── Kid walk-on (quest 1 ending) ───────────────────────────────────────────
+
+  private kid?: { char: CharacterSprite; col: number; row: number };
+
+  private kidCameo(move: "enter" | "exit"): Promise<void> {
+    return move === "enter" ? this.kidEnter() : this.kidExit();
+  }
+
+  private async kidEnter(): Promise<void> {
+    const taken = (c: number, r: number) =>
+      (c === this.mover.col && r === this.mover.row) || this.wife.occupies(c, r);
+    // Walk up the path until the next tile is taken.
+    let last = 0;
+    while (last + 1 < KID_PATH.length && !taken(...KID_PATH[last + 1])) last += 1;
+    const [c0, r0] = KID_PATH[0];
+    const char = new CharacterSprite(this, c0 * TILE + TILE / 2, r0 * TILE + TILE / 2, KID_DEF);
+    this.kid = { char, col: c0, row: r0 };
+    await this.walkKid(KID_PATH.slice(1, last + 1));
+    const dc = this.mover.col - this.kid.col;
+    char.face(Math.abs(dc) > Math.abs(this.mover.row - this.kid.row) ? (dc < 0 ? "left" : "right") : "up");
+  }
+
+  private async kidExit(): Promise<void> {
+    if (!this.kid) return;
+    const at = KID_PATH.findIndex(([c, r]) => c === this.kid!.col && r === this.kid!.row);
+    await this.walkKid(KID_PATH.slice(0, Math.max(at, 0)).reverse());
+    this.kid.char.phaserSprite.destroy();
+    this.kid = undefined;
+  }
+
+  private walkKid(path: Array<[number, number]>): Promise<void> {
+    const kid = this.kid!;
+    return path.reduce((prev, [col, row]) => prev.then(() => new Promise<void>((resolve) => {
+      const dir = row < kid.row ? "up" : row > kid.row ? "down" : col < kid.col ? "left" : "right";
+      kid.col = col;
+      kid.row = row;
+      kid.char.walk(dir);
+      this.tweens.add({
+        targets: kid.char.phaserSprite,
+        x: col * TILE + TILE / 2,
+        y: row * TILE + TILE / 2,
+        duration: KID_STEP_MS,
+        onComplete: () => resolve(),
+      });
+    })), Promise.resolve()).then(() => kid.char.stop());
   }
 
   // ── Collision ──────────────────────────────────────────────────────────────
@@ -287,6 +356,7 @@ export class NeighborhoodScene extends Phaser.Scene {
   private canWalkTo(col: number, row: number): boolean {
     if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return false;
     if (this.npcTiles.has(`${col},${row}`)) return false;
+    if (this.wife.occupies(col, row)) return false;
     return WALKABLE.has(MAP[row][col]);
   }
 

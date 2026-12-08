@@ -18,9 +18,13 @@ import { GridMover } from "../game/GridMover";
 import { LAWN } from "../game/lawnTiles";
 import { COLS, F, H, MAP, MOLEHILLS, PATH_TILES, ROWS, S, SPAWNS, T, W, X } from "../game/maps/backyard";
 import { addPixelText } from "../game/uiText";
+import { characterBody, Wanderer } from "../game/Wanderer";
 
 const TILE = 16;
 const OKAFOR: [number, number] = [33, 11];
+// Mrs. Okafor potters along the east fence: [minCol, minRow, maxCol, maxRow].
+// Far from the back door, the shed and the dirt path to the tunnel hole.
+const OKAFOR_BOX: [number, number, number, number] = [30, 8, 34, 14];
 
 type BackyardSpawn = keyof typeof SPAWNS;
 
@@ -29,6 +33,7 @@ export class BackyardScene extends Phaser.Scene {
   private kit!: FieldKit;
   private spawn: BackyardSpawn = "house";
   private molehills: Phaser.GameObjects.Image[] = [];
+  private okafor!: Wanderer;
 
   constructor() { super("BackyardScene"); }
 
@@ -42,6 +47,11 @@ export class BackyardScene extends Phaser.Scene {
       mover: () => this.mover,
       statsPanel: true,
       onRefresh: () => this.syncMolehills(),
+      hotspotAt: (id) => (id === "okafor" ? this.okafor.tile : undefined),
+      onHotspot: (id) => {
+        if (id === "okafor") this.okafor.faceToward(this.mover.col, this.mover.row);
+        return false;
+      },
     });
 
     this.drawTiles();
@@ -56,7 +66,9 @@ export class BackyardScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    if (!this.kit.update(delta)) return;
+    const free = this.kit.update(delta);
+    this.okafor.update(delta, free && this.kit.isIdle);
+    if (!free) return;
     this.mover.update(
       this.kit.cursors,
       delta,
@@ -99,15 +111,20 @@ export class BackyardScene extends Phaser.Scene {
   }
 
   private placeCharacters(): void {
-    const neighbor = new CharacterSprite(this, OKAFOR[0] * TILE + TILE / 2, OKAFOR[1] * TILE + TILE / 2, OKAFOR_DEF);
-    neighbor.face("left");
+    this.okafor = new Wanderer(this, characterBody(new CharacterSprite(this, 0, 0, OKAFOR_DEF)), {
+      home: OKAFOR,
+      box: OKAFOR_BOX,
+      restFacing: "left",
+      canStand: (c, r) => MAP[r]?.[c] === F && !this.kit.isBlocked(c, r),
+      player: () => this.mover,
+    });
     const [col, row] = SPAWNS[this.spawn];
     this.mover = new GridMover(this, new CharacterSprite(this, 0, 0, DAD_DEF), TILE, col, row);
   }
 
   private canWalkTo(col: number, row: number): boolean {
     if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return false;
-    if (col === OKAFOR[0] && row === OKAFOR[1]) return false;
+    if (this.okafor.occupies(col, row)) return false;
     if (this.kit.isBlocked(col, row)) return false;
     const t = MAP[row][col];
     return t === F || t === X || t === T;

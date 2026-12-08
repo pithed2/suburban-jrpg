@@ -200,11 +200,27 @@
               [
                 "WIFE",
                 "Thank you. Sincerely. I will be impressed for at least the next ninety seconds."
-              ],
+              ]
+            ]
+          },
+          {
+            "cameo": "kid",
+            "move": "enter"
+          },
+          {
+            "say": [
               [
                 "KID",
-                "Hey Dad, the toilet is doing that thing again."
-              ],
+                "Hey Dad, the toilet's clogged. It's doing the gurgle thing again."
+              ]
+            ]
+          },
+          {
+            "cameo": "kid",
+            "move": "exit"
+          },
+          {
+            "say": [
               [
                 "DAD",
                 "I handled a live heating coil today. The toilet doesn't scare me."

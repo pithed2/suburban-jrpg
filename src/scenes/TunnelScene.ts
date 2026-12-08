@@ -18,6 +18,7 @@ import { GridMover } from "../game/GridMover";
 import { LAWN } from "../game/lawnTiles";
 import { A, F, MAP, ORNAMENTS, SPAWN, W, X } from "../game/maps/tunnels";
 import { addPixelText } from "../game/uiText";
+import { Wanderer, type WanderBody } from "../game/Wanderer";
 
 const TILE = 16;
 const ROWS = MAP.length;
@@ -29,6 +30,9 @@ const BURROWS: Array<{ flag: string; col: number; row: number }> = [
   { flag: "burrowPlugged3", col: 45, row: 32 },
 ];
 const BISCUIT: [number, number] = [11, 25];
+// Biscuit paces his side of the flooded pipe: [minCol, minRow, maxCol, maxRow].
+// Row 27 (the walkway under the pipe) and col 9 stay clear for Dad.
+const BISCUIT_BOX: [number, number, number, number] = [10, 24, 12, 26];
 const KING: [number, number] = [13, 31];
 
 export class TunnelScene extends Phaser.Scene {
@@ -36,6 +40,7 @@ export class TunnelScene extends Phaser.Scene {
   private kit!: FieldKit;
   private burrowSprites: Phaser.GameObjects.Image[] = [];
   private catSprite!: Phaser.GameObjects.Sprite;
+  private biscuit!: Wanderer;
   private kingSprite!: Phaser.GameObjects.Image;
 
   constructor() { super("TunnelScene"); }
@@ -46,6 +51,11 @@ export class TunnelScene extends Phaser.Scene {
       mover: () => this.mover,
       statsPanel: true,
       onRefresh: () => this.syncSprites(),
+      hotspotAt: (id) => (id === "biscuit" ? this.biscuit.tile : undefined),
+      onHotspot: (id) => {
+        if (id === "biscuit") this.biscuit.faceToward(this.mover.col, this.mover.row);
+        return false;
+      },
     });
 
     this.drawTiles();
@@ -60,7 +70,9 @@ export class TunnelScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    if (!this.kit.update(delta)) return;
+    const free = this.kit.update(delta);
+    this.biscuit.update(delta, free && this.kit.isIdle);
+    if (!free) return;
     this.mover.update(
       this.kit.cursors,
       delta,
@@ -109,17 +121,42 @@ export class TunnelScene extends Phaser.Scene {
         repeat: -1,
       });
     }
-    this.catSprite = this.add.sprite(BISCUIT[0] * TILE + TILE / 2, BISCUIT[1] * TILE + TILE / 2, "biscuit-idle", 0)
-      .play("biscuit-idle");
+    this.catSprite = this.add.sprite(0, 0, "biscuit-idle", 0).play("biscuit-idle");
+    this.biscuit = new Wanderer(this, this.catBody(), {
+      home: BISCUIT,
+      box: BISCUIT_BOX,
+      pauseMs: [1200, 3600],
+      canStand: (c, r) => MAP[r]?.[c] === F,
+      player: () => this.mover,
+    });
     this.kingSprite = this.add.image(KING[0] * TILE + TILE / 2, KING[1] * TILE + TILE / 2, "mole-king")
       .setDisplaySize(24, 24);
     addPixelText(this, (KING[0] - 2) * TILE, (KING[1] - 2) * TILE + 6, "THRONE ROOM", 6).setTint(0xfacc15);
+  }
+
+  /** Biscuit's art is a sitting cat facing right: flip for left, hop to walk. */
+  private catBody(): WanderBody {
+    const cat = this.catSprite;
+    const turn = (dir: string) => {
+      if (dir === "left") cat.setFlipX(true);
+      if (dir === "right") cat.setFlipX(false);
+    };
+    return {
+      sprite: cat,
+      walk: (dir) => {
+        turn(dir);
+        cat.setOrigin(0.5, 0.62); // a little hop off the floor mid-step
+      },
+      stop: () => cat.setOrigin(0.5, 0.5),
+      face: turn,
+    };
   }
 
   private syncSprites(): void {
     const flags = this.kit.state.flags;
     BURROWS.forEach(({ flag }, i) => this.burrowSprites[i]?.setFrame(flags[flag] ? LAWN.plugged : LAWN.burrow));
     this.catSprite?.setVisible(!flags.foundBiscuit);
+    this.biscuit?.setEnabled(!flags.foundBiscuit);
     this.kingSprite?.setVisible(!flags.moleKingDefeated);
   }
 

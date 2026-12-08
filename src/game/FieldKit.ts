@@ -63,6 +63,13 @@ export interface FieldKitOptions {
   onRefresh?: () => void;
   /** Scene-owned hotspot behavior (e.g. a shop menu). Return true when handled. */
   onHotspot?: (id: string) => boolean;
+  /**
+   * Live tile of a hotspot that moves (a wandering NPC). Return undefined to
+   * use the tile from the area data.
+   */
+  hotspotAt?: (id: string) => { col: number; row: number } | undefined;
+  /** Scene-owned cameo walk-ons for the script `cameo` action. */
+  cameo?: (id: string, move: "enter" | "exit") => Promise<void>;
 }
 
 export class FieldKit implements ScriptHost {
@@ -190,8 +197,16 @@ export class FieldKit implements ScriptHost {
 
   /** Solid hotspot tiles (chests, the toilet). */
   isBlocked(col: number, row: number): boolean {
-    return (this.area.hotspots ?? []).some((spot) =>
-      spot.solid && spot.col === col && spot.row === row && matches(this.state, spot.when));
+    return (this.area.hotspots ?? []).some((spot) => {
+      if (!spot.solid || !matches(this.state, spot.when)) return false;
+      const at = this.spotTile(spot);
+      return at.col === col && at.row === row;
+    });
+  }
+
+  /** Where a hotspot is now: the data tile, or the scene's live tile for a wandering NPC. */
+  spotTile(spot: HotspotDefinition): { col: number; row: number } {
+    return this.options.hotspotAt?.(spot.id) ?? { col: spot.col, row: spot.row };
   }
 
   /** Space pressed while exploring. */
@@ -209,11 +224,12 @@ export class FieldKit implements ScriptHost {
     const mover = this.options.mover();
     return (this.area.hotspots ?? []).find((spot) => {
       if (!matches(this.state, spot.when)) return false;
+      const at = this.spotTile(spot);
       if (spot.adjacent) {
-        return Math.abs(mover.col - spot.col) + Math.abs(mover.row - spot.row) === 1;
+        return Math.abs(mover.col - at.col) + Math.abs(mover.row - at.row) === 1;
       }
-      const cx = spot.col * TILE + TILE / 2;
-      const cy = spot.row * TILE + TILE / 2;
+      const cx = at.col * TILE + TILE / 2;
+      const cy = at.row * TILE + TILE / 2;
       return Math.hypot(mover.x - cx, mover.y - cy) < (spot.radius ?? 2) * TILE;
     });
   }
@@ -329,6 +345,11 @@ export class FieldKit implements ScriptHost {
 
   save(): void {
     saveGameState(this.state);
+  }
+
+  cameo(id: string, move: "enter" | "exit"): Promise<void> {
+    this.dialogueBox.hide();
+    return this.options.cameo?.(id, move) ?? Promise.resolve();
   }
 
   // ── Internals ──────────────────────────────────────────────────────────────
