@@ -71,7 +71,9 @@ export type Action =
   | { if: Condition; then: Action[]; else?: Action[] }
   | { run: string }
   | { save: true }
-  | { stop: true };
+  | { stop: true }
+  /** A one-off walk-on: the scene brings an extra character in or takes it out. */
+  | { cameo: string; move: "enter" | "exit" };
 
 export interface Rule {
   when?: Condition;
@@ -113,6 +115,8 @@ export interface ScriptHost {
   /** State changed: redraw sprites and HUD. */
   refresh(): void;
   save(): void;
+  /** Walk a cameo character on or off. Scenes without that cameo resolve at once. */
+  cameo?(id: string, move: "enter" | "exit"): Promise<void>;
 }
 
 class StopScript extends Error {}
@@ -297,6 +301,10 @@ export class ScriptRunner {
     }
     if ("stop" in action) {
       throw new StopScript();
+    }
+    if ("cameo" in action) {
+      await host.cameo?.(action.cameo, action.move);
+      return;
     }
 
     throw new Error(`Unknown script action: ${JSON.stringify(action)}`);

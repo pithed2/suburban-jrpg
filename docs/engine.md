@@ -99,6 +99,9 @@ A chest with a `loot` table needs no event. The field opens it and rolls the tab
 | `{ "if": {condition}, "then": [...], "else": [...] }` | Branch. |
 | `{ "run": "eventKey" }` | Run another event of the same area. |
 | `{ "save": true }`, `{ "stop": true }` | Save now. End the script. |
+| `{ "cameo": "kid", "move": "enter" }` | The scene walks an extra character on (`"exit"` walks it off). The script waits. Only the house has a cameo now: the kid, down the bathroom stairs to the living room doorway. Other scenes skip it. |
+
+Wandering NPCs (wife, Mrs. Okafor, Biscuit) use `src/game/Wanderer.ts`. The hotspot tile in the area JSON is the NPC's start tile. The scene gives FieldKit the live tile through `hotspotAt`, so talking and solid checks follow the NPC.
 
 The field saves the game after each event.
 
