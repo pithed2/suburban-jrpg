@@ -36,6 +36,12 @@ export const HOUSE = {
   shoes: 33,
   bench: 34,
   utilityDoor: 35,
+  basementDoor: 36,
+  basementDoorOpen: 37,
+  lightSwitch: 38,
+  stairsUpLeft: 39,
+  stairsUpRight: 40,
+  junkDrawer: 41,
 } as const;
 
 export type HouseFrame = keyof typeof HOUSE;

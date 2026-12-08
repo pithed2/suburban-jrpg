@@ -96,6 +96,13 @@ export interface HotspotDefinition {
   solid?: boolean;
   /** Only active while this passes. */
   when?: Condition;
+  /**
+   * A locked door. While `when` passes the tile is solid and walking into it
+   * (or Space next to it) runs the hotspot's event. Once `when` fails the door
+   * is open and Dad walks through. The scene draws the door itself
+   * (`kit.isDoorLocked(id)`). Put `solid: true` on it too.
+   */
+  door?: boolean;
   /** Draw a chest here. Opened when its id is in openedChestIds or `flag` is set. */
   chest?: { id: string; frame: number; tint?: string; flag?: string; loot?: LootEntry[] };
 }

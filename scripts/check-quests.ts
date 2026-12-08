@@ -6,7 +6,7 @@
  */
 import { areas } from "../src/game/areaData";
 import { enemies, items } from "../src/game/content";
-import type { Condition } from "../src/game/engine/conditions";
+import { matches, type Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
 import { quests, repairQuestProgress } from "../src/game/quests";
 import { CodeMatcher, gestureToken, KEYBOARD_CODE, TOUCH_CODE, type CodeToken } from "../src/game/devCode";
@@ -65,6 +65,11 @@ const snap = (questNumber: number) => snapshots.set(questNumber, structuredClone
 
 const said = (text: string) => host.lines.some((line) => line.text.includes(text));
 const step = () => state.quest.activeStepId;
+/** The bathroom door hotspot's lock condition, as the field reads it. */
+const bathroomLocked = () => {
+  const door = areas.find((area) => area.id === "bathroom")?.hotspots?.find((spot) => spot.id === "door:bathroom");
+  return Boolean(door?.door && matches(state, door.when));
+};
 
 async function main(): Promise<void> {
   console.log("Data references");
@@ -97,6 +102,9 @@ async function main(): Promise<void> {
 
   await at("house", "dryer");
   check("dryer inspect sets step defeat-heating-coil", step() === "defeat-heating-coil" && state.flags.inspectedDryer);
+
+  await at("bathroom", "door:bathroom");
+  check("quest 1: bathroom door is locked, no quest change", bathroomLocked() && said("future Dad") && step() === "defeat-heating-coil" && !state.flags.bathroomLockSeen);
 
   await at("basement", "coil");
   check("coil without wrench sends Dad home", host.gotos[0] === "NeighborhoodScene:basement" && step() === "find-wrench");
@@ -161,6 +169,19 @@ async function main(): Promise<void> {
   await at("house", "wife");
   check("wife asks about the toilet", said("looked at the toilet"));
 
+  await at("house", "junk-drawer");
+  check("junk drawer before the lock: flavor only", said("Nothing I need") && !state.player.inventory.includes("bathroom-key"));
+  await at("bathroom", "door:bathroom");
+  check("bathroom door locked: step find-bathroom-key", bathroomLocked() && state.flags.bathroomLockSeen && step() === "find-bathroom-key" && said("junk drawer"));
+  await at("bathroom", "door:bathroom");
+  check("locked door second time is short", said("Still locked") && !said("dead moth"));
+  await at("house", "junk-drawer");
+  check("junk drawer gives the bathroom key", state.player.inventory.includes("bathroom-key") && said("YOU FOUND BATHROOM KEY!"));
+  await at("bathroom", "door:bathroom");
+  check("key unlocks the door, key is used up, step back to the store", !bathroomLocked() && state.flags.bathroomUnlocked && !state.player.inventory.includes("bathroom-key") && step() === "visit-home-depot" && state.quest.completedStepIds.includes("find-bathroom-key"));
+  await at("house", "junk-drawer");
+  check("junk drawer after the key", said("will not give up anything else"));
+
   await at("bathroom", "toilet");
   check("toilet inspect without plunger", state.flags.toiletInspected && step() === "defeat-clogged-toilet" && said("bare hands"));
   check("no toilet battle without plunger", host.battles.length === 0);
@@ -176,6 +197,7 @@ async function main(): Promise<void> {
 
   await at("homedepot", "enter");
   check("store visit does not move step past defeat-clogged-toilet", step() === "defeat-clogged-toilet" && state.flags.visitedHomeDepot);
+  check("store visit still ticks visit-home-depot", state.quest.completedStepIds.includes("visit-home-depot"));
 
   await at("homedepot", "buy:plunger-of-the-gods");
   check("buying plunger sets ownsPlunger", state.flags.ownsPlunger === true);
@@ -255,6 +277,7 @@ async function main(): Promise<void> {
     state.quest = { questId: "fix-bathroom", activeStepId: "return-to-wife-bathroom", completedStepIds: ["mop-up", "return-to-wife-bathroom"] };
     await at("house", "backdoor");
     check("back door opens once quest 2 is done", host.gotos[0] === "BackyardScene:house");
+    check("old save past quest 2: bathroom door is open", !bathroomLocked());
     await at("house", "wife");
     check("wife starts quest 3 on an old save", state.quest.questId === "reclaim-lawn" && step() === "inspect-lawn");
     state.flags.ownsSpade = true;
@@ -314,6 +337,11 @@ async function main(): Promise<void> {
   check("store sets step find-plunger", step() === "find-plunger");
   await at("homedepot", "buy:plumbing-snake");
   check("snake also counts as a plunger (original behavior)", state.flags.ownsPlunger && step() === "inspect-toilet");
+  await at("bathroom", "door:bathroom");
+  check("plunger first, then the locked door: step find-bathroom-key", step() === "find-bathroom-key" && bathroomLocked());
+  await at("house", "junk-drawer");
+  await at("bathroom", "door:bathroom");
+  check("unlocking with the plunger in hand goes to inspect-toilet", !bathroomLocked() && step() === "inspect-toilet" && state.quest.completedStepIds.includes("find-plunger"));
 
   checkDevJump();
   checkDevCode();

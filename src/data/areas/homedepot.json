@@ -45,6 +45,22 @@
         ]
       },
       {
+        "when": {
+          "quest": "fix-bathroom",
+          "not": {
+            "stepsDone": [
+              "visit-home-depot"
+            ]
+          }
+        },
+        "continue": true,
+        "do": [
+          {
+            "complete": "visit-home-depot"
+          }
+        ]
+      },
+      {
         "do": [
           {
             "if": {
@@ -150,6 +166,21 @@
               },
               {
                 "step": "inspect-toilet"
+              }
+            ]
+          },
+          {
+            "if": {
+              "quest": "fix-bathroom",
+              "not": {
+                "stepsDone": [
+                  "find-plunger"
+                ]
+              }
+            },
+            "then": [
+              {
+                "complete": "find-plunger"
               }
             ]
           }

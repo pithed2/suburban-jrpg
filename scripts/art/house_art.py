@@ -628,6 +628,111 @@ KKKKKKKKKKKKKKKK
 """
 
 
+# ── Hallway doors (2026-12) ───────────────────────────────────────────────
+# Basement: a white interior door with a red "down" plaque, so it reads as
+# "stairs down" and never as one of the brown outside doors. It swings open
+# when Dad walks into it.
+BASEMENT_DOOR = """
+BttttttttttttttB
+BtKKKKKKKKKKKKtB
+BtKwwwwwwwwweKtB
+BtKwrrrrrrrreKtB
+BtKwrwwwwwwreKtB
+BtKwrrwwwwrreKtB
+BtKwrrrwwrrreKtB
+BtKwrrrrrrrreKtB
+BtKwwwwwwwwyeKtB
+BtKwddddddddeKtB
+BtKwdwwwwwwdeKtB
+BtKwdwwwwwwdeKtB
+BtKwddddddddeKtB
+BtKwwwwwwwwweKtB
+BtKeeeeeeeeeeKtB
+bbbbbbbbbbbbbbbb
+"""
+
+BASEMENT_DOOR_OPEN = """
+BttttttttttttttB
+BtKKKKKKKKKKKKtB
+BtwKKKKKKKKKKKtB
+BtweKKKKKKKKKKtB
+BtweDDDDDDDDDKtB
+BtweKKKKKKKKKKtB
+BtwebbbbbbbbbKtB
+BtwebbbbbbbbbKtB
+BtyeKKKKKKKKKKtB
+BtweBBBBBBBBBKtB
+BtweBBBBBBBBBKtB
+BtweKKKKKKKKKKtB
+BtwetttttttttKtB
+BtwetttttttttKtB
+BtweBBBBBBBBBKtB
+bbbbbbbbbbbbbbbb
+"""
+
+LIGHT_SWITCH = """
+................
+................
+................
+................
+......KKKK......
+......KwwK......
+......KwKK......
+......KwwK......
+......KwwK......
+......KKKK......
+"""
+
+# Kitchen counter with the junk drawer hanging open.
+JUNK_DRAWER = """
+KKKKKKKKKKKKKKKK
+KeeeeeeeeeeeeeeK
+KewwwwwwwwwwwweK
+KewwwwwwwwwwwweK
+KewwwwwwwwwwwweK
+KeeeeeeeeeeeeeeK
+KKKKKKKKKKKKKKKK
+KBBBBBBBBBBBBBBK
+KKKKKKKKKKKKKKKK
+KttttttttttttttK
+KtyKrRKuUKwyKgtK
+KtKoKKyKrKKuGKtK
+KttttttttttttttK
+KBBBBBByBBBBBBBK
+KBBBBBBBBBBBBBBK
+KKKKKKKKKKKKKKKK
+"""
+
+
+def stairs_up() -> list[Image.Image]:
+    """Two tiles of carpeted stairs going up into the dark, rails on both sides."""
+    img = Image.new("RGBA", (32, 16), PALETTE["K"] + (255,))
+    # (tread wood, tread runner, riser wood, riser runner), far step first
+    steps = [
+        ("D", "p", "K", "K"),
+        ("b", "p", "K", "K"),
+        ("b", "r", "D", "p"),
+        ("B", "r", "b", "p"),
+        ("B", "R", "b", "r"),
+        ("t", "R", "B", "r"),
+        ("t", "R", "B", "r"),
+    ]
+    rows = ["K" * 32, "KD" + "D" * 28 + "DK"]
+    for tread, run_t, riser, run_r in steps:
+        rows.append("Kb" + tread * 4 + run_t * 20 + tread * 4 + "bK")
+        rows.append("Kb" + riser * 4 + run_r * 20 + riser * 4 + "bK")
+    out = []
+    for y, row in enumerate(rows):
+        row = list(row)
+        # banister posts: lighter caps every other step, near steps brightest
+        if y >= 2 and y % 2 == 0:
+            cap = "t" if y >= 10 else "B"
+            row[1] = row[30] = cap
+        out.append("".join(row))
+    img = grid("\n".join(out))
+    return [img.crop((0, 0, 16, 16)), img.crop((16, 0, 32, 16))]
+
+
 def split(img: Image.Image) -> list[Image.Image]:
     return [img.crop((x, 0, x + 16, 16)) for x in range(0, img.width, 16)]
 
@@ -680,6 +785,11 @@ def build() -> Image.Image:
         over(clear, fix(SHOES)),                                    # 33
         over(clear, fix(BENCH)),                                    # 34
         g(UTILITY_DOOR),                                            # 35
+        g(BASEMENT_DOOR),                                           # 36
+        g(BASEMENT_DOOR_OPEN),                                      # 37
+        over(face, fix(LIGHT_SWITCH)),                              # 38
+        *stairs_up(),                                               # 39-40
+        g(JUNK_DRAWER),                                             # 41
     ]
     sheet = Image.new("RGBA", (16 * len(frames), 16), (0, 0, 0, 0))
     for i, frame in enumerate(frames):

@@ -19,6 +19,8 @@
     "done": {
       "flags": {
         "visitedHomeDepot": true,
+        "bathroomLockSeen": true,
+        "bathroomUnlocked": true,
         "toiletInspected": true,
         "toiletPaperFound": true,
         "rubberDuckFound": true,
@@ -42,6 +44,10 @@
     {
       "id": "find-plunger",
       "label": "Buy a plunger"
+    },
+    {
+      "id": "find-bathroom-key",
+      "label": "Get into the bathroom"
     },
     {
       "id": "inspect-toilet",

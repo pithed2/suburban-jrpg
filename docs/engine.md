@@ -61,6 +61,21 @@ Special event keys: `enter` (Dad enters the area), `default` (Space with no hots
 - `chest` draws a chest. The chest shows open when its id is in `openedChestIds` or its `flag` is true.
 - The first hotspot in the list that matches wins. Put small hotspots before large ones.
 
+### Locked doors
+
+```json
+{ "id": "door:bathroom", "col": 11, "row": 2, "adjacent": true, "solid": true, "door": true,
+  "when": { "notFlags": ["bathroomUnlocked"], "not": { "questsDone": ["fix-bathroom"] } } }
+```
+
+- While `when` passes the door is locked: the tile is solid, and walking into it or Space next to it runs the event with the hotspot id.
+- When `when` fails the door is open and Dad walks through. The unlock event sets the flag (and usually `take`s the key item).
+- The scene draws the door. It calls `kit.isDoorLocked(id)` in `onRefresh` and `kit.bump(col, row)` from the mover's bump callback.
+- Write `when` so that old saves past the quest see the door open (for example `questsDone`).
+- The map check treats a door as open. The quest walkthrough must check that it unlocks.
+
+First use: the bathroom privacy lock in quest 2. The key is in the kitchen junk drawer (house hotspot `junk-drawer`), and only after Dad has seen the lock.
+
 ### Loot chests
 
 A chest with a `loot` table needs no event. The field opens it and rolls the table one time.

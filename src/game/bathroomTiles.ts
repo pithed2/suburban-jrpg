@@ -19,4 +19,6 @@ export const BATH = {
   oldTubRight: 16,
   wallPipe: 17,
   hamper: 18,
+  door: 19,
+  doorOpen: 20,
 } as const;

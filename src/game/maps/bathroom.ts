@@ -8,11 +8,16 @@ export const W = 1; // wall
 export const F = 2; // floor
 export const X = 3; // exit (to house)
 
+/** The bathroom door (hotspot "door:bathroom" in src/data/areas/bathroom.json). */
+export const DOOR = { col: 11, row: 2 };
+/** Upstairs landing between the stairs and the door: drawn as house hallway. */
+export const isLanding = (col: number, row: number): boolean => row === 1 && (col === 11 || col === 12);
+
 /* prettier-ignore */
 const BASE_MAP: number[][] = [
   [W,W,W,W,W,W,W,W,W,W,W,X,X,W,W,W,W,W,W,W,W,W,W,W], //  0  exit 11-12
-  [W,W,W,W,W,W,W,W,W,W,W,F,F,W,W,W,W,W,W,W,W,W,W,W], //  1  entry corridor
-  [W,W,W,W,W,W,W,W,W,W,W,F,F,W,W,W,W,W,W,W,W,W,W,W], //  2
+  [W,W,W,W,W,W,W,W,W,W,W,F,F,W,W,W,W,W,W,W,W,W,W,W], //  1  upstairs landing
+  [W,W,W,W,W,W,W,W,W,W,W,F,W,W,W,W,W,W,W,W,W,W,W,W], //  2  bathroom door at col 11 (DOOR)
   [W,W,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,W,W], //  3  wide junction
   [W,W,F,F,F,F,W,W,W,F,F,F,F,F,W,W,W,F,F,F,F,W,W,W], //  4  linen closet | vanity | shower
   [W,W,F,F,F,F,W,W,W,F,F,F,F,F,W,W,W,F,F,F,F,W,W,W], //  5
