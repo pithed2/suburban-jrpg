@@ -356,6 +356,20 @@
     "special": "Weakens The Tank"
   },
   {
+    "id": "old-garden-hose",
+    "name": "Old Garden Hose",
+    "kind": "key",
+    "description": "Twenty feet of green hose from the last owner's reel. Cracked in only two places. With Dad's ten feet and a coupler, it reaches the floor drain.",
+    "special": "Drains The Tank (with the coupler)"
+  },
+  {
+    "id": "hose-coupler",
+    "name": "Hose Coupler",
+    "kind": "key",
+    "description": "Brass. Female to female. Joins two hoses. Dad made the joke. Nobody was there to hear it.",
+    "special": "Drains The Tank (with the old hose)"
+  },
+  {
     "id": "extension-ladder",
     "name": "Extension Ladder",
     "kind": "key",

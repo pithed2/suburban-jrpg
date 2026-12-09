@@ -2,7 +2,7 @@
  * Quest 5 sim. Two tables, same method as npm run hydra:
  *   1. Regular fights per zone of the Mechanical Room (and the Archive), with
  *      the gear a player has there, at full HP: win rate, HP lost, fights per level.
- *   2. The real boss run: walk the shortest path from the basement door to
+ *   2. The real boss runs (manual and/or drained): walk the shortest path from the basement door to
  *      the Tank with real random encounters and drops, then fight the Tank
  *      with what is left. (The basement walk before the door is left out: its
  *      LV1-5 monsters cannot hurt a LV12 Dad.)
@@ -181,7 +181,7 @@ for (const zone of ZONES) {
 
 // ── 2. The boss runs ────────────────────────────────────────────────────────
 function bossTable(title: string, enemyId: string, walk: (s: GameState) => boolean,
-  scenarios: Array<{ label: string; gear: Gear; extra: string[]; dave?: boolean }>): void {
+  scenarios: Array<{ label: string; gear: Gear; extra: string[]; flags?: Record<string, boolean>; dave?: boolean }>): void {
   const boss = getEnemy(enemyId);
   console.log(`\n${title} (${RUNS} runs per cell).`);
   console.log(`${"".padEnd(44)}${LEVELS.map((l) => `LV${l}`.padStart(6)).join("")}   at the door, LV14`);
@@ -191,7 +191,7 @@ function bossTable(title: string, enemyId: string, walk: (s: GameState) => boole
     for (const level of LEVELS) {
       let wins = 0; let reached = 0; let hp = 0; let dp = 0;
       for (let i = 0; i < RUNS; i++) {
-        const state = dad(level, s.gear, s.extra, { droneReturned: true });
+        const state = dad(level, s.gear, s.extra, { droneReturned: true, ...s.flags });
         if (!walk(state)) continue;
         reached += 1; hp += state.player.hp; dp += state.player.dadPoints;
         if (fight(boss, state, true, s.dave)) wins += 1;
@@ -204,15 +204,18 @@ function bossTable(title: string, enemyId: string, walk: (s: GameState) => boole
 }
 
 const BRATS = Array(3).fill("grilled-bratwurst");
+const DRAINED = { tankDrained: true };
 bossTable("The Tank after the walk from the basement door", "the-tank", walkToTank, [
-  { label: "manual, wrench, glasses", gear: WRENCH, extra: ["owners-manual"] },
-  { label: "manual, wrench, glasses, Call Dave", gear: WRENCH, extra: ["owners-manual"], dave: true },
-  { label: "manual, wrench, glasses, 3 bratwurst", gear: WRENCH, extra: ["owners-manual", ...BRATS] },
-  { label: "manual, blower, hoodie (no shopping)", gear: BLOWER, extra: ["owners-manual"] },
-  { label: "NO manual, wrench, glasses", gear: WRENCH, extra: [] },
-  { label: "NO manual, wrench, glasses, 3 bratwurst", gear: WRENCH, extra: [...BRATS] },
+  { label: "manual + drained, wrench, glasses", gear: WRENCH, extra: ["owners-manual"], flags: DRAINED },
+  { label: "manual + drained, wrench, glasses, Call Dave", gear: WRENCH, extra: ["owners-manual"], flags: DRAINED, dave: true },
+  { label: "manual + drained, 3 bratwurst", gear: WRENCH, extra: ["owners-manual", ...BRATS], flags: DRAINED },
+  { label: "manual only, wrench, glasses", gear: WRENCH, extra: ["owners-manual"] },
+  { label: "drained only, wrench, glasses", gear: WRENCH, extra: [], flags: DRAINED },
+  { label: "manual + drained, blower, hoodie", gear: BLOWER, extra: ["owners-manual"], flags: DRAINED },
+  { label: "neither, wrench, glasses", gear: WRENCH, extra: [] },
+  { label: "neither, wrench, glasses, 3 bratwurst", gear: WRENCH, extra: [...BRATS] },
 ]);
-bossTable("The Box of Cords (optional), from full HP/DP", "box-of-cords", () => true, [
+bossTable("Corroded Drain Valve (drain side quest), from full HP/DP", "corroded-drain-valve", () => true, [
   { label: "blower, hoodie", gear: BLOWER, extra: [] },
-  { label: "wrench, hoodie", gear: { weapon: "pipe-wrench", armor: "good-hoodie" }, extra: [] },
+  { label: "wrench, glasses", gear: WRENCH, extra: [] },
 ]);

@@ -221,7 +221,7 @@ An enemy can build up to a big attack. The counter goes up by one each enemy tur
 ```
 
 - A phase can set `pressureEvery` to make the attack come sooner. The counter keeps its value.
-- A modifier with `"noPressure": true` turns the counter off. The Tank (quest 5) uses this for the Owner's Manual.
+- A modifier with `"noPressure": true` turns the counter off. The Tank (quest 5) uses this for the Owner's Manual. A second modifier (`tankDrained`) softens it; modifiers stack.
 
 ## Dad Skills with a condition
 
@@ -277,7 +277,7 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 ## Checks and tuning
 
 - `npm run check`: validates every id in the data (also loot tables, drops and textures), checks the maps, then plays quests 1 to 5 headless through the real scripts. Run it after each content change.
-- `npm run tank`: quest 5 per-zone fights, the real boss run from the basement door to the Tank (shortest path through the maze), and the Box of Cords.
+- `npm run tank`: quest 5 per-zone fights, the real boss run from the basement door to the Tank (shortest path through the maze) with and without each soft gate, and the Corroded Drain Valve.
 - `npm run hydra`: quest 4 per-zone fights (yard, Dave's garage, each roof level) and the real boss run from the roof ladder to the Downspout. `npm run mole` is the same for quest 3.
 - `npm run balance`: simulates fights per area and level. It prints win rates, HP lost, and the number of random fights to the next level. It uses `balance.json` → `areas` for the target levels and gear. Add an entry for each new area.
 

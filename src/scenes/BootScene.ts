@@ -83,13 +83,12 @@ export class BootScene extends Phaser.Scene {
     const Q5 = "/assets-active/enemies/placeholder";
     this.load.image("rust-flake", `${V14}/rust_flake.png`); // Andy, 2026-12-09
     this.load.image("pilot-light-imp", `${Q5}/pilot_light_imp.png`);
-    this.load.image("cold-shower-specter", `${Q5}/cold_shower_specter.png`);
-    this.load.image("pressure-valve-wraith", `${Q5}/pressure_valve_wraith.png`);
+    this.load.image("flue-backdraft", `${Q5}/flue_backdraft.png`);
+    this.load.image("rotten-egg-wisp", `${Q5}/rotten_egg_wisp.png`);
     this.load.image("anode-rod-wyrm", `${Q5}/anode_rod_wyrm.png`);
     this.load.image("warm-spot", `${Q5}/warm_spot.png`);
     this.load.image("sediment-golem", `${Q5}/sediment_golem.png`);
-    this.load.image("box-of-cords", `${Q5}/box_of_cords.png`);
-    this.load.image("box-of-cords-world", `${Q5}/box_of_cords_world.png`);
+    this.load.image("corroded-drain-valve", `${Q5}/corroded_drain_valve.png`);
     this.load.image("the-tank", `${Q5}/the_tank.png`);
     this.load.image("the-tank-hot", `${Q5}/the_tank_hot.png`);
     this.load.image("the-tank-world", `${Q5}/the_tank_world.png`);

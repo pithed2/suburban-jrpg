@@ -258,13 +258,6 @@
       "The Hydra tries to look less like leaves. It does not work.",
       "Every scoop takes a chunk out of nine years of procrastination."
     ],
-    "boxOfCords": [
-      "3-PRONG: Which one of us goes to the printer? COAX: None of us. Nobody knows.",
-      "The box rattles. A cell phone charger from 2004 falls out.",
-      "COAX: I connect to a VCR. Do you have a VCR? We could be so happy.",
-      "2-PRONG: We are not tangled. We are organized differently.",
-      "Dad finds the end of one cord. It goes back into the box."
-    ],
     "theTank": [
       "The Tank gurgles. Something inside it is eleven years old.",
       "The pilot light flickers. The Tank does not blink. It has a gauge for an eye.",
@@ -279,6 +272,13 @@
       "THE TANK: Who taught you about the T&P valve? Who TOLD you?",
       "Dad keeps one finger on page 14. The Tank keeps one eye on the finger.",
       "The relief valve stays quiet. The Tank sulks."
+    ],
+    "drainValve": [
+      "The valve creaks a quarter of a degree. That's progress.",
+      "Dad checks the video on his phone. The guy's valve just turned. Dad's valve has never turned.",
+      "Rusty water drips into Dad's shoe. The left one. Always the left one.",
+      "DAD: Lefty loosey. Lefty LOOSEY.",
+      "The Brain asks if we should call someone. Dad says no. Out loud. To the valve."
     ]
   },
   "dadBrain": {

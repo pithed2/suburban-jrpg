@@ -298,6 +298,25 @@ pipe_floor = mech_floor.copy()
 rect(pipe_floor, 0, 6, 15, 9, "o")
 hline(pipe_floor, 6, "O"); hline(pipe_floor, 9, "b")
 
+hose_reel = over(plywood, """
+................
+...KKKKKKKKKK...
+..KddddddddddK..
+..KdGGGGGGGGdK..
+..KdGgGGGGgGdK..
+..KdGGgggGGGdK..
+..KdGGgKgGGGdK..
+..KdGGgggGGGdK..
+..KdGgGGGGgGdK..
+..KdGGGGGGGGdK..
+..KddddddddddK..
+...KKKKKKKKKKGG.
+....dd....dd..G.
+....dd....dd..GG
+...dddd..dddd...
+................
+""")
+
 FRAMES = [
     mech_floor,        # 0
     mech_floor_stain,  # 1
@@ -324,6 +343,7 @@ FRAMES = [
     ladder_up,         # 22
     xmas_box,          # 23
     pipe_floor,        # 24
+    hose_reel,         # 25
 ]
 
 # ── PLACEHOLDER enemy cards ─────────────────────────────────────────────────
@@ -367,18 +387,16 @@ def card(size: int, words: list[str], seed: int) -> Image.Image:
 
 
 CARDS = [
-    ("rust_flake", 48, ["RUST", "FLAKE"]),
     ("pilot_light_imp", 48, ["PILOT", "LIGHT", "IMP"]),
-    ("cold_shower_specter", 48, ["COLD", "SHOWER", "SPECTR"]),
-    ("pressure_valve_wraith", 48, ["VALVE", "WRAITH"]),
+    ("flue_backdraft", 48, ["FLUE", "BACK", "DRAFT"]),
+    ("rotten_egg_wisp", 48, ["ROTTEN", "EGG", "WISP"]),
     ("anode_rod_wyrm", 48, ["ANODE", "WYRM"]),
     ("warm_spot", 48, ["WARM", "SPOT"]),
     ("sediment_golem", 64, ["SEDIMENT", "GOLEM"]),
-    ("box_of_cords", 64, ["BOX OF", "CORDS"]),
+    ("corroded_drain_valve", 64, ["DRAIN", "VALVE"]),
     ("the_tank", 96, ["THE TANK"]),
     ("the_tank_hot", 96, ["THE TANK", "BOILING"]),
     ("the_tank_world", 32, ["TANK"]),
-    ("box_of_cords_world", 32, ["CORD"]),
 ]
 
 

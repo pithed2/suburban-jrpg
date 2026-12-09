@@ -63,7 +63,7 @@
         ]
       },
       {
-        "enemyId": "cold-shower-specter",
+        "enemyId": "flue-backdraft",
         "weight": 2,
         "regions": [
           [
@@ -117,7 +117,7 @@
         ]
       },
       {
-        "enemyId": "pressure-valve-wraith",
+        "enemyId": "rotten-egg-wisp",
         "weight": 1,
         "regions": [
           [
@@ -129,7 +129,7 @@
         ]
       },
       {
-        "enemyId": "pressure-valve-wraith",
+        "enemyId": "rotten-egg-wisp",
         "weight": 3,
         "regions": [
           [
@@ -185,6 +185,13 @@
     ]
   },
   "hotspots": [
+    {
+      "id": "drain-valve",
+      "col": 34,
+      "row": 28,
+      "adjacent": true,
+      "solid": true
+    },
     {
       "id": "tank",
       "col": 34,
@@ -551,6 +558,186 @@
         ]
       }
     ],
+    "drain-valve": [
+      {
+        "when": {
+          "flags": [
+            "tankDrained"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The drain valve. Closed. Dad closed it. Righty tighty."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "notItems": [
+            "headlamp"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad feels something round and metal down low. It is cold. It is wet. He lets go of it."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "notItems": [
+            "old-garden-hose",
+            "hose-coupler"
+          ]
+        },
+        "do": [
+          {
+            "if": {
+              "notFlags": [
+                "drainAsked"
+              ]
+            },
+            "then": [
+              {
+                "set": {
+                  "drainAsked": true
+                }
+              }
+            ]
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The drain valve at the bottom of the Tank. The guy in the video drained his first. All the sediment came out."
+              ],
+              [
+                "NARRATOR",
+                "Dad holds up his hose. Ten feet. The floor drain is across the basement. Thirty feet, minimum."
+              ],
+              [
+                "DAD'S BRAIN",
+                "We need more hose. And a coupler. The old owner kept everything. And the basement has... stuff."
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "notItems": [
+            "old-garden-hose"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "drainAsked": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Ten feet of hose and a coupler. Still not thirty feet."
+              ],
+              [
+                "DAD'S BRAIN",
+                "More hose. The Archive, maybe. The old owner never threw out a hose in his life."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "notItems": [
+            "hose-coupler"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "drainAsked": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Two hoses. They do not connect. Dad holds the ends together. Water would go everywhere."
+              ],
+              [
+                "DAD'S BRAIN",
+                "A coupler. Brass. Somewhere in the basement there's a coffee can of brass things."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad couples the hoses. Thirty feet. He walks the end to the floor drain, out the door, across the basement."
+              ],
+              [
+                "NARRATOR",
+                "He comes back. He grabs the drain valve. He has watched the video twice."
+              ],
+              [
+                "DAD",
+                "Lefty loosey."
+              ]
+            ]
+          },
+          {
+            "battle": "corroded-drain-valve",
+            "victory": [
+              {
+                "set": {
+                  "tankDrained": true
+                }
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The valve turns. Brown water rushes down thirty feet of hose. Then gravel. Then more gravel."
+                  ],
+                  [
+                    "NARRATOR",
+                    "An hour later it runs clear. The Tank sounds lighter. Hollow. Nervous."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "Eleven years of sediment, gone. We are a plumber now. Do not tell anyone we are not a plumber."
+                  ]
+                ]
+              },
+              {
+                "save": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "tank": [
       {
         "when": {
@@ -649,6 +836,28 @@
                     ]
                   }
                 ]
+              },
+              {
+                "if": {
+                  "notFlags": [
+                    "tankDrained"
+                  ]
+                },
+                "then": [
+                  {
+                    "set": {
+                      "drainAsked": true
+                    }
+                  },
+                  {
+                    "say": [
+                      [
+                        "DAD'S BRAIN",
+                        "Also: the video said drain it first. All that sediment makes it tougher. Drain valve, at the bottom."
+                      ]
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -664,6 +873,23 @@
                   [
                     "NARRATOR",
                     "Dad opens the Owner's Manual. He has never done this before. He is doing it now."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "flags": [
+                "tankDrained"
+              ]
+            },
+            "then": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The Tank sloshes. Hollow. It misses its sediment."
                   ]
                 ]
               }

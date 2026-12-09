@@ -174,14 +174,15 @@ Arrive at LV 10. The eaves get Dad to LV 11. The gutters get Dad to LV 12. The c
 
 **Countdown:** 8 DAYS UNTIL ARRIVAL. **Band:** LV 12 to 15. **Boss:** The Tank.
 
-> **Built (2026-12-09).** `quests/hot-water.json`, areas `basement` (revisit), `mechanical`, `archive`. Changes from this plan:
-> - The MECHANICAL door is in the basement's old furnace room. It was never locked: it was painted shut. It opens in quest 5 only.
-> - The Headlamp is in the basement camping bin (by the sump) and at Dome Hepot (90). It is the hard gate: without it Dad cannot find the Tank. Dark radius: 1 tile, 3 with the Headlamp.
-> - The Crawlspace Archive is down a hatch in the Mechanical Room's furnace room, not off the basement. The Box of Cords guards a chest with spare Reading Glasses (or 200 LP if Dad bought them).
-> - The Tank: HP 420, a real pressure counter (Relief Valve Blast every 5th turn, every 4th below 40% HP). The manual turns the counter off and softens the Tank (defense x0.6, Dad damage x1.2).
+> **Built (2026-12-09).** `quests/hot-water.json`, areas `basement` (revisit), `mechanical`, `archive`. Changes from this plan (Andy's water-heater roster, 2026-12-09: every enemy is a real water heater problem):
+> - Roster: Rust Flake (corrosion), Pilot Light Imp (pilot), Sediment Golem (sediment), Anode Rod Wyrm (corrosion, deep zone), Rotten Egg Wisp (gas line in), Flue Backdraft (exhaust out), Warm Spot (rare). Mini-boss: Corroded Drain Valve. Cold Shower Specter and Pressure Valve Wraith are cut (the T&P valve is the Tank's own attack).
+> - The MECHANICAL door is in the basement's old furnace room. It was painted shut. It opens in quest 5 only.
+> - The Headlamp (basement camping bin, or Dome Hepot 90) is the hard gate: without it Dad cannot find the Tank. Dark radius: 1 tile, 3 with the Headlamp.
+> - Two soft gates. The Owner's Manual (Crawlspace Archive, a hatch behind the furnace) turns off the Relief Valve Blast. Draining the Tank (10-foot hose + the Archive's old hose + a coupler from the basement, then the Corroded Drain Valve fight) makes it softer (defense x0.6, Dad damage x1.3).
+> - The Tank: HP 440, a real pressure counter (blast every 5th turn, every 4th below 40% HP).
 > - Call Dave: LV 13, needs the drone side quest, 10 DP, 58-70 damage.
-> - Level rows 14 to 25 got +9 max HP and +4 STR, same reason as the LV 13 change in quest 4.
-> - Boss run (`npm run tank`, manual + Pipe Wrench + glasses, from the basement door, no shop food): about 53% LV 13, 74% LV 14, 86% LV 15. Without the manual: about 1% / 5% / 16%. The level table is flat above 14, so the curve is not as steep as the 30/75/95 target.
+> - Level rows 14 to 25 got +9 max HP and +4 STR.
+> - Boss run (`npm run tank`, Pipe Wrench + glasses, from the basement door, no shop food): both fixes 62% LV 13, 77% LV 14, 89% LV 15. Manual only 48% LV 14, 70% LV 15. Drained only 35% LV 14, 55% LV 15. Neither 3% LV 14.
 
 ### Premise and hook
 

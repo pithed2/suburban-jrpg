@@ -111,6 +111,13 @@
       }
     },
     {
+      "id": "coffee-can",
+      "col": 21,
+      "row": 26,
+      "radius": 1.4,
+      "solid": true
+    },
+    {
       "id": "coil",
       "col": 32,
       "row": 19,
@@ -1049,6 +1056,20 @@
               [
                 "NARRATOR",
                 "Not today. Today is not a camping day."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "coffee-can": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Washers, nipples, a thing. Dad shakes it. It sounds expensive."
               ]
             ]
           }

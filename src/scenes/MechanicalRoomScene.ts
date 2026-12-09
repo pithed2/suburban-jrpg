@@ -111,7 +111,7 @@ export class MechanicalRoomScene extends Phaser.Scene {
   private placeProps(): void {
     this.tile(33, 1, MECH.furnace);
     this.tile(18, 8, MECH.gauge);
-    this.tile(32, 27, MECH.valve);
+    this.tile(TANK[0], TANK[1] + 1, MECH.valve); // the drain valve, below the Tank
     for (const [c, r] of [[7, 3], [25, 15], [10, 27], [30, 30], [19, 11]]) this.tile(c, r, MECH.puddle);
     // The Tank on the field: 32x32 sprite, feet on its tile, body above it.
     // PLACEHOLDER until Andy's the_tank_world.png lands (see BootScene).

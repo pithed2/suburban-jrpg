@@ -5,7 +5,7 @@
  * It does not draw anything. Battles resolve to the outcome the test picks.
  */
 import { areas } from "../src/game/areaData";
-import { BattleManager } from "../src/game/BattleManager";
+import { BattleManager, resolveEnemy } from "../src/game/BattleManager";
 import { enemies, getEnemy, items } from "../src/game/content";
 import { matches, type Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
@@ -79,7 +79,6 @@ const doorLocked = (areaId: string, id: string) => {
   return Boolean(door?.door && matches(state, door.when));
 };
 const mechDoorLocked = () => doorLocked("basement", "door:mechanical");
-const cordsBlocking = () => doorLocked("archive", "cords");
 
 async function main(): Promise<void> {
   console.log("Data references");
@@ -354,7 +353,7 @@ async function main(): Promise<void> {
 
   host.nextOutcome = "defeat";
   await at("mechanical", "tank");
-  check("first look at the Tank asks for the manual", state.flags.tankSeen && state.flags.manualAsked && said("always a manual"));
+  check("first look at the Tank asks for the manual and the drain", state.flags.tankSeen && state.flags.manualAsked && said("always a manual") && said("drain it first"));
   check("Tank defeat wakes Dad in the living room", host.battles[0] === "the-tank" && host.gotos[0] === "NeighborhoodScene:recliner" && !state.flags.tankDefeated);
   host.nextOutcome = "victory";
 
@@ -366,16 +365,27 @@ async function main(): Promise<void> {
   check("IMPORTANT box gives the Owner's Manual", state.flags.foundManual && state.player.inventory.includes("owners-manual"));
   await at("archive", "important-box");
   check("IMPORTANT box once", state.player.inventory.filter((id) => id === "owners-manual").length === 1 && said("Zip drive"));
-  check("Box of Cords blocks its corner", cordsBlocking());
-  await at("archive", "cords");
-  check("Box of Cords fight, then it is gone", host.battles[0] === "box-of-cords" && state.flags.cordsDefeated && !cordsBlocking());
-  await at("archive", "chest:cords");
-  check("cord chest gives the spare reading glasses", state.player.inventory.includes("reading-glasses") && state.openedChestIds.includes("archive:cords"));
-  await at("archive", "chest:cords");
-  check("cord chest second time is empty", said("twist tie"));
+  await at("mechanical", "drain-valve");
+  check("drain valve: 10 feet of hose is not enough, no battle", host.battles.length === 0 && said("Thirty feet") && state.flags.drainAsked);
+  await at("basement", "coffee-can");
+  check("coffee can gives the hose coupler once asked", state.player.inventory.includes("hose-coupler") && said("Female to female"));
+  await at("mechanical", "drain-valve");
+  check("coupler but no long hose: still no battle", host.battles.length === 0 && said("Archive"));
+  await at("archive", "hose-reel");
+  check("hose reel gives the old garden hose", state.player.inventory.includes("old-garden-hose") && state.flags.foundOldHose);
+  await at("archive", "hose-reel");
+  check("hose reel once", state.player.inventory.filter((id) => id === "old-garden-hose").length === 1 && said("empty hose reel"));
+  host.nextOutcome = "defeat";
+  await at("mechanical", "drain-valve");
+  check("drain valve defeat: not drained", host.battles[0] === "corroded-drain-valve" && !state.flags.tankDrained);
+  host.nextOutcome = "victory";
+  await at("mechanical", "drain-valve");
+  check("drain valve beaten: the Tank is drained", state.flags.tankDrained && said("runs clear"));
+  await at("mechanical", "drain-valve");
+  check("drained: no second valve fight", host.battles.length === 0 && said("Righty tighty"));
 
   await at("mechanical", "tank");
-  check("Tank fight opens the manual", host.battles[0] === "the-tank" && said("opens the Owner's Manual") && !said("always a manual"));
+  check("Tank fight opens the manual and sloshes hollow", host.battles[0] === "the-tank" && said("opens the Owner's Manual") && said("Hollow") && !said("always a manual"));
   check("Tank victory: step return-to-wife-water", state.flags.tankDefeated && step() === "return-to-wife-water");
   await at("mechanical", "tank");
   check("after the Tank: no second fight", host.battles.length === 0 && said("Hot water"));
@@ -432,6 +442,8 @@ async function main(): Promise<void> {
     check("door stays shut during quest 1", mechDoorLocked() && said("not going to start today"));
     await at("basement", "chest:camping-bin");
     check("camping bin gives nothing before quest 5", !state.player.inventory.includes("headlamp") && said("Not today"));
+    await at("basement", "coffee-can");
+    check("coffee can gives nothing before quest 5", !state.player.inventory.includes("hose-coupler"));
   }
 
   console.log("Back door before quest 3");
@@ -604,6 +616,10 @@ function checkTank(): void {
   m.player.inventory.push("owners-manual");
   const read = turns(m, 12);
   check("with the manual: no blast and no counter", read.out.every((msg) => !msg.includes(blast)) && read.battle.pressureGauge === undefined);
+  const drained = createInitialGameState();
+  drained.flags.tankDrained = true;
+  const softer = resolveEnemy(tank, drained);
+  check("drained: softer Tank, blast still on", softer.defenseScale < 1 && softer.heroDamageScale > 1 && softer.pressure !== undefined);
 
   // Boiling phase at 40%: the blast comes every 4 turns from then on.
   const b = createInitialGameState();

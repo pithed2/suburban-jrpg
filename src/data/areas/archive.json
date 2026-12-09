@@ -32,7 +32,7 @@
         "weight": 2
       },
       {
-        "enemyId": "cold-shower-specter",
+        "enemyId": "flue-backdraft",
         "weight": 2
       },
       {
@@ -47,29 +47,11 @@
   },
   "hotspots": [
     {
-      "id": "cords",
-      "col": 27,
-      "row": 18,
-      "adjacent": true,
-      "solid": true,
-      "door": true,
-      "when": {
-        "notFlags": [
-          "cordsDefeated"
-        ]
-      }
-    },
-    {
-      "id": "chest:cords",
+      "id": "hose-reel",
       "col": 28,
       "row": 18,
       "radius": 1.2,
-      "solid": true,
-      "chest": {
-        "id": "archive:cords",
-        "frame": 0,
-        "tint": "#ffd54f"
-      }
+      "solid": true
     },
     {
       "id": "important-box",
@@ -282,58 +264,11 @@
         ]
       }
     ],
-    "cords": [
-      {
-        "do": [
-          {
-            "say": [
-              [
-                "NARRATOR",
-                "A box blocks the corner. CORDS, it says. It is full of cords. All of them are moving."
-              ],
-              [
-                "NARRATOR",
-                "Three plugs rise out of the tangle like heads: a 3-prong, a 2-prong and a coax end."
-              ],
-              [
-                "DAD'S BRAIN",
-                "This is optional. Nobody needs to fight a box of cords. ...There's a chest behind it, though."
-              ]
-            ]
-          },
-          {
-            "battle": "box-of-cords",
-            "victory": [
-              {
-                "set": {
-                  "cordsDefeated": true
-                }
-              },
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Dad pulls the last cord free. The box slumps. The cords go still, in one tidy coil."
-                  ],
-                  [
-                    "DAD'S BRAIN",
-                    "We untangled it. We untangled a whole box. Write that down."
-                  ]
-                ]
-              },
-              {
-                "save": true
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "chest:cords": [
+    "hose-reel": [
       {
         "when": {
-          "opened": [
-            "archive:cords"
+          "items": [
+            "old-garden-hose"
           ]
         },
         "do": [
@@ -341,7 +276,7 @@
             "say": [
               [
                 "NARRATOR",
-                "Empty. A twist tie. That's it."
+                "An empty hose reel. It squeaks when Dad spins it. He spins it again."
               ]
             ]
           }
@@ -350,58 +285,28 @@
       {
         "do": [
           {
-            "open": "archive:cords"
+            "say": [
+              [
+                "NARRATOR",
+                "Tucked behind the boxes: a hose reel. Twenty feet of green hose, cracked in only two places."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND THE OLD GARDEN HOSE!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "Twenty plus our ten is thirty. That's the drain. We're doing math. We're doing plumbing math."
+              ]
+            ]
           },
           {
-            "if": {
-              "items": [
-                "reading-glasses"
-              ]
-            },
-            "then": [
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Under the cords: a pair of reading glasses, just like the ones on Dad's face. And a sealed bratwurst."
-                  ],
-                  [
-                    "SYSTEM",
-                    "DAD LOVE +200. YOU FOUND GRILLED BRATWURST!"
-                  ]
-                ]
-              },
-              {
-                "cash": 200
-              },
-              {
-                "give": "grilled-bratwurst"
-              }
-            ],
-            "else": [
-              {
-                "say": [
-                  [
-                    "NARRATOR",
-                    "Under the cords: a hard case. Inside, a pair of +2.50 readers. The last owner's spares."
-                  ],
-                  [
-                    "SYSTEM",
-                    "YOU FOUND READING GLASSES OF PRECISION! And a sealed bratwurst."
-                  ],
-                  [
-                    "DAD'S BRAIN",
-                    "Put them on. MENU > EQUIP. We can see the small print now."
-                  ]
-                ]
-              },
-              {
-                "give": "reading-glasses"
-              },
-              {
-                "give": "grilled-bratwurst"
-              }
-            ]
+            "give": "old-garden-hose"
+          },
+          {
+            "set": {
+              "foundOldHose": true
+            }
           },
           {
             "save": true

@@ -2038,9 +2038,9 @@
     }
   },
   {
-    "id": "cold-shower-specter",
-    "name": "Cold Shower Specter",
-    "battleTexture": "cold-shower-specter",
+    "id": "flue-backdraft",
+    "name": "Flue Backdraft",
+    "battleTexture": "flue-backdraft",
     "level": 13,
     "hp": 110,
     "attack": 42,
@@ -2048,51 +2048,47 @@
     "dodgeChance": 0.05,
     "xpReward": 66,
     "cashReward": 38,
-    "emotionalMeaning": "It feels like an unpaid bill",
+    "emotionalMeaning": "The exhaust is supposed to go UP the vent pipe",
     "attackPattern": [
       {
-        "message": "hits Dad with ice-cold water",
+        "message": "puffs soot in Dad's face",
         "damage": 31,
         "damageMin": 30,
         "damageMax": 32
       },
       {
-        "message": "stares at Dad with wet, tired eyes",
-        "damage": 30,
-        "damageMin": 29,
-        "damageMax": 31
-      },
-      {
-        "message": "runs for 45 seconds, then goes cold",
+        "message": "comes back down the vent pipe the wrong way",
         "damage": 32,
         "damageMin": 31,
         "damageMax": 33
+      },
+      {
+        "message": "blows warm, stale air at Dad",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
       }
     ],
     "actionResponses": {
       "fight": {
         "damage": 30,
-        "message": "Dad swings through the spray. He gasps. It is so cold.",
-        "effectLabel": "dispersed",
+        "message": "Dad swings through the soot cloud. Now Dad is sooty.",
+        "effectLabel": "scattered",
         "damageByWeapon": {
           "pipe-wrench": 34
         }
       },
       "dadSkill": {
         "damage": 24,
-        "message": "The specter shivers. So does Dad.",
-        "effectLabel": "dripped"
+        "message": "The backdraft puffs right back.",
+        "effectLabel": "puffed"
       }
     },
     "initiative": {
       "baseAmbushChance": 0.1,
       "levelAdvantageBonus": 0.03,
       "maxAmbushChance": 0.22,
-      "ambushMessage": "The air goes cold. Somewhere a shower head drips."
-    },
-    "inflicts": {
-      "status": "wobbly",
-      "chance": 0.15
+      "ambushMessage": "The vent pipe coughs. A cloud of soot comes down instead of up."
     }
   },
   {
@@ -2150,9 +2146,9 @@
     }
   },
   {
-    "id": "pressure-valve-wraith",
-    "name": "Pressure Valve Wraith",
-    "battleTexture": "pressure-valve-wraith",
+    "id": "rotten-egg-wisp",
+    "name": "Rotten Egg Wisp",
+    "battleTexture": "rotten-egg-wisp",
     "level": 14,
     "hp": 118,
     "attack": 46,
@@ -2160,22 +2156,22 @@
     "dodgeChance": 0.06,
     "xpReward": 74,
     "cashReward": 44,
-    "emotionalMeaning": "Hisses. Has been hissing since 2015",
+    "emotionalMeaning": "The smell they add to gas so you notice. Dad noticed",
     "attackPattern": [
       {
-        "message": "hisses straight into Dad's ear",
+        "message": "drifts up Dad's nose",
         "damage": 32,
         "damageMin": 31,
         "damageMax": 33
       },
       {
-        "message": "vents a scalding puff",
+        "message": "smells exactly like a hard-boiled egg left in a car",
         "damage": 33,
         "damageMin": 32,
         "damageMax": 34
       },
       {
-        "message": "rattles its lever menacingly",
+        "message": "lingers. It always lingers",
         "damage": 31,
         "damageMin": 30,
         "damageMax": 32
@@ -2184,23 +2180,27 @@
     "actionResponses": {
       "fight": {
         "damage": 30,
-        "message": "Dad cranks the wraith's lever shut. It hisses harder.",
-        "effectLabel": "throttled",
+        "message": "Dad waves his arms at the smell. It moves. It comes back.",
+        "effectLabel": "wafted",
         "damageByWeapon": {
           "pipe-wrench": 34
         }
       },
       "dadSkill": {
         "damage": 24,
-        "message": "The wraith hisses over Dad's skill.",
-        "effectLabel": "hissed"
+        "message": "Dad holds his breath and tries anyway.",
+        "effectLabel": "held breath"
       }
     },
     "initiative": {
       "baseAmbushChance": 0.1,
       "levelAdvantageBonus": 0.03,
       "maxAmbushChance": 0.22,
-      "ambushMessage": "Something hisses in the dark. Then it hisses closer."
+      "ambushMessage": "Dad sniffs. Is that... eggs? Why does the basement smell like eggs?"
+    },
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.15
     }
   },
   {
@@ -2317,35 +2317,32 @@
     "fleeMessage": "The Warm Spot drifts under a duct and is gone. It is cold here now."
   },
   {
-    "id": "box-of-cords",
-    "name": "The Box of Cords",
-    "battleTexture": "box-of-cords",
+    "id": "corroded-drain-valve",
+    "name": "Corroded Drain Valve",
+    "battleTexture": "corroded-drain-valve",
     "level": 14,
-    "hp": 330,
+    "hp": 370,
     "attack": 46,
     "agility": 20,
     "dodgeChance": 0.04,
     "xpReward": 280,
     "cashReward": 160,
-    "emotionalMeaning": "Every cord for every device the last owner ever had. None of them match",
+    "emotionalMeaning": "Nobody has turned it since 2014. It has forgotten how",
     "attackPattern": [
       {
-        "actor": "The 3-Prong Head",
-        "message": "lashes out",
-        "damage": 35,
-        "damageMin": 34,
-        "damageMax": 37
-      },
-      {
-        "actor": "The Coax Head",
-        "message": "whips Dad with a coax cable",
+        "message": "refuses to turn. Dad's knuckles pay for it",
         "damage": 34,
         "damageMin": 33,
         "damageMax": 36
       },
       {
-        "actor": "The 2-Prong Head",
-        "message": "tangles around Dad's ankles",
+        "message": "spits a jet of rusty water",
+        "damage": 35,
+        "damageMin": 34,
+        "damageMax": 37
+      },
+      {
+        "message": "drips on Dad's sock. Just the one sock",
         "damage": 33,
         "damageMin": 32,
         "damageMax": 35
@@ -2354,49 +2351,47 @@
     "actionResponses": {
       "fight": {
         "damage": 28,
-        "message": "Dad yanks a cord out of the tangle. Three more fall into its place.",
-        "effectLabel": "untangled",
+        "message": "Dad leans on the valve handle with his whole body.",
+        "effectLabel": "cranked",
         "damageByWeapon": {
           "pipe-wrench": 32
         }
       },
       "dadSkill": {
         "damage": 24,
-        "message": "The cords knot tighter.",
-        "effectLabel": "knotted"
+        "message": "The valve does not care about Dad's feelings.",
+        "effectLabel": "stuck"
       }
     },
     "initiative": {
       "baseAmbushChance": 0.06,
       "levelAdvantageBonus": 0.03,
       "maxAmbushChance": 0.18,
-      "ambushMessage": "The box twitches. Every cord in it wakes up at once."
+      "ambushMessage": "Dad grabs the drain valve. The drain valve grabs back."
     },
     "boss": true,
     "music": "boss",
-    "banter": "boxOfCords",
+    "banter": "drainValve",
     "inflicts": {
       "status": "wobbly",
-      "chance": 0.2
+      "chance": 0.15
     },
     "phases": [
       {
         "atHpFraction": 0.4,
-        "message": "Dad pulls the extension cord. The whole knot comes loose with it.\nThe box sags.",
+        "message": "The handle gives a quarter turn. Brown water dribbles out.\nThe valve is losing.",
         "attackPattern": [
           {
-            "actor": "The 3-Prong Head",
-            "message": "sparks weakly",
-            "damage": 29,
-            "damageMin": 28,
-            "damageMax": 31
-          },
-          {
-            "actor": "The Coax Head",
-            "message": "flops",
+            "message": "dribbles",
             "damage": 28,
             "damageMin": 27,
             "damageMax": 30
+          },
+          {
+            "message": "squeaks in protest",
+            "damage": 29,
+            "damageMin": 28,
+            "damageMax": 31
           }
         ]
       }
@@ -2407,7 +2402,7 @@
     "name": "The Tank",
     "battleTexture": "the-tank",
     "level": 15,
-    "hp": 420,
+    "hp": 440,
     "attack": 52,
     "agility": 24,
     "dodgeChance": 0.04,
@@ -2487,11 +2482,19 @@
             "owners-manual"
           ]
         },
-        "startMessage": "Dad opens the Owner's Manual to page 14. He turns the T&P valve a quarter turn.\nThe Tank sighs like an old man sitting down.\nMANUAL: no Relief Valve Blast. The Tank is softer.",
+        "startMessage": "Dad opens the Owner's Manual to page 14. He turns the T&P valve a quarter turn.\nThe Tank sighs like an old man sitting down.\nMANUAL: no Relief Valve Blast.",
         "noPressure": true,
-        "defenseScale": 0.6,
-        "heroDamageScale": 1.2,
         "banter": "theTankManual"
+      },
+      {
+        "when": {
+          "flags": [
+            "tankDrained"
+          ]
+        },
+        "startMessage": "No sediment left. The Tank rings hollow when it moves.\nDRAINED: the Tank is softer and Dad hits harder.",
+        "defenseScale": 0.6,
+        "heroDamageScale": 1.3
       }
     ]
   }

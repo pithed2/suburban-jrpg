@@ -31,4 +31,5 @@ export const MECH = {
   ladderUp: 22,
   xmasBox: 23,
   pipeFloor: 24,
+  hoseReel: 25,
 } as const;

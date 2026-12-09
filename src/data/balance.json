@@ -328,7 +328,7 @@
         "armor": "reading-glasses"
       },
       "boss": "the-tank",
-      "note": "Dark maze. Maze LV12-13, the way to the Tank LV13-14, deep zone (Anode Rod Wyrms) LV14+. Run `npm run tank` for per-zone numbers and the real boss run. Target with the manual, Pipe Wrench and glasses after the walk: about 30% LV13, 75% LV14, 95% LV15."
+      "note": "Dark maze. Maze LV12-13, the way to the Tank LV13-14, deep zone (Anode Rod Wyrms) LV14+. Run `npm run tank` for per-zone numbers and the real boss run. Two soft gates: the Owner's Manual (no Relief Valve Blast) and draining the Tank (Corroded Drain Valve fight). Target with both, Pipe Wrench and glasses, after the walk: about 75% LV14; with one of them, fair around LV15."
     },
     "archive": {
       "quest": "hot-water",
@@ -340,8 +340,7 @@
         "weapon": "leaf-blower",
         "armor": "good-hoodie"
       },
-      "boss": "box-of-cords",
-      "note": "Side quest area. The Owner's Manual is in the box room. The Box of Cords is optional; it guards the spare Reading Glasses."
+      "note": "Side quest area. The Owner's Manual is in the box room. The old garden hose (drain side quest) is in the nook off the box room."
     }
   }
 }

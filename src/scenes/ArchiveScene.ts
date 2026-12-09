@@ -5,8 +5,8 @@
  * last owner's boxes. Every manual for every appliance the house ever had is
  * down here, in a box marked IMPORTANT. A bare bulb lights it, so no dark.
  *
- * The Box of Cords (optional mini-boss) is a door hotspot: it blocks its
- * corner until Dad beats it, and walking into it starts the fight.
+ * The old garden hose (drain side quest) is on a reel in the nook off the
+ * box room.
  *
  * Hotspots, encounters and quest beats live in src/data/areas/archive.json.
  */
@@ -18,7 +18,7 @@ import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
 import { MECH } from "../game/mechanicalTiles";
-import { BULB, CORDS, F, IMPORTANT_BOX, isDarkBox, MAP, SPAWN, W, X } from "../game/maps/archive";
+import { BULB, F, HOSE_REEL, IMPORTANT_BOX, isDarkBox, MAP, SPAWN, W, X } from "../game/maps/archive";
 import { addPixelText } from "../game/uiText";
 
 const TILE = 16;
@@ -28,8 +28,6 @@ const COLS = MAP[0].length;
 export class ArchiveScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
-  private cords!: Phaser.GameObjects.Image;
-  private box!: Phaser.GameObjects.Image;
 
   constructor() { super("ArchiveScene"); }
 
@@ -38,7 +36,6 @@ export class ArchiveScene extends Phaser.Scene {
       areaId: "archive",
       mover: () => this.mover,
       statsPanel: true,
-      onRefresh: () => this.syncProps(),
     });
 
     this.drawTiles();
@@ -59,7 +56,6 @@ export class ArchiveScene extends Phaser.Scene {
       delta,
       (c, r) => this.canWalkTo(c, r),
       (c, r) => this.onLand(c, r),
-      (c, r) => this.kit.bump(c, r),
     );
   }
 
@@ -89,14 +85,8 @@ export class ArchiveScene extends Phaser.Scene {
 
   private placeProps(): void {
     this.tile(BULB[0], BULB[1], MECH.bulb);
-    this.box = this.tile(IMPORTANT_BOX[0], IMPORTANT_BOX[1], MECH.importantBox);
-    // PLACEHOLDER until Andy's box_of_cords_world.png lands (see BootScene).
-    this.cords = this.add.image(CORDS[0] * TILE + TILE / 2, (CORDS[1] + 1) * TILE, "box-of-cords-world").setOrigin(0.5, 1);
-  }
-
-  private syncProps(): void {
-    this.cords?.setVisible(this.kit.isDoorLocked("cords"));
-    this.box?.setFrame(MECH.importantBox);
+    this.tile(IMPORTANT_BOX[0], IMPORTANT_BOX[1], MECH.importantBox);
+    this.tile(HOSE_REEL[0], HOSE_REEL[1], MECH.hoseReel);
   }
 
   private canWalkTo(col: number, row: number): boolean {

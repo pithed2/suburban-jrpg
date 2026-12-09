@@ -5,7 +5,7 @@
  *   Entry ladder top left (X, back up to the Mechanical Room).
  *   Four aisles that snake down, with two shortcuts.
  *   The box room bottom right: the "IMPORTANT" box (the Owner's Manual) and,
- *   in a nook off its east wall, the Box of Cords (optional mini-boss) in front of a chest.
+ *   in a nook off its east wall, the old garden hose on its reel (drain side quest).
  */
 import { growMap } from "../mapBuild";
 
@@ -16,9 +16,9 @@ export const X = 3; // ladder up to the Mechanical Room
 export const SPAWN = [2, 1] as const;
 
 export const IMPORTANT_BOX: [number, number] = [21, 19];
-export const CORDS: [number, number] = [27, 18];
-/** The chest the Box of Cords sits in front of. */
-export const CORD_CHEST: [number, number] = [28, 18];
+/** The nook off the box room: a tile of floor, then the hose reel. */
+const NOOK: [number, number] = [27, 18];
+export const HOSE_REEL: [number, number] = [28, 18];
 export const BULB: [number, number] = [4, 1];
 
 /** Second box frame (darker boxes) on these wall tiles, for variety. */
@@ -43,8 +43,7 @@ const carved = growMap([], 30, 22, W, F, ({ room, h, v }) => {
 });
 
 carved[0][2] = X;
-// The cords' nook: the cords on the first tile, their chest behind them.
-carved[CORDS[1]][CORDS[0]] = F;
-carved[CORD_CHEST[1]][CORD_CHEST[0]] = F;
+carved[NOOK[1]][NOOK[0]] = F;
+carved[HOSE_REEL[1]][HOSE_REEL[0]] = F;
 
 export const MAP: number[][] = carved;

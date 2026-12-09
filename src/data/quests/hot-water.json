@@ -28,17 +28,21 @@
         "manualAsked": true,
         "seenArchive": true,
         "foundManual": true,
-        "cordsDefeated": true,
+        "drainAsked": true,
+        "foundOldHose": true,
+        "foundCoupler": true,
+        "tankDrained": true,
         "tankDefeated": true,
         "hotWaterFixed": true
       },
       "openChests": [
-        "basement:camping-bin",
-        "archive:cords"
+        "basement:camping-bin"
       ],
       "items": [
         "headlamp",
-        "owners-manual"
+        "owners-manual",
+        "old-garden-hose",
+        "hose-coupler"
       ]
     }
   },
@@ -94,6 +98,17 @@
           ]
         },
         "text": "Dome Hepot has a Pipe Wrench. A big one. You've been looking at it for years."
+      },
+      {
+        "when": {
+          "notFlags": [
+            "tankDrained"
+          ],
+          "flags": [
+            "tankSeen"
+          ]
+        },
+        "text": "Your video guy drained his first. Our hose is ten feet. You'll need more hose. And one of those brass things."
       },
       {
         "when": {
@@ -414,6 +429,77 @@
           },
           {
             "save": true
+          }
+        ]
+      }
+    ],
+    "basement:coffee-can": [
+      {
+        "when": {
+          "items": [
+            "hose-coupler"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The coffee can of brass things. Dad already took the good thing."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "drainAsked"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Dad dumps it out. Washers. Elbows. A thing."
+              ],
+              [
+                "NARRATOR",
+                "And a hose coupler. Female to female. Dad is not going to make a joke. He makes the joke."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND THE HOSE COUPLER!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "Ten feet of hose. A coupler. Now we need more hose."
+              ]
+            ]
+          },
+          {
+            "give": "hose-coupler"
+          },
+          {
+            "set": {
+              "foundCoupler": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Washers, elbows, a thing. Dad shakes it. It sounds expensive."
+              ]
+            ]
           }
         ]
       }
