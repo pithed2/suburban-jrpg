@@ -29,14 +29,14 @@
         "I'll be back. Not you, though. You stay down.",
         "It's not my fault being the biggest and the strongest. I don't even exercise.",
         "May the Schwartz be with you. Wherever it is you're going. Away from here.",
-        "Why don't you make like a tree, and get outta here. Biff said that. Or close to it.",
-        "I'm going to make him an offer he can't refuse. Already have. The offer was the wrench."
+        "Make like a tree and get outta here.",
+        "Made it an offer it couldn't refuse. The wrench."
       ],
       "frustrated": [
         "Dagnabbit. I'm fine. This is normal. Crapola! This blows donkeys.",
         "Good gravy. Whoever designed this house owes me an apology.",
         "Son of a motherless goat, this house is testing The Dad.",
-        "Nobody puts Baby in a corner. And yet here Dad is. In a corner. With a crescent wrench."
+        "Nobody puts Baby in a corner. Yet here Dad is."
       ],
       "idle": [
         "The Dad surveys his domain. It is a disaster.",
@@ -58,7 +58,7 @@
         "Consider it handled. The Dad handles things.",
         "Done. Well, not done yet. But it will be done. By yours truly. Eventually.",
         "Love you. I'm entering problem-solving mode.",
-        "You're gonna need a bigger boat. That is not a complaint. That is a recognition of the scope of what you're describing."
+        "You're gonna need a bigger boat. Not a complaint. Just scope."
       ]
     },
     "toEnemy": {
@@ -77,9 +77,9 @@
         "Good gravy. Dad did not schedule appliance combat today.",
         "Are you talking to me? Because you should not be talking to me.",
         "I am your father. That doesn't apply here. But Dad wanted to say it.",
-        "Hello. My name is Dad Montoya. You broke my dryer. Prepare to be fixed.",
-        "You're gonna need a bigger boat. Unfortunately for you, all Dad has is this wrench.",
-        "I'll get you, my pretty, and your little dog, too! ...Actually, don't hurt the dog."
+        "My name is Dad Montoya. You broke my dryer. Prepare to be fixed.",
+        "You're gonna need a bigger boat. Dad has a wrench.",
+        "I'll get you, my pretty! ...Not the dog, though."
       ],
       "takingDamage": [
         "Shiitake mushrooms! That stings!",
@@ -93,9 +93,9 @@
         "Sweet 8lb baby Jesus on a cracker, The Dad is in trouble.",
         "This is fine. The Dad has been through worse. The Dad thinks. Maybe?",
         "Holy Horacio! The Dad is really in a bind here.",
-        "Houston, we have a problem. This is Dad. Houston. Problem. Over.",
-        "What we've got here... is failure to communicate. Specifically, my body failing to communicate its limits.",
-        "Frankly, my dear, I don't give a damn. Dad gives many damns. Dad gives all the damns."
+        "Houston, we have a problem. Over.",
+        "What we've got here is failure to communicate. With my knees.",
+        "Frankly, my dear, Dad gives all the damns."
       ]
     },
     "toKids": {
@@ -116,9 +116,9 @@
   },
   "movieQuotes": {
     "findItem": [
-      "Life is like a box of chocolates. You never know what you're gonna get. Today Dad got a wrench. That tracks.",
-      "If you build it, he will come. Dad did not build it. Dad found it. Close enough.",
-      "I'm going to make him an offer he can't refuse. The offer is: Dad is now armed.",
+      "Life is like a box of chocolates. Today's was a wrench.",
+      "If you build it, he will come. Dad found it. Close enough.",
+      "An offer they can't refuse. Dad is now armed.",
       "Show me the money!",
       "My precious.",
       "Fortune and glory, kid. Fortune and glory.",
@@ -131,10 +131,10 @@
       "Yahtzee!"
     ],
     "deadEnd": [
-      "Nobody puts Baby in a corner. And yet every path in this garage is a corner. Ironic.",
-      "You fell victim to one of the classic blunders! The most famous is never get involved in a land war in Asia, but only slightly less well-known is this: never explore a garage without a map.",
-      "Why don't you make like a tree, and get outta here. That's what Biff said. Dad says it to himself sometimes.",
-      "Inconceivable! That this is a dead end. That Dad has made three of them in a row. Inconceivable.",
+      "Nobody puts Baby in a corner. This garage is all corners.",
+      "Classic blunder. Never explore a garage without a map.",
+      "Make like a tree and get outta here.",
+      "Another dead end? Inconceivable!",
       "What we've got here... is failure to navigate.",
       "Roads? Where we're going, we don't need roads.",
       "I'm not even supposed to be here today.",
@@ -148,9 +148,9 @@
       "Life finds a way. Dad did not."
     ],
     "ambush": [
-      "I'm funny how? I mean, funny like a clown, I amuse you? I make you laugh? I'm here to fckin' amuse you? — Dad when surprised by anything",
+      "Funny how? Like I'm a clown? I amuse you?",
       "Inconceivable! Also — defend yourself immediately.",
-      "Houston, we have a problem. Specifically: something jumped Dad in the dark.",
+      "Houston, we have a problem.",
       "It's a trap!",
       "Game over, man! Game over!",
       "Clever girl.",
@@ -161,8 +161,8 @@
       "Here's Johnny!"
     ],
     "longSpeech": [
-      "You fell victim to one of the classic blunders! The most famous of which is never get involved in a land war in Asia, but only slightly less well-known is this — never go in against a Sicilian when death is on the line! Ha ha ha ha ha ha ha! ...Ha. Ha. ...Ha.",
-      "As you wish. Dad says this to his wife. His wife knows what it means. His wife has heard it approximately eight hundred times. She still likes it."
+      "Never go in against a Sicilian when death is on the line! Ha ha ha... ha.",
+      "As you wish. She's heard it 800 times. Still works."
     ],
     "battle": [
       "Say hello to my little friend.",

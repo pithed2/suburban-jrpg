@@ -93,7 +93,7 @@ export function getDadMovieQuote(context: string): string {
 }
 
 // ── Dad jokes ───────────────────────────────────────────────────────────────
-// src/data/dadJokes.json: texts Dad sends the kid in the field, and the
+// src/data/dadJokes.json: texts Dad sends Noah and Emma in the field, and the
 // one-liners the Dad Joke skill tells in battle.
 
 export interface DadTextRules {
@@ -106,7 +106,7 @@ export interface DadTextRules {
 }
 
 export const dadTextRules = dadJokes.textRules as DadTextRules;
-const dadTexts = dadJokes.texts as [string, string, string][];
+const dadTexts = dadJokes.texts as [string, string, string, string][];
 
 /** A one-liner for the Dad Joke battle skill. */
 export function getBattleDadJoke(): string {
@@ -123,13 +123,14 @@ export function pickDadText(used: number[]): { lines: [string, string][] } {
   const open = dadTexts.map((_, i) => i).filter((i) => !used.includes(i));
   const index = open[Math.floor(random() * open.length)];
   used.push(index);
-  const [setup, reply, punch] = dadTexts[index];
+  const [setup, reply, punch, to] = dadTexts[index];
+  const kid = `${to.toUpperCase()} (TEXT)`;
   const lines: [string, string][] = [
     ["DAD (TEXT)", setup],
-    ["KID (TEXT)", reply],
+    [kid, reply],
     ["DAD (TEXT)", `${punch} ${dadTextRules.signoff}`],
   ];
-  if (random() < dadTextRules.reactionChance) lines.push(["KID (TEXT)", pickFresh(dadJokes.reactions)]);
+  if (random() < dadTextRules.reactionChance) lines.push([kid, pickFresh(dadJokes.reactions)]);
   return { lines };
 }
 

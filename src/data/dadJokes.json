@@ -1,5 +1,5 @@
 {
-  "_note": "Dad's texts to the kid (field) and Dad Joke skill one-liners (battle). Rules tune how often texts fire.",
+  "_note": "Dad's texts to Noah and Emma (field) and Dad Joke skill one-liners (battle). texts: [setup, kid reply, punchline, noah|emma]. Rules tune how often texts fire.",
   "textRules": {
     "afterQuest": "fix-dryer",
     "minMinutes": 8,
@@ -12,152 +12,182 @@
     [
       "Hey son. I was a little chilly, so I sat in the corner for a bit.",
       "What? Why?",
-      "Because it's usually 90 degrees there."
+      "Because it's usually 90 degrees there.",
+      "noah"
     ],
     [
-      "Son. Someone passed out on the Ferris wheel at the fair today.",
+      "Em. Someone passed out on the Ferris wheel at the fair today.",
       "omg are they ok",
-      "EMTs on site say they're slowly coming around."
+      "EMTs on site say they're slowly coming around.",
+      "emma"
     ],
     [
-      "Hey son. Your great-grandpa had the heart of a lion.",
+      "Hey Em. Your great-grandpa had the heart of a lion.",
       "aw",
-      "And a lifetime ban from the zoo."
+      "And a lifetime ban from the zoo.",
+      "emma"
     ],
     [
-      "Son. Somebody stole my Microsoft Office.",
+      "Em. Somebody stole my Microsoft Office.",
       "??",
-      "I will find them. You have my Word."
+      "I will find them. You have my Word.",
+      "emma"
     ],
     [
       "Hey son. I got fired from the orange juice factory.",
       "You don't work there",
-      "Couldn't concentrate."
+      "Couldn't concentrate.",
+      "noah"
     ],
     [
       "Son. Just saw a guy fall off a 40-foot ladder.",
       "OMG",
-      "He's fine. He was on the bottom step."
+      "He's fine. He was on the bottom step.",
+      "noah"
     ],
     [
       "Hey son. A truck full of VapoRub tipped over on the highway.",
       "?",
-      "No congestion for 8 hours."
+      "No congestion for 8 hours.",
+      "noah"
     ],
     [
-      "Son. Bought the world's worst thesaurus.",
+      "Em. Bought the world's worst thesaurus.",
       "why",
-      "Not only is it awful, it's awful."
+      "Not only is it awful, it's awful.",
+      "emma"
     ],
     [
       "Hey son. The guy who invented autocorrect died.",
       "rip",
-      "Restaurant in peace."
+      "Restaurant in peace.",
+      "noah"
     ],
     [
-      "Son. Asked the librarian for books on paranoia.",
+      "Em. Asked the librarian for books on paranoia.",
       "ok",
-      "She whispered, 'They're right behind you.'"
+      "She whispered, 'They're right behind you.'",
+      "emma"
     ],
     [
       "Hey son. Guy selling a radio for a buck. Volume stuck on max.",
       "ok?",
-      "Couldn't turn it down."
+      "Couldn't turn it down.",
+      "noah"
     ],
     [
       "Son. Dave next door broke his leg in two places.",
       "is he ok",
-      "Told him to stop going to those places."
+      "Told him to stop going to those places.",
+      "noah"
     ],
     [
       "Hey son. Accidentally swallowed some food coloring.",
       "DAD",
-      "Doc says I'm fine. Feel like I dyed a little inside."
+      "Doc says I'm fine. Feel like I dyed a little inside.",
+      "noah"
     ],
     [
-      "Son. Just found out I'm colorblind.",
+      "Em. Just found out I'm colorblind.",
       "since when",
-      "Came right out of the purple."
+      "Came right out of the purple.",
+      "emma"
     ],
     [
-      "Hey son. Mrs. Okafor got a job at the mirror factory.",
+      "Hey Em. Mrs. Okafor got a job at the mirror factory.",
       "ok",
-      "It's something she can really see herself doing."
+      "It's something she can really see herself doing.",
+      "emma"
     ],
     [
       "Son. Two guys walk into a bar.",
       "and?",
-      "The third one ducked."
+      "The third one ducked.",
+      "noah"
     ],
     [
       "Hey son. Cop pulled me over and said 'papers.'",
       "??",
-      "I said 'scissors, I win' and drove off."
+      "I said 'scissors, I win' and drove off.",
+      "noah"
     ],
     [
       "Son. Went to buy camouflage pants today.",
       "ok",
-      "Couldn't find any."
+      "Couldn't find any.",
+      "noah"
     ],
     [
       "Hey son. The guy who invented throat lozenges died.",
       "That's sad??",
-      "No coffin at the funeral."
+      "No coffin at the funeral.",
+      "noah"
     ],
     [
       "Son. Guy at work fell into the upholstery machine.",
       "is he ok",
-      "Fully recovered."
+      "Fully recovered.",
+      "noah"
     ],
     [
       "Hey son. Spent all night wondering where the sun went.",
       "Why",
-      "Then it dawned on me."
+      "Then it dawned on me.",
+      "noah"
     ],
     [
-      "Son. Just quit my job at the helium factory.",
+      "Em. Just quit my job at the helium factory.",
       "why",
-      "Refuse to be spoken to in that tone."
+      "Refuse to be spoken to in that tone.",
+      "emma"
     ],
     [
-      "Son. Your mom sang me Happy Birthday in 40 seconds flat.",
+      "Em. Your mom sang me Happy Birthday in 40 seconds flat.",
       "so?",
-      "Happy 40-second birthday to me."
+      "Happy 40-second birthday to me.",
+      "emma"
     ],
     [
       "Hey son. Need anything from the store?",
       "a bookmark",
-      "Son. You're 12. Your name is Brian."
+      "Bud. Your name is Noah. Not Mark.",
+      "noah"
     ],
     [
-      "Son. Uncle Rick got to name his sister's twins.",
+      "Em. Uncle Rick got to name his sister's twins.",
       "uh oh",
-      "A girl, Denise. A boy, Denephew."
+      "A girl, Denise. A boy, Denephew.",
+      "emma"
     ],
     [
-      "Hey son. Ordered a dozen bees. They sent 13.",
+      "Hey Em. Ordered a dozen bees. They sent 13.",
       "why would you order bees",
-      "The last one was a freebie."
+      "The last one was a freebie.",
+      "emma"
     ],
     [
-      "Son. All the cows are lying down in the field.",
+      "Em. All the cows are lying down in the field.",
       "ok",
-      "Must be pasture bedtime."
+      "Must be pasture bedtime.",
+      "emma"
     ],
     [
-      "Hey son. Guy got hurt playing peek-a-boo.",
+      "Hey Em. Guy got hurt playing peek-a-boo.",
       "how",
-      "Took him straight to the I.C.U."
+      "Took him straight to the I.C.U.",
+      "emma"
     ],
     [
-      "Son. Landlord asked why the heating bill is so high.",
+      "Em. Landlord asked why the heating bill is so high.",
       "We don't have a landlord",
-      "Told him my door is always open."
+      "Told him my door is always open.",
+      "emma"
     ],
     [
       "Hey son. The dog was chewing on the extension cords.",
       "is he ok",
-      "Grounded him. He's conducting himself much better."
+      "Grounded him. He's conducting himself much better.",
+      "noah"
     ]
   ],
   "reactions": [
@@ -209,7 +239,7 @@
           "Hey man, I cleared your handy work on the toilet."
         ],
         [
-          "KID (TEXT)",
+          "NOAH (TEXT)",
           "...that wasn't me."
         ],
         [
@@ -223,10 +253,10 @@
       "lines": [
         [
           "DAD (TEXT)",
-          "Son. Just evicted the Mole King from the backyard."
+          "Em. Just evicted the Mole King from the backyard."
         ],
         [
-          "KID (TEXT)",
+          "EMMA (TEXT)",
           "The WHAT"
         ],
         [
@@ -240,10 +270,10 @@
       "lines": [
         [
           "DAD (TEXT)",
-          "Hey son. Gutters are clean. Fought a three-headed downspout up there."
+          "Hey Em. Gutters are clean. Fought a three-headed downspout up there."
         ],
         [
-          "KID (TEXT)",
+          "EMMA (TEXT)",
           "are you ok??"
         ],
         [
