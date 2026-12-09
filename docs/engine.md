@@ -211,6 +211,26 @@ An enemy can change mid-fight. Each entry in `phases` starts one time, the first
 
 The Downspout Hydra (quest 4) uses both. Andy's art has no head-missing variants, so its phases change attacks and HP only. Every phase start flashes and shakes the battle screen. To add phase art later, put a `texture` on the phase and load it in `BootScene`.
 
+## Pressure counter
+
+An enemy can build up to a big attack. The counter goes up by one each enemy turn. When it reaches `every`, the enemy uses `attack` and the counter starts again. The enemy panel shows the counter (for example `PRESSURE 3/5`). `warn` is an extra battle line on the turn before the big attack.
+
+```json
+"pressure": { "every": 5, "gauge": "PRESSURE", "warn": "The relief valve starts to whistle.",
+  "attack": { "message": "opens its relief valve. RELIEF VALVE BLAST", "damage": 52, "damageMin": 50, "damageMax": 54 } }
+```
+
+- A phase can set `pressureEvery` to make the attack come sooner. The counter keeps its value.
+- A modifier with `"noPressure": true` turns the counter off. The Tank (quest 5) uses this for the Owner's Manual.
+
+## Dad Skills with a condition
+
+A skill in `skills.json` can have `when` (a condition) on top of `levelRequired`. Dad has the skill only when both pass, and the level-up line names it only then. `messages` replaces the enemy's `dadSkill` line with the skill's own lines. Example: Call Dave (LV13, needs `droneReturned`).
+
+## Dark rooms
+
+`MechanicalRoomScene` puts a black square on every tile and shows only the tiles near Dad: radius 1, or 3 with the `headlamp` item. The radius check is `dc*dc + dr*dr <= r*r + r`. Copy `updateLight()` to make another dark room.
+
 ## Random encounters
 
 ```json
@@ -256,7 +276,8 @@ Dungeon maps are in `src/game/maps/<area>.ts`. Each file uses `growMap()` from `
 
 ## Checks and tuning
 
-- `npm run check`: validates every id in the data (also loot tables, drops and textures), checks the maps, then plays quests 1 to 3 headless through the real scripts. Run it after each content change.
+- `npm run check`: validates every id in the data (also loot tables, drops and textures), checks the maps, then plays quests 1 to 5 headless through the real scripts. Run it after each content change.
+- `npm run tank`: quest 5 per-zone fights, the real boss run from the basement door to the Tank (shortest path through the maze), and the Box of Cords.
 - `npm run hydra`: quest 4 per-zone fights (yard, Dave's garage, each roof level) and the real boss run from the roof ladder to the Downspout. `npm run mole` is the same for quest 3.
 - `npm run balance`: simulates fights per area and level. It prints win rates, HP lost, and the number of random fights to the next level. It uses `balance.json` → `areas` for the target levels and gear. Add an entry for each new area.
 

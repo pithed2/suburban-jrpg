@@ -1,0 +1,413 @@
+{
+  "id": "archive",
+  "label": "Crawlspace Archive",
+  "music": "archive",
+  "hud": "CRAWLSPACE",
+  "returnTo": {
+    "scene": "MechanicalRoomScene",
+    "spawn": "archive"
+  },
+  "backdrop": "#2a2016",
+  "randomEncounters": {
+    "enabled": true,
+    "stepDistance": 80,
+    "baseChance": 0.16,
+    "cooldownRolls": 3,
+    "disabledWhen": {
+      "flags": [
+        "tankDefeated"
+      ]
+    },
+    "introMessages": [
+      "A box shifts on its own.",
+      "Cardboard rustles. Nobody touched it."
+    ],
+    "entries": [
+      {
+        "enemyId": "rust-flake",
+        "weight": 3
+      },
+      {
+        "enemyId": "sediment-golem",
+        "weight": 2
+      },
+      {
+        "enemyId": "cold-shower-specter",
+        "weight": 2
+      },
+      {
+        "enemyId": "pilot-light-imp",
+        "weight": 1
+      },
+      {
+        "enemyId": "warm-spot",
+        "weight": 1
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "cords",
+      "col": 27,
+      "row": 18,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "cordsDefeated"
+        ]
+      }
+    },
+    {
+      "id": "chest:cords",
+      "col": 28,
+      "row": 18,
+      "radius": 1.2,
+      "solid": true,
+      "chest": {
+        "id": "archive:cords",
+        "frame": 0,
+        "tint": "#ffd54f"
+      }
+    },
+    {
+      "id": "important-box",
+      "col": 21,
+      "row": 19,
+      "radius": 1.5,
+      "solid": true
+    },
+    {
+      "id": "bulb",
+      "col": 4,
+      "row": 1,
+      "radius": 1.2
+    },
+    {
+      "id": "chest:pocket",
+      "col": 25,
+      "row": 4,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "archive:pocket",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:holiday",
+      "col": 10,
+      "row": 8,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "archive:holiday",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 3,
+            "cash": [
+              50,
+              90
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "grilled-bratwurst"
+          },
+          {
+            "weight": 2,
+            "items": [
+              "leftover-pizza",
+              "energy-drink"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "events": {
+    "enter": [
+      {
+        "when": {
+          "notFlags": [
+            "seenArchive"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "seenArchive": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad climbs down the hatch. A bare bulb lights a cave of cardboard."
+              ],
+              [
+                "NARRATOR",
+                "The last owner kept every box. Every box. Each one is labeled in the same handwriting."
+              ],
+              [
+                "DAD'S BRAIN",
+                "KITCHEN. TAXES 1991. XMAS. MORE XMAS. This is an archive. We are in an archive."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Look for the manual. If the last owner kept a box for receipts, they kept a box for manuals."
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A box labeled CABLES (GOOD). Another labeled CABLES (??)."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "bulb": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad pulls the chain. The bulb goes off. Dad pulls it again. The bulb comes on."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Do not touch the bulb."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "important-box": [
+      {
+        "when": {
+          "flags": [
+            "foundManual"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The IMPORTANT box. Warranty cards for a VCR, a fax machine and a Zip drive."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "In the corner: a box marked IMPORTANT - DO NOT THROW OUT. The handwriting says 1994."
+              ],
+              [
+                "NARRATOR",
+                "Inside: forty-one manuals. A rice cooker. A fax machine. A VCR. And..."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND THE OWNER'S MANUAL!"
+              ],
+              [
+                "NARRATOR",
+                "WATER HEATER, 40 GAL., GAS. Page 14 is dog-eared."
+              ],
+              [
+                "DAD'S BRAIN",
+                "We have never done this before. We are doing it now. We are reading the manual."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Page 14: the T&P valve. Turn it a quarter turn and the pressure has nowhere to build."
+              ]
+            ]
+          },
+          {
+            "give": "owners-manual"
+          },
+          {
+            "set": {
+              "foundManual": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "cords": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A box blocks the corner. CORDS, it says. It is full of cords. All of them are moving."
+              ],
+              [
+                "NARRATOR",
+                "Three plugs rise out of the tangle like heads: a 3-prong, a 2-prong and a coax end."
+              ],
+              [
+                "DAD'S BRAIN",
+                "This is optional. Nobody needs to fight a box of cords. ...There's a chest behind it, though."
+              ]
+            ]
+          },
+          {
+            "battle": "box-of-cords",
+            "victory": [
+              {
+                "set": {
+                  "cordsDefeated": true
+                }
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Dad pulls the last cord free. The box slumps. The cords go still, in one tidy coil."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "We untangled it. We untangled a whole box. Write that down."
+                  ]
+                ]
+              },
+              {
+                "save": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chest:cords": [
+      {
+        "when": {
+          "opened": [
+            "archive:cords"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Empty. A twist tie. That's it."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "open": "archive:cords"
+          },
+          {
+            "if": {
+              "items": [
+                "reading-glasses"
+              ]
+            },
+            "then": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Under the cords: a pair of reading glasses, just like the ones on Dad's face. And a sealed bratwurst."
+                  ],
+                  [
+                    "SYSTEM",
+                    "DAD LOVE +200. YOU FOUND GRILLED BRATWURST!"
+                  ]
+                ]
+              },
+              {
+                "cash": 200
+              },
+              {
+                "give": "grilled-bratwurst"
+              }
+            ],
+            "else": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Under the cords: a hard case. Inside, a pair of +2.50 readers. The last owner's spares."
+                  ],
+                  [
+                    "SYSTEM",
+                    "YOU FOUND READING GLASSES OF PRECISION! And a sealed bratwurst."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "Put them on. MENU > EQUIP. We can see the small print now."
+                  ]
+                ]
+              },
+              {
+                "give": "reading-glasses"
+              },
+              {
+                "give": "grilled-bratwurst"
+              }
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ]
+  }
+}

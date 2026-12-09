@@ -1,4 +1,5 @@
 import skillsData from "../data/skills.json";
+import { matches, type Condition } from "./engine/conditions";
 import type { GameState } from "./state";
 
 export type DadSkillKind = "damage" | "heal";
@@ -19,16 +20,21 @@ export interface DadSkillDefinition {
   /** Heal skills: HP restored range. */
   healMin?: number;
   healMax?: number;
+  /** Extra unlock rule on top of the level (e.g. Call Dave needs Dave's favor). */
+  when?: Condition;
+  /** Battle lines for this skill, used in place of the enemy's dadSkill line. */
+  messages?: string[];
 }
 
 export const DAD_SKILLS = skillsData as DadSkillDefinition[];
 
-export function getUnlockedDadSkills(level: number): DadSkillDefinition[] {
-  return DAD_SKILLS.filter((skill) => skill.levelRequired <= level);
+/** Skills Dad has at this level. With a state, skills whose `when` fails are left out. */
+export function getUnlockedDadSkills(level: number, state?: GameState): DadSkillDefinition[] {
+  return DAD_SKILLS.filter((skill) => skill.levelRequired <= level && (!state || matches(state, skill.when)));
 }
 
-export function getDadSkillLearnedAtLevel(newLevel: number, oldLevel: number): DadSkillDefinition | undefined {
-  return DAD_SKILLS.find((skill) => skill.levelRequired > oldLevel && skill.levelRequired <= newLevel);
+export function getDadSkillLearnedAtLevel(newLevel: number, oldLevel: number, state?: GameState): DadSkillDefinition | undefined {
+  return DAD_SKILLS.find((skill) => skill.levelRequired > oldLevel && skill.levelRequired <= newLevel && (!state || matches(state, skill.when)));
 }
 
 /**
@@ -36,7 +42,7 @@ export function getDadSkillLearnedAtLevel(newLevel: number, oldLevel: number): D
  * Heal when hurt (if he's learned to), otherwise his strongest affordable attack.
  */
 export function chooseDadSkill(state: GameState): DadSkillDefinition {
-  const unlocked = getUnlockedDadSkills(state.player.level)
+  const unlocked = getUnlockedDadSkills(state.player.level, state)
     .filter((skill) => state.player.dadPoints >= skill.cost);
 
   if (unlocked.length === 0) {

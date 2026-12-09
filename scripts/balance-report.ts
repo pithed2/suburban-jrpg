@@ -53,7 +53,7 @@ function simulate(enemy: EnemyDefinition, make: () => GameState, keepHp = false)
     let won = false; let t = 0;
     while (!over && t < 60) {
       t += 1;
-      const heal = getUnlockedDadSkills(state.player.level).find((skill) => skill.kind === "heal");
+      const heal = getUnlockedDadSkills(state.player.level, state).find((skill) => skill.kind === "heal");
       const hurt = state.player.hp / state.player.maxHp < 0.45;
       const result = hurt && heal && state.player.dadPoints >= heal.cost
         ? battle.useDadSkill(state)

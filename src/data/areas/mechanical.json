@@ -1,0 +1,715 @@
+{
+  "id": "mechanical",
+  "label": "Mechanical Room",
+  "music": "mechanical",
+  "hud": "MECHANICAL",
+  "returnTo": {
+    "scene": "BasementScene",
+    "spawn": "mechanical"
+  },
+  "backdrop": "#0c0c10",
+  "randomEncounters": {
+    "enabled": true,
+    "stepDistance": 80,
+    "baseChance": 0.2,
+    "cooldownRolls": 3,
+    "disabledWhen": {
+      "flags": [
+        "tankDefeated"
+      ]
+    },
+    "introMessages": [
+      "A pipe knocks in the dark.",
+      "Something drips. Then something else drips back."
+    ],
+    "entries": [
+      {
+        "enemyId": "rust-flake",
+        "weight": 4,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ],
+          [
+            21,
+            21,
+            28,
+            32
+          ],
+          [
+            29,
+            21,
+            38,
+            24
+          ]
+        ]
+      },
+      {
+        "enemyId": "pilot-light-imp",
+        "weight": 3,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ]
+        ],
+        "introMessages": [
+          "The furnace coughs. A small blue flame does not go back in."
+        ]
+      },
+      {
+        "enemyId": "cold-shower-specter",
+        "weight": 2,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ],
+          [
+            21,
+            21,
+            28,
+            32
+          ],
+          [
+            29,
+            21,
+            38,
+            24
+          ]
+        ]
+      },
+      {
+        "enemyId": "sediment-golem",
+        "weight": 2,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ],
+          [
+            21,
+            21,
+            28,
+            32
+          ],
+          [
+            29,
+            21,
+            38,
+            24
+          ],
+          [
+            0,
+            21,
+            19,
+            32
+          ]
+        ]
+      },
+      {
+        "enemyId": "pressure-valve-wraith",
+        "weight": 1,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ]
+        ]
+      },
+      {
+        "enemyId": "pressure-valve-wraith",
+        "weight": 3,
+        "regions": [
+          [
+            21,
+            21,
+            28,
+            32
+          ],
+          [
+            29,
+            21,
+            38,
+            24
+          ],
+          [
+            0,
+            21,
+            19,
+            32
+          ]
+        ]
+      },
+      {
+        "enemyId": "anode-rod-wyrm",
+        "weight": 5,
+        "regions": [
+          [
+            0,
+            21,
+            19,
+            32
+          ]
+        ]
+      },
+      {
+        "enemyId": "warm-spot",
+        "weight": 1,
+        "regions": [
+          [
+            0,
+            0,
+            38,
+            20
+          ],
+          [
+            0,
+            21,
+            19,
+            32
+          ]
+        ]
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "tank",
+      "col": 34,
+      "row": 27,
+      "radius": 2,
+      "solid": true
+    },
+    {
+      "id": "furnace",
+      "col": 33,
+      "row": 1,
+      "radius": 1.5,
+      "solid": true
+    },
+    {
+      "id": "gauge",
+      "col": 18,
+      "row": 8,
+      "radius": 1.5
+    },
+    {
+      "id": "chest:pipes",
+      "col": 11,
+      "row": 7,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:pipes",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:east",
+      "col": 37,
+      "row": 9,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:east",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:far-west",
+      "col": 1,
+      "row": 9,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:far-west",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:ducts",
+      "col": 25,
+      "row": 17,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:ducts",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 4,
+            "cash": [
+              40,
+              80
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "leftover-pizza"
+          },
+          {
+            "weight": 2,
+            "item": "energy-drink"
+          },
+          {
+            "weight": 1,
+            "item": "grilled-bratwurst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:tank-side",
+      "col": 27,
+      "row": 23,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:tank-side",
+        "frame": 4,
+        "loot": [
+          {
+            "weight": 3,
+            "cash": [
+              60,
+              100
+            ]
+          },
+          {
+            "weight": 2,
+            "item": "grilled-bratwurst"
+          },
+          {
+            "weight": 2,
+            "items": [
+              "energy-drink",
+              "energy-drink"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:anode",
+      "col": 5,
+      "row": 26,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:anode",
+        "frame": 0,
+        "tint": "#ffd54f",
+        "loot": [
+          {
+            "weight": 2,
+            "items": [
+              "grilled-bratwurst",
+              "energy-drink"
+            ]
+          },
+          {
+            "weight": 1,
+            "items": [
+              "grilled-bratwurst",
+              "grilled-bratwurst"
+            ]
+          },
+          {
+            "weight": 1,
+            "cash": [
+              150,
+              220
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chest:deep",
+      "col": 19,
+      "row": 31,
+      "radius": 1.75,
+      "solid": true,
+      "chest": {
+        "id": "mechanical:deep",
+        "frame": 0,
+        "tint": "#ffd54f",
+        "loot": [
+          {
+            "weight": 2,
+            "items": [
+              "grilled-bratwurst",
+              "energy-drink"
+            ]
+          },
+          {
+            "weight": 1,
+            "items": [
+              "leftover-pizza",
+              "leftover-pizza",
+              "energy-drink"
+            ]
+          },
+          {
+            "weight": 1,
+            "cash": [
+              150,
+              220
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "events": {
+    "enter": [
+      {
+        "when": {
+          "notFlags": [
+            "seenMechanical"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "seenMechanical": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad steps through. The door swings shut behind him. It is DARK."
+              ],
+              [
+                "NARRATOR",
+                "Pipes knock. Ducts breathe. Somewhere, something big ticks as it heats."
+              ],
+              [
+                "DAD'S BRAIN",
+                "This is the Mechanical Room. Every machine that keeps this house alive lives here."
+              ],
+              [
+                "DAD'S BRAIN",
+                "And we have never been in it. Not once. Eleven years."
+              ]
+            ]
+          },
+          {
+            "if": {
+              "notItems": [
+                "headlamp"
+              ]
+            },
+            "then": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Dad can see his own hands. Barely."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "We need light. The camping bin by the sump has a headlamp. Dome Hepot sells them too."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad feels along a pipe. It is warm. Then it is very warm."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "furnace": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The furnace. It roars when it runs. It is always running."
+              ],
+              [
+                "NARRATOR",
+                "A hatch in the wall behind it says CRAWLSPACE in marker."
+              ],
+              {
+                "speaker": "DAD",
+                "voice": "movie:deadEnd"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gauge": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A pressure gauge on the main line. The needle sits in the red."
+              ],
+              [
+                "DAD'S BRAIN",
+                "That is not where needles go."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "tank": [
+      {
+        "when": {
+          "flags": [
+            "tankDefeated"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The Tank hums. Hot water. Dad pats it like a horse."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "notItems": [
+            "headlamp"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Something big ticks in the dark. Dad reaches for it. He finds a pipe. With his forehead."
+              ],
+              [
+                "DAD'S BRAIN",
+                "We need light. A headlamp. The camping bin by the sump has one. Dome Hepot sells them."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "if": {
+              "notFlags": [
+                "tankSeen"
+              ]
+            },
+            "then": [
+              {
+                "set": {
+                  "tankSeen": true
+                }
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The headlamp finds it. Forty gallons. Tan enamel. Rust at the base like a bad tan line."
+                  ],
+                  [
+                    "THE TANK",
+                    "Eleven years. Eleven years, and you never flushed me. Not ONCE."
+                  ],
+                  [
+                    "THE TANK",
+                    "The manual said ANNUALLY. Did you read the manual?"
+                  ],
+                  [
+                    "DAD",
+                    "...There's a manual?"
+                  ]
+                ]
+              },
+              {
+                "if": {
+                  "notItems": [
+                    "owners-manual"
+                  ]
+                },
+                "then": [
+                  {
+                    "set": {
+                      "manualAsked": true
+                    }
+                  },
+                  {
+                    "say": [
+                      [
+                        "DAD'S BRAIN",
+                        "There is always a manual. The last owner kept everything. The crawlspace hatch is behind the furnace."
+                      ],
+                      [
+                        "DAD'S BRAIN",
+                        "Without it, that relief valve will cook us every few turns. Watch the PRESSURE counter."
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "items": [
+                "owners-manual"
+              ]
+            },
+            "then": [
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "Dad opens the Owner's Manual. He has never done this before. He is doing it now."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "battle": "the-tank",
+            "victory": [
+              {
+                "set": {
+                  "tankDefeated": true
+                }
+              },
+              {
+                "complete": "defeat-tank"
+              },
+              {
+                "step": "return-to-wife-water"
+              },
+              {
+                "say": [
+                  [
+                    "NARRATOR",
+                    "The Tank rattles. Then it goes quiet. The burner settles into a steady blue."
+                  ],
+                  [
+                    "NARRATOR",
+                    "Dad drains a bucket of sediment from the bottom. It looks like wet gravel. It is eleven years old."
+                  ],
+                  [
+                    "NARRATOR",
+                    "He relights the pilot. It catches the first time."
+                  ],
+                  [
+                    "DAD'S BRAIN",
+                    "Somewhere upstairs, a faucet runs hot. We did that. Us."
+                  ]
+                ]
+              },
+              {
+                "save": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

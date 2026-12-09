@@ -108,97 +108,97 @@
     {
       "level": 14,
       "xp": 5300,
-      "maxHp": 155,
+      "maxHp": 164,
       "maxDadPoints": 47,
-      "strength": 66,
+      "strength": 70,
       "agility": 37
     },
     {
       "level": 15,
       "xp": 6900,
-      "maxHp": 162,
+      "maxHp": 171,
       "maxDadPoints": 50,
-      "strength": 69,
+      "strength": 73,
       "agility": 40
     },
     {
       "level": 16,
       "xp": 8800,
-      "maxHp": 169,
+      "maxHp": 178,
       "maxDadPoints": 52,
-      "strength": 72,
+      "strength": 76,
       "agility": 42
     },
     {
       "level": 17,
       "xp": 11000,
-      "maxHp": 176,
+      "maxHp": 185,
       "maxDadPoints": 55,
-      "strength": 75,
+      "strength": 79,
       "agility": 45
     },
     {
       "level": 18,
       "xp": 13600,
-      "maxHp": 183,
+      "maxHp": 192,
       "maxDadPoints": 57,
-      "strength": 78,
+      "strength": 82,
       "agility": 47
     },
     {
       "level": 19,
       "xp": 16600,
-      "maxHp": 190,
+      "maxHp": 199,
       "maxDadPoints": 60,
-      "strength": 81,
+      "strength": 85,
       "agility": 50
     },
     {
       "level": 20,
       "xp": 20000,
-      "maxHp": 197,
+      "maxHp": 206,
       "maxDadPoints": 62,
-      "strength": 84,
+      "strength": 88,
       "agility": 52
     },
     {
       "level": 21,
       "xp": 24000,
-      "maxHp": 204,
+      "maxHp": 213,
       "maxDadPoints": 65,
-      "strength": 87,
+      "strength": 91,
       "agility": 55
     },
     {
       "level": 22,
       "xp": 28600,
-      "maxHp": 211,
+      "maxHp": 220,
       "maxDadPoints": 67,
-      "strength": 90,
+      "strength": 94,
       "agility": 57
     },
     {
       "level": 23,
       "xp": 33800,
-      "maxHp": 218,
+      "maxHp": 227,
       "maxDadPoints": 70,
-      "strength": 93,
+      "strength": 97,
       "agility": 60
     },
     {
       "level": 24,
       "xp": 39600,
-      "maxHp": 225,
+      "maxHp": 234,
       "maxDadPoints": 72,
-      "strength": 96,
+      "strength": 100,
       "agility": 62
     },
     {
       "level": 25,
       "xp": 46000,
-      "maxHp": 232,
+      "maxHp": 241,
       "maxDadPoints": 75,
-      "strength": 99,
+      "strength": 103,
       "agility": 65
     }
   ],
@@ -316,6 +316,32 @@
       },
       "boss": "downspout-hydra",
       "note": "Tower: eaves LV10-11, gutters LV11-12, chimney peak (drone, golems) LV12+. This table mixes all three levels; run `npm run hydra` for per-level numbers and the real boss run. Target with the scoop, blower and hoodie after the walk to the boss: about 30% LV11, 75% LV12, 95% LV13."
+    },
+    "mechanical": {
+      "quest": "hot-water",
+      "targetLevel": [
+        12,
+        15
+      ],
+      "gear": {
+        "weapon": "pipe-wrench",
+        "armor": "reading-glasses"
+      },
+      "boss": "the-tank",
+      "note": "Dark maze. Maze LV12-13, the way to the Tank LV13-14, deep zone (Anode Rod Wyrms) LV14+. Run `npm run tank` for per-zone numbers and the real boss run. Target with the manual, Pipe Wrench and glasses after the walk: about 30% LV13, 75% LV14, 95% LV15."
+    },
+    "archive": {
+      "quest": "hot-water",
+      "targetLevel": [
+        12,
+        14
+      ],
+      "gear": {
+        "weapon": "leaf-blower",
+        "armor": "good-hoodie"
+      },
+      "boss": "box-of-cords",
+      "note": "Side quest area. The Owner's Manual is in the box room. The Box of Cords is optional; it guards the spare Reading Glasses."
     }
   }
 }

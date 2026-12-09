@@ -11,7 +11,8 @@
     "balance": "esbuild scripts/balance-report.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/balance-report.mjs && node node_modules/.cache/balance-report.mjs",
     "music": "esbuild scripts/check-music.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/check-music.mjs && node node_modules/.cache/check-music.mjs",
     "mole": "esbuild scripts/mole-run.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/mole-run.mjs && node node_modules/.cache/mole-run.mjs",
-    "hydra": "esbuild scripts/hydra-run.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/hydra-run.mjs && node node_modules/.cache/hydra-run.mjs"
+    "hydra": "esbuild scripts/hydra-run.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/hydra-run.mjs && node node_modules/.cache/hydra-run.mjs",
+    "tank": "esbuild scripts/tank-run.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/tank-run.mjs && node node_modules/.cache/tank-run.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

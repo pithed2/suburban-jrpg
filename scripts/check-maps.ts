@@ -10,6 +10,8 @@ import * as davesgarage from "../src/game/maps/davesgarage";
 import * as frontyard from "../src/game/maps/frontyard";
 import * as garage from "../src/game/maps/garage";
 import * as roof from "../src/game/maps/roof";
+import * as mechanical from "../src/game/maps/mechanical";
+import * as archive from "../src/game/maps/archive";
 import * as tunnels from "../src/game/maps/tunnels";
 
 interface MapModule { MAP: number[][]; F: number; X: number }
@@ -24,6 +26,8 @@ const DUNGEONS: Array<{ id: string; map: MapModule; spawn: [number, number]; blo
   { id: "frontyard", map: frontyard, spawn: [8, 6], blocked: [...frontyard.WATERFALL.map(([c, r]) => `${c},${r}`)] },
   { id: "davesgarage", map: davesgarage, spawn: [12, 18] },
   { id: "roof", map: roof, spawn: [5, 42] },
+  { id: "mechanical", map: mechanical, spawn: [3, 1] },
+  { id: "archive", map: archive, spawn: [2, 1] },
 ];
 
 export function checkMaps(print = false): string[] {

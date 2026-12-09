@@ -61,5 +61,26 @@
     "kind": "damage",
     "damageMin": 26,
     "damageMax": 34
+  },
+  {
+    "id": "call-dave",
+    "name": "Call Dave",
+    "levelRequired": 13,
+    "cost": 10,
+    "kind": "damage",
+    "damageMin": 58,
+    "damageMax": 70,
+    "when": {
+      "flags": [
+        "droneReturned"
+      ]
+    },
+    "messages": [
+      "Dave walks in. \"Is this a bad time?\" He hits it with Dad's own hedge trimmer.",
+      "Dave appears. \"I borrowed this from you in 2016.\" It is Dad's sledgehammer. Dave uses it.",
+      "Dave leans in. \"You want a hand?\" He swings Dad's good shovel. Then keeps the shovel.",
+      "Dave shows up with Dad's cordless drill. \"Still got your bits, too.\" BZZT.",
+      "Dave says, \"Oh, I've got a thing for this.\" The thing is Dad's. Dave hits it with Dad's thing."
+    ]
   }
 ]

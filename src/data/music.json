@@ -238,6 +238,30 @@
       "volume": 0.21
     },
 
+    "mechanical": {
+      "title": "Below the Water Heater, in the dark (Mechanical Room)",
+      "base": "basement",
+      "bpm": 72,
+      "transpose": -3,
+      "volume": 0.2
+    },
+
+    "archive": {
+      "title": "Below the Water Heater, in a box (Crawlspace Archive)",
+      "base": "utility",
+      "bpm": 88,
+      "transpose": -5,
+      "volume": 0.2
+    },
+
+    "boss-tank": {
+      "title": "Final Notice: The Tank",
+      "base": "boss",
+      "bpm": 132,
+      "transpose": -3,
+      "voices": { "p1": { "duty": 0.5, "vibrato": 14 }, "tri": { "vol": 0.9 } }
+    },
+
     "victory": {
       "title": "Problem Solved (victory jingle)",
       "bpm": 140,

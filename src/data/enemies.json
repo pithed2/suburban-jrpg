@@ -1922,5 +1922,577 @@
         "banter": "downspoutHydraScooped"
       }
     ]
+  },
+  {
+    "id": "rust-flake",
+    "name": "Rust Flake",
+    "battleTexture": "rust-flake",
+    "level": 12,
+    "hp": 88,
+    "attack": 40,
+    "agility": 18,
+    "dodgeChance": 0.03,
+    "xpReward": 52,
+    "cashReward": 30,
+    "emotionalMeaning": "Eleven years of neglect, one flake at a time",
+    "attackPattern": [
+      {
+        "message": "flakes off onto Dad's arm",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 30
+      },
+      {
+        "message": "scrapes like old sandpaper",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      },
+      {
+        "message": "gets in Dad's eye",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad knocks the rust loose. Orange dust everywhere.",
+        "effectLabel": "flaked",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 22,
+        "message": "The flake does not care. It is rust.",
+        "effectLabel": "crumbles"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.08,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.2,
+      "ambushMessage": "A Rust Flake peels off a pipe and turns around."
+    },
+    "drops": [
+      {
+        "item": "cold-coffee",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "pilot-light-imp",
+    "name": "Pilot Light Imp",
+    "battleTexture": "pilot-light-imp",
+    "level": 12,
+    "hp": 76,
+    "attack": 40,
+    "agility": 34,
+    "dodgeChance": 0.22,
+    "xpReward": 58,
+    "cashReward": 34,
+    "emotionalMeaning": "Flickers. Never quite goes out",
+    "attackPattern": [
+      {
+        "message": "flickers into Dad's eyebrows",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 30
+      },
+      {
+        "message": "ignites with a soft whump",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "dances out of reach, then singes",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad swings at the flame. Part of the flame was there.",
+        "effectLabel": "flickered",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The imp gutters, then grins.",
+        "effectLabel": "flickers"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.12,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.24,
+      "ambushMessage": "A little blue flame hops out of the furnace grate."
+    }
+  },
+  {
+    "id": "cold-shower-specter",
+    "name": "Cold Shower Specter",
+    "battleTexture": "cold-shower-specter",
+    "level": 13,
+    "hp": 110,
+    "attack": 42,
+    "agility": 22,
+    "dodgeChance": 0.05,
+    "xpReward": 66,
+    "cashReward": 38,
+    "emotionalMeaning": "It feels like an unpaid bill",
+    "attackPattern": [
+      {
+        "message": "hits Dad with ice-cold water",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "stares at Dad with wet, tired eyes",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      },
+      {
+        "message": "runs for 45 seconds, then goes cold",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad swings through the spray. He gasps. It is so cold.",
+        "effectLabel": "dispersed",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The specter shivers. So does Dad.",
+        "effectLabel": "dripped"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.1,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.22,
+      "ambushMessage": "The air goes cold. Somewhere a shower head drips."
+    },
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.15
+    }
+  },
+  {
+    "id": "sediment-golem",
+    "name": "Sediment Golem",
+    "battleTexture": "sediment-golem",
+    "level": 13,
+    "hp": 150,
+    "attack": 44,
+    "agility": 14,
+    "dodgeChance": 0.02,
+    "xpReward": 70,
+    "cashReward": 42,
+    "emotionalMeaning": "Made of 11 years of minerals",
+    "attackPattern": [
+      {
+        "message": "slams down a fist of limescale",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "shakes off a cloud of grit",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      },
+      {
+        "message": "settles onto Dad's foot",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 28,
+        "message": "Dad chips at the mineral crust. A chunk falls off.",
+        "effectLabel": "chipped",
+        "damageByWeapon": {
+          "pipe-wrench": 32
+        }
+      },
+      "dadSkill": {
+        "damage": 22,
+        "message": "Minerals do not have feelings. Or ears.",
+        "effectLabel": "unmoved"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.06,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.18,
+      "ambushMessage": "The floor grinds. A pile of white crust stands up."
+    }
+  },
+  {
+    "id": "pressure-valve-wraith",
+    "name": "Pressure Valve Wraith",
+    "battleTexture": "pressure-valve-wraith",
+    "level": 14,
+    "hp": 118,
+    "attack": 46,
+    "agility": 26,
+    "dodgeChance": 0.06,
+    "xpReward": 74,
+    "cashReward": 44,
+    "emotionalMeaning": "Hisses. Has been hissing since 2015",
+    "attackPattern": [
+      {
+        "message": "hisses straight into Dad's ear",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      },
+      {
+        "message": "vents a scalding puff",
+        "damage": 33,
+        "damageMin": 32,
+        "damageMax": 34
+      },
+      {
+        "message": "rattles its lever menacingly",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad cranks the wraith's lever shut. It hisses harder.",
+        "effectLabel": "throttled",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The wraith hisses over Dad's skill.",
+        "effectLabel": "hissed"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.1,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.22,
+      "ambushMessage": "Something hisses in the dark. Then it hisses closer."
+    }
+  },
+  {
+    "id": "anode-rod-wyrm",
+    "name": "Anode Rod Wyrm",
+    "battleTexture": "anode-rod-wyrm",
+    "level": 15,
+    "hp": 170,
+    "attack": 48,
+    "agility": 28,
+    "dodgeChance": 0.04,
+    "xpReward": 104,
+    "cashReward": 62,
+    "emotionalMeaning": "It gave its life to protect the tank. It wants that back",
+    "attackPattern": [
+      {
+        "message": "coils around Dad's leg",
+        "damage": 35,
+        "damageMin": 34,
+        "damageMax": 36
+      },
+      {
+        "message": "strikes with its hex-nut head",
+        "damage": 36,
+        "damageMin": 35,
+        "damageMax": 37
+      },
+      {
+        "message": "sheds corroded scale",
+        "damage": 34,
+        "damageMin": 33,
+        "damageMax": 35
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad wrenches at the coil. Magnesium flakes fly.",
+        "effectLabel": "bent",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 26,
+        "message": "The wyrm sacrificed itself once. It is not doing that again.",
+        "effectLabel": "pitted"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.12,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.24,
+      "ambushMessage": "A long, pitted rod uncoils from the dark."
+    },
+    "drops": [
+      {
+        "item": "grilled-bratwurst",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "warm-spot",
+    "name": "Warm Spot",
+    "battleTexture": "warm-spot",
+    "level": 12,
+    "hp": 14,
+    "attack": 8,
+    "agility": 52,
+    "dodgeChance": 0.55,
+    "xpReward": 320,
+    "cashReward": 110,
+    "emotionalMeaning": "Every Midwestern basement has one",
+    "attackPattern": [
+      {
+        "message": "is pleasantly warm at Dad",
+        "damage": 8,
+        "damageMin": 8,
+        "damageMax": 8
+      },
+      {
+        "message": "radiates smugly",
+        "damage": 8,
+        "damageMin": 8,
+        "damageMax": 8
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 11,
+        "message": "Dad steps on the warm spot. It is nice. He swings anyway.",
+        "effectLabel": "stepped on",
+        "damageByWeapon": {
+          "pipe-wrench": 15
+        }
+      },
+      "dadSkill": {
+        "damage": 8,
+        "message": "The Warm Spot drifts a little to the left.",
+        "effectLabel": "drifted"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.02,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.13999999999999999,
+      "ambushMessage": "Dad stops. This one spot on the floor is warm. Why is it warm?"
+    },
+    "skillMultiplier": {
+      "*": 0.25
+    },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Warm Spot drifts under a duct and is gone. It is cold here now."
+  },
+  {
+    "id": "box-of-cords",
+    "name": "The Box of Cords",
+    "battleTexture": "box-of-cords",
+    "level": 14,
+    "hp": 330,
+    "attack": 46,
+    "agility": 20,
+    "dodgeChance": 0.04,
+    "xpReward": 280,
+    "cashReward": 160,
+    "emotionalMeaning": "Every cord for every device the last owner ever had. None of them match",
+    "attackPattern": [
+      {
+        "actor": "The 3-Prong Head",
+        "message": "lashes out",
+        "damage": 35,
+        "damageMin": 34,
+        "damageMax": 37
+      },
+      {
+        "actor": "The Coax Head",
+        "message": "whips Dad with a coax cable",
+        "damage": 34,
+        "damageMin": 33,
+        "damageMax": 36
+      },
+      {
+        "actor": "The 2-Prong Head",
+        "message": "tangles around Dad's ankles",
+        "damage": 33,
+        "damageMin": 32,
+        "damageMax": 35
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 28,
+        "message": "Dad yanks a cord out of the tangle. Three more fall into its place.",
+        "effectLabel": "untangled",
+        "damageByWeapon": {
+          "pipe-wrench": 32
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The cords knot tighter.",
+        "effectLabel": "knotted"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.06,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.18,
+      "ambushMessage": "The box twitches. Every cord in it wakes up at once."
+    },
+    "boss": true,
+    "music": "boss",
+    "banter": "boxOfCords",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.2
+    },
+    "phases": [
+      {
+        "atHpFraction": 0.4,
+        "message": "Dad pulls the extension cord. The whole knot comes loose with it.\nThe box sags.",
+        "attackPattern": [
+          {
+            "actor": "The 3-Prong Head",
+            "message": "sparks weakly",
+            "damage": 29,
+            "damageMin": 28,
+            "damageMax": 31
+          },
+          {
+            "actor": "The Coax Head",
+            "message": "flops",
+            "damage": 28,
+            "damageMin": 27,
+            "damageMax": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-tank",
+    "name": "The Tank",
+    "battleTexture": "the-tank",
+    "level": 15,
+    "hp": 420,
+    "attack": 52,
+    "agility": 24,
+    "dodgeChance": 0.04,
+    "xpReward": 520,
+    "cashReward": 260,
+    "emotionalMeaning": "Forty gallons. Eleven years. One bad attitude",
+    "attackPattern": [
+      {
+        "message": "rumbles and spits scalding water",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 31
+      },
+      {
+        "message": "clanks its burner door at Dad",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 32
+      },
+      {
+        "message": "glares with its pressure gauge",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 30
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad hits the tank. It rings like a church bell.",
+        "effectLabel": "clang",
+        "damageByWeapon": {
+          "two-hands": 6,
+          "leaf-blower": 24,
+          "flat-edge-spade": 22,
+          "pipe-wrench": 36
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The Tank is forty gallons of not listening.",
+        "effectLabel": "sloshed"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.03,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.15,
+      "ambushMessage": "The Tank's burner lights with a WHUMP. It knew Dad was coming."
+    },
+    "boss": true,
+    "music": "boss-tank",
+    "banter": "theTank",
+    "pressure": {
+      "every": 5,
+      "gauge": "PRESSURE",
+      "warn": "The Tank shudders. The relief valve starts to whistle.",
+      "attack": {
+        "message": "opens its relief valve. RELIEF VALVE BLAST",
+        "damage": 54,
+        "damageMin": 52,
+        "damageMax": 56
+      }
+    },
+    "phases": [
+      {
+        "atHpFraction": 0.4,
+        "texture": "the-tank-hot",
+        "pressureEvery": 4,
+        "message": "The burner roars. The Tank glows at the seams.\nThe pressure builds faster now."
+      }
+    ],
+    "modifiers": [
+      {
+        "when": {
+          "items": [
+            "owners-manual"
+          ]
+        },
+        "startMessage": "Dad opens the Owner's Manual to page 14. He turns the T&P valve a quarter turn.\nThe Tank sighs like an old man sitting down.\nMANUAL: no Relief Valve Blast. The Tank is softer.",
+        "noPressure": true,
+        "defenseScale": 0.6,
+        "heroDamageScale": 1.2,
+        "banter": "theTankManual"
+      }
+    ]
   }
 ]

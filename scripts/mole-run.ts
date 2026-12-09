@@ -46,7 +46,7 @@ function dad(level: number, flags: Record<string, boolean>, bought: string[]): G
   return state;
 }
 
-const tape = (state: GameState) => getUnlockedDadSkills(state.player.level).filter((s) => s.kind === "heal").pop();
+const tape = (state: GameState) => getUnlockedDadSkills(state.player.level, state).filter((s) => s.kind === "heal").pop();
 
 function fight(enemy: EnemyDefinition, state: GameState, floor: number, useFood: boolean): boolean {
   const battle = new BattleManager();

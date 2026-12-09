@@ -302,6 +302,60 @@
     }
   },
   {
+    "id": "pipe-wrench",
+    "name": "Pipe Wrench",
+    "kind": "weapon",
+    "power": 27,
+    "price": 560,
+    "description": "Eighteen inches of cast iron. The Adjustable Wrench's big brother. It has never adjusted anything gently.",
+    "battleMessage": "Dad swings the Pipe Wrench with both hands.",
+    "battleMessages": [
+      "Dad swings the Pipe Wrench with both hands.",
+      "Dad bites down with the Pipe Wrench and TURNS.",
+      "The Pipe Wrench rings off the enemy like a dinner bell.",
+      "Dad gives it a quarter turn. Then a full one.",
+      "Dad leans on the Pipe Wrench with all 200 pounds of his authority."
+    ],
+    "review": {
+      "stars": 5,
+      "text": "Fixed my water heater. Also my lawn mower, my fence and my relationship with my father.",
+      "by": "RIGHTY_TIGHTY"
+    }
+  },
+  {
+    "id": "reading-glasses",
+    "name": "Reading Glasses of Precision",
+    "kind": "armor",
+    "defense": 11,
+    "price": 480,
+    "description": "+2.50 readers. Dad can see the small print now. The small print can see him too.",
+    "review": {
+      "stars": 4,
+      "text": "Bought them to read a manual. Read the manual. Then read the back of every box in the pantry. Minus one star: I know too much now.",
+      "by": "FINE_PRINT_FRED"
+    }
+  },
+  {
+    "id": "headlamp",
+    "name": "Headlamp",
+    "kind": "key",
+    "price": 90,
+    "description": "An LED headlamp on an elastic strap. Dad looks like a coal miner from a dad catalog. Lights the Mechanical Room.",
+    "special": "Lights the Mechanical Room",
+    "review": {
+      "stars": 5,
+      "text": "Three modes: bright, brighter, and blinking for no reason. My wife says I look like a dentist. Worth it.",
+      "by": "LUMEN_LARRY"
+    }
+  },
+  {
+    "id": "owners-manual",
+    "name": "Owner's Manual",
+    "kind": "key",
+    "description": "WATER HEATER, 40 GAL., GAS. MODEL NUMBER: rubbed off. Page 14 is dog-eared. By who?",
+    "special": "Weakens The Tank"
+  },
+  {
     "id": "extension-ladder",
     "name": "Extension Ladder",
     "kind": "key",

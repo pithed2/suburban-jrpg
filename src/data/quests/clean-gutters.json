@@ -138,7 +138,48 @@
             ]
           },
           {
-            "checkIn": true
+            "startQuest": "hot-water"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The next morning, the wife comes downstairs. Wet hair. She does not scream."
+              ],
+              [
+                "WIFE",
+                "The water heater."
+              ],
+              [
+                "NARRATOR",
+                "That is worse than a scream."
+              ],
+              [
+                "WIFE",
+                "The plumber can come in three weeks. For fourteen hundred dollars."
+              ],
+              [
+                "NARRATOR",
+                "Dad says the five most dangerous words a father knows."
+              ],
+              [
+                "DAD",
+                "I can do it myself."
+              ],
+              [
+                "DAD'S BRAIN",
+                "The water heater is in the basement. Behind the door that says MECHANICAL. We have never opened it."
+              ]
+            ]
+          },
+          {
+            "complete": "talk-to-wife-water"
+          },
+          {
+            "step": "open-mechanical"
+          },
+          {
+            "save": true
           }
         ]
       },
@@ -193,10 +234,6 @@
               [
                 "DAD",
                 "...Honey? How old is the water heater?"
-              ],
-              [
-                "NARRATOR",
-                "TO BE CONTINUED."
               ]
             ]
           },
@@ -205,6 +242,47 @@
           },
           {
             "completeQuest": "clean-gutters"
+          },
+          {
+            "startQuest": "hot-water"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The next morning, the wife comes downstairs. Wet hair. She does not scream."
+              ],
+              [
+                "WIFE",
+                "The water heater."
+              ],
+              [
+                "NARRATOR",
+                "That is worse than a scream."
+              ],
+              [
+                "WIFE",
+                "The plumber can come in three weeks. For fourteen hundred dollars."
+              ],
+              [
+                "NARRATOR",
+                "Dad says the five most dangerous words a father knows."
+              ],
+              [
+                "DAD",
+                "I can do it myself."
+              ],
+              [
+                "DAD'S BRAIN",
+                "The water heater is in the basement. Behind the door that says MECHANICAL. We have never opened it."
+              ]
+            ]
+          },
+          {
+            "complete": "talk-to-wife-water"
+          },
+          {
+            "step": "open-mechanical"
           },
           {
             "save": true

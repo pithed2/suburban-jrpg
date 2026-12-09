@@ -19,7 +19,8 @@ import { CharacterSprite } from "../game/CharacterSprite";
 import { DAD_DEF } from "../game/characterDefs";
 import { FieldKit } from "../game/FieldKit";
 import { GridMover } from "../game/GridMover";
-import { F, MAP, W, X } from "../game/maps/basement";
+import { F, M, MAP, MECH_DOOR, W, X } from "../game/maps/basement";
+import { MECH } from "../game/mechanicalTiles";
 
 // ── Tile constants ─────────────────────────────────────────────────────────
 const TILE = 16;
@@ -50,9 +51,15 @@ export class BasementScene extends Phaser.Scene {
   private kit!: FieldKit;
   private breakerPanel!: Phaser.GameObjects.Image;
   private coilSprite!: Phaser.GameObjects.Image;
+  private mechDoor!: Phaser.GameObjects.Image;
+  private spawn: "default" | "mechanical" = "default";
 
   constructor() {
     super("BasementScene");
+  }
+
+  init(data?: { spawn?: string }): void {
+    this.spawn = data?.spawn === "mechanical" ? "mechanical" : "default";
   }
 
   create(): void {
@@ -83,6 +90,7 @@ export class BasementScene extends Phaser.Scene {
       delta,
       (col, row) => this.canWalkTo(col, row),
       (col, row) => this.onLand(col, row),
+      (col, row) => this.kit.bump(col, row),
     );
   }
 
@@ -102,6 +110,8 @@ export class BasementScene extends Phaser.Scene {
             .setFrame(this.getBasementWallFrame(c, r))
             .setFlipY(r === ROWS - 1)
             .setDisplaySize(TILE, TILE);
+        } else if (t === M) {
+          this.add.image(cx, cy, "mechanical-tiles", MECH.stairsUp).setFlipY(true);
         } else if (t === X) {
           this.add.image(cx, cy, "dungeon-16")
             .setFrame(WALL_FRAME_DEFAULT)
@@ -212,6 +222,9 @@ export class BasementScene extends Phaser.Scene {
 
     this.coilSprite = this.add.image(COIL_PX.x, COIL_PX.y, "dryer-boss-world")
       .setOrigin(0.5, 0.75);
+
+    // Quest 5: the MECHANICAL door. Locked (painted shut) until quest 5 opens it.
+    this.mechDoor = this.add.image(MECH_DOOR[0] * TILE + TILE / 2, MECH_DOOR[1] * TILE + TILE / 2, "mechanical-tiles", MECH.doorClosed);
   }
 
   /** Breaker and coil follow the story flags. */
@@ -223,11 +236,13 @@ export class BasementScene extends Phaser.Scene {
     } else {
       this.coilSprite.setTexture("dryer-boss-world").setDisplaySize(32, 32); // native 32 px
     }
+    this.mechDoor.setFrame(this.kit.isDoorLocked("door:mechanical") ? MECH.doorClosed : MECH.doorOpen);
   }
 
   private placePlayer(): void {
     const char = new CharacterSprite(this, 0, 0, DAD_DEF);
-    this.mover = new GridMover(this, char, TILE, 17, 1);
+    const [col, row] = this.spawn === "mechanical" ? [MECH_DOOR[0], MECH_DOOR[1] + 1] : [17, 1];
+    this.mover = new GridMover(this, char, TILE, col, row);
   }
 
   // ── Collision and exits ───────────────────────────────────────────────────
@@ -237,12 +252,16 @@ export class BasementScene extends Phaser.Scene {
     if (COIL_BLOCKED.has(`${col},${row}`)) return false;
     if (this.kit.isBlocked(col, row)) return false;
     const t = MAP[row][col];
-    return t === F || t === X;
+    return t === F || t === X || t === M;
   }
 
   private onLand(col: number, row: number): void {
     if (MAP[row][col] === X) {
       this.kit.goto("NeighborhoodScene", "basement");
+      return;
+    }
+    if (MAP[row][col] === M) {
+      this.kit.goto("MechanicalRoomScene", "basement");
       return;
     }
     this.kit.onStep();

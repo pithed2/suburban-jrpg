@@ -128,7 +128,7 @@ export function applyExperienceAndLevelUps(state: GameState, xpReward: number): 
   state.player.strength = nextLevel.strength;
   state.player.agility = nextLevel.agility;
   state.player.defense = Math.floor(nextLevel.agility / 2);
-  const learnedSkill = getDadSkillLearnedAtLevel(nextLevel.level, previousLevel);
+  const learnedSkill = getDadSkillLearnedAtLevel(nextLevel.level, previousLevel, state);
   const skillLine = learnedSkill ? `\nNEW DAD SKILL: ${learnedSkill.name}.` : "";
 
   return {

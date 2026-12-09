@@ -60,6 +60,23 @@ export interface EnemyDefinition {
    * Example: the Downspout Hydra loses a head, then grows it back.
    */
   phases?: EnemyPhase[];
+  /**
+   * A counter that goes up by one each enemy turn. When it reaches `every`,
+   * the enemy uses `attack` in place of its pattern and the counter starts
+   * again. The battle text shows the counter. Example: The Tank's relief valve.
+   */
+  pressure?: EnemyPressure;
+}
+
+export interface EnemyPressure {
+  /** Enemy turns per big attack. 5 means turns 5, 10, 15... */
+  every: number;
+  /** The big attack. */
+  attack: EnemyAttack;
+  /** Counter label in the battle text, e.g. "PRESSURE". */
+  gauge?: string;
+  /** Extra line on the turn before the big attack. */
+  warn?: string;
 }
 
 export interface EnemyPhase {
@@ -73,6 +90,8 @@ export interface EnemyPhase {
   texture?: string;
   /** HP the enemy gets back (capped at max). */
   heal?: number;
+  /** New `pressure.every` from now on (the counter keeps its value). */
+  pressureEvery?: number;
 }
 
 export interface BattleView {
@@ -103,6 +122,8 @@ export interface EnemyModifier {
   runChance?: number;
   runMessages?: { success?: string; fail?: string };
   banter?: string;
+  /** Turns off the enemy's `pressure` counter (no big attack). */
+  noPressure?: boolean;
 }
 
 export interface EnemyAttack {
