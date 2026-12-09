@@ -28,11 +28,11 @@ const SPADE = { weapon: "flat-edge-spade", armor: "grass-stained-sneakers" };
 const BLOWER = { weapon: "leaf-blower", armor: "good-hoodie" };
 type Gear = typeof SPADE;
 
-// Direct route, roof ladder (5,42) to the Downspout (34,40): tiles walked in
+// Route, roof ladder (5,42) to the Downspout (34,40) via all four leaf piles: tiles walked in
 // each encounter zone, and a tile in that zone. The gutter run down to the
 // boss room has no encounters.
 const ROUTE: Array<{ tiles: number; col: number; row: number }> = [
-  { tiles: 18, col: 9, row: 35 },  // eaves: landing and the long ladder
+  { tiles: 30, col: 9, row: 35 },  // eaves: landing, the long ladder, out and back to the eave leaf pile
   { tiles: 34, col: 20, row: 20 }, // gutters: dormer landing, gutter run, corner
 ];
 const STEP_TILES = 5; // stepDistance 80 px over 16 px tiles

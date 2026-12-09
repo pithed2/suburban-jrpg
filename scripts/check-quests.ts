@@ -299,7 +299,11 @@ async function main(): Promise<void> {
   await at("frontyard", "ladder");
   check("placed ladder: straight up, no lines", host.gotos[0] === "RoofScene" && host.lines.length === 0);
   await at("roof", "enter");
-  check("roof intro sets step defeat-hydra", state.flags.enteredRoof && step() === "defeat-hydra");
+  check("roof intro sets step scoop-leaves", state.flags.enteredRoof && step() === "scoop-leaves");
+  await at("roof", "leaves:gutter-west");
+  check("no scoop: leaves stay put", !state.flags.leavesGutterWest && said("not putting my hand in that"));
+  await at("roof", "hydra");
+  check("Hydra will not fight while the gutters are full", host.battles.length === 0 && said("not hungry yet"));
   await at("frontyard", "car");
   check("the car still drives to Dome Hepot", host.gotos[0] === "HDCutScene");
 
@@ -311,6 +315,15 @@ async function main(): Promise<void> {
   check("Dave trades the drone for the Gutter Scoop", state.flags.hasGutterScoop && state.player.inventory.includes("gutter-scoop") && !state.player.inventory.includes("teen-drone") && said("ladder was yours"));
   await at("frontyard", "son");
   check("reward is given once", state.player.inventory.filter((id) => id === "gutter-scoop").length === 1 && said("400 pictures"));
+
+  await at("roof", "leaves:gutter-west");
+  check("scoop clears a leaf pile", state.flags.leavesGutterWest && said("More leaves down the line") && step() === "scoop-leaves");
+  await at("roof", "leaves:gutter-east");
+  await at("roof", "leaves:downspout");
+  await at("roof", "hydra");
+  check("one pile left: still no Hydra", host.battles.length === 0 && said("not hungry yet"));
+  await at("roof", "leaves:eave");
+  check("last pile clears the gutters, step defeat-hydra", state.flags.guttersCleaned && said("last pile") && step() === "defeat-hydra" && state.quest.completedStepIds.includes("scoop-leaves"));
 
   host.nextOutcome = "defeat";
   await at("roof", "hydra");
