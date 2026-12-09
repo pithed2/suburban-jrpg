@@ -487,7 +487,7 @@ function checkDevJump(): void {
   check("jump to a quest with no data returns nothing", buildQuestJumpState(quests.length + 1) === undefined);
 }
 
-/** Mid-fight phases: the Hydra loses its left head, then grows it back. */
+/** Mid-fight phases: the Hydra loses its left head, then its right head (and drinks 40 HP). */
 function checkBossPhases(): void {
   console.log("Boss phases");
   const hydra = { ...getEnemy("downspout-hydra"), dodgeChance: 0 };
@@ -501,14 +501,14 @@ function checkBossPhases(): void {
     const before = battle.getSnapshot(s).enemyHp;
     const result = battle.useFight(s);
     for (const phase of result.phases ?? []) {
-      seen.push(phase.heal ? "regrow" : "knockoff");
+      seen.push(`${phase.texture ?? "-"}${phase.heal ? "+heal" : ""}`);
       if (phase.heal) healed = battle.getSnapshot(s).enemyHp > result.enemyHp && result.enemyHp < before;
     }
     if (result.victory) break;
     s.player.hp = 999;
   }
-  check("Hydra knocks off a head, then regrows it, once each", seen.join(",") === "knockoff,regrow", seen.join(","));
-  check("regrow heals the Hydra", healed);
+  check("Hydra loses the left head, then the right head, once each, with the phase art", seen.join(",") === "downspout-hydra-p2,downspout-hydra-p3+heal", seen.join(","));
+  check("losing the right head heals the Hydra", healed);
   check("Hydra attacks name the head", hydra.attackPattern.every((attack) => attack.actor?.includes("Head")));
 }
 
