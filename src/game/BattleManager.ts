@@ -1,4 +1,4 @@
-import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier, type EnemyPhase } from "./content";
+import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier, type EnemyPhase, type EnemyPressure } from "./content";
 import { getBattleDadJoke } from "./dadVoice";
 import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
@@ -60,6 +60,8 @@ export interface ResolvedEnemy {
   runMessages: { success?: string; fail?: string };
   banter?: string;
   startMessages: string[];
+  /** The pressure counter, unless a modifier turned it off. */
+  pressure?: EnemyPressure;
 }
 
 export function resolveEnemy(enemy: EnemyDefinition, state: GameState): ResolvedEnemy {
@@ -72,6 +74,7 @@ export function resolveEnemy(enemy: EnemyDefinition, state: GameState): Resolved
     runMessages: { ...enemy.runMessages },
     banter: enemy.banter,
     startMessages: [],
+    pressure: enemy.pressure ? { ...enemy.pressure } : undefined,
   };
 
   for (const modifier of enemy.modifiers ?? []) {
@@ -91,6 +94,7 @@ function applyModifier(target: ResolvedEnemy, modifier: EnemyModifier): void {
   if (modifier.runMessages) target.runMessages = { ...target.runMessages, ...modifier.runMessages };
   if (modifier.banter) target.banter = modifier.banter;
   if (modifier.startMessage) target.startMessages.push(modifier.startMessage);
+  if (modifier.noPressure) target.pressure = undefined;
 }
 
 /**
@@ -103,6 +107,8 @@ export class BattleManager {
   private enemyHp = 0;
   /** Index of the next phase that can start. */
   private nextPhase = 0;
+  /** Enemy turns since the last pressure attack (see EnemyDefinition.pressure). */
+  private pressureTurns = 0;
   /** Wobbly at the start of this fight: it applies now and wears off after. */
   private wobblyThisFight = false;
 
@@ -116,6 +122,7 @@ export class BattleManager {
     this.wobblyThisFight = hasStatus(state, "wobbly");
     this.enemyHp = enemy.hp;
     this.nextPhase = 0;
+    this.pressureTurns = 0;
     this.resolved = resolveEnemy(enemy, state);
     const modifierMessages = this.resolved.startMessages;
     const ambushChance = this.getAmbushChance(enemy, state);
@@ -149,7 +156,7 @@ export class BattleManager {
   /** Uses the chosen skill, or picks one automatically when no id is given (balance sim). */
   useDadSkill(state: GameState, skillId?: string): BattleTurnResult {
     const chosen = skillId
-      ? getUnlockedDadSkills(state.player.level).find((candidate) => candidate.id === skillId)
+      ? getUnlockedDadSkills(state.player.level, state).find((candidate) => candidate.id === skillId)
       : undefined;
     const skill = chosen ?? chooseDadSkill(state);
 
@@ -216,15 +223,31 @@ export class BattleManager {
       };
     }
 
-    const attack = pick(this.requireResolved().attackPattern);
+    const pressure = this.requireResolved().pressure;
+    let attack = pick(this.requireResolved().attackPattern);
+    let gauge = "";
+    if (pressure) {
+      this.pressureTurns += 1;
+      if (this.pressureTurns >= pressure.every) {
+        attack = pressure.attack;
+        this.pressureTurns = 0;
+      }
+      if (this.pressureTurns === pressure.every - 1 && pressure.warn) gauge = `\n${pressure.warn}`;
+    }
     const damage = this.applyEnemyAttack(state, enemy, attack);
     const inflicted = this.rollInflict(state);
 
     return {
       ...this.getSnapshot(state),
-      message: `${attack.actor ?? enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}`,
+      message: `${attack.actor ?? enemy.name} ${attack.message}.\n${damage} damage.${inflicted ? `\n${inflicted}` : ""}${state.player.hp > 0 ? gauge : ""}`,
       defeated: state.player.hp <= 0,
     };
+  }
+
+  /** Pressure counter for the enemy panel, e.g. "PRESSURE 3/5". Undefined without one. */
+  get pressureGauge(): string | undefined {
+    const pressure = this.resolved?.pressure;
+    return pressure ? `${pressure.gauge ?? "PRESSURE"} ${this.pressureTurns}/${pressure.every}` : undefined;
   }
 
   /** Maybe leave a lasting status after a hit. Returns the message, if any. */
@@ -302,6 +325,7 @@ export class BattleManager {
       this.nextPhase += 1;
       if (phase.attackPattern) resolved.attackPattern = phase.attackPattern;
       if (phase.heal) this.enemyHp = Math.min(enemy.hp, this.enemyHp + phase.heal);
+      if (phase.pressureEvery && resolved.pressure) resolved.pressure = { ...resolved.pressure, every: phase.pressureEvery };
       started.push(phase);
     }
     return started;
@@ -333,7 +357,7 @@ export class BattleManager {
       const joke = getBattleDadJoke();
       message = joke ? `Dad uses Dad Joke!\n"${joke}"` : `Dad uses Dad Joke! ${message}`;
     } else if (action === "dadSkill" && skill) {
-      message = `Dad uses ${skill.name}! ${message}`;
+      message = `Dad uses ${skill.name}! ${skill.messages?.length ? pick(skill.messages) : message}`;
     }
 
     const weakness = action === "dadSkill" && skill ? getSkillMultiplier(skill, this.requireEnemy()) : 1;

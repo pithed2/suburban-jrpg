@@ -1,11 +1,11 @@
 /**
  * Headless quest walkthrough. Drives the real event scripts from src/data with
- * a fake host and checks each beat of quests 1 to 4. Run: npm run check
+ * a fake host and checks each beat of quests 1 to 5. Run: npm run check
  *
  * It does not draw anything. Battles resolve to the outcome the test picks.
  */
 import { areas } from "../src/game/areaData";
-import { BattleManager } from "../src/game/BattleManager";
+import { BattleManager, resolveEnemy } from "../src/game/BattleManager";
 import { enemies, getEnemy, items } from "../src/game/content";
 import { matches, type Condition } from "../src/game/engine/conditions";
 import { ScriptRunner, type Action, type BattleOutcome, type DialogueLine, type Rule, type ScriptHost } from "../src/game/engine/script";
@@ -13,6 +13,7 @@ import { quests, repairQuestProgress } from "../src/game/quests";
 import { CodeMatcher, gestureToken, KEYBOARD_CODE, TOUCH_CODE, type CodeToken } from "../src/game/devCode";
 import { applyQuestsDone, buildQuestJumpState, jumpableQuestNumbers } from "../src/game/devJump";
 import { createInitialGameState, type GameState } from "../src/game/state";
+import { getUnlockedDadSkills } from "../src/game/dadSkills";
 import { carriedGear, describeGear, equipGear, gearSpecials, normalizeGear, ownsGear, stashSpareGear } from "../src/game/gear";
 import { checkMaps } from "./check-maps";
 import { validateContent } from "./validate-data";
@@ -71,6 +72,13 @@ const bathroomLocked = () => {
   const door = areas.find((area) => area.id === "bathroom")?.hotspots?.find((spot) => spot.id === "door:bathroom");
   return Boolean(door?.door && matches(state, door.when));
 };
+
+/** A locked-door hotspot's lock condition, as the field reads it. */
+const doorLocked = (areaId: string, id: string) => {
+  const door = areas.find((area) => area.id === areaId)?.hotspots?.find((spot) => spot.id === id);
+  return Boolean(door?.door && matches(state, door.when));
+};
+const mechDoorLocked = () => doorLocked("basement", "door:mechanical");
 
 async function main(): Promise<void> {
   console.log("Data references");
@@ -334,11 +342,71 @@ async function main(): Promise<void> {
   check("Hydra victory: step return-to-wife-gutters, back to the yard", state.flags.hydraDefeated && state.flags.guttersCleaned && step() === "return-to-wife-gutters" && host.gotos[0] === "FrontYardScene:roof");
   await at("house", "wife");
   check("wife finishes quest 4", state.flags.guttersFixed && state.completedQuestIds.includes("clean-gutters") && said("water heater"));
+  check("quest 5 starts at open-mechanical", state.quest.questId === "hot-water" && step() === "open-mechanical" && said("I can do it myself"));
   snap(5);
   await at("house", "wife");
-  check("wife after quest 4 just checks in", said("socks"));
+  check("wife points at the MECHANICAL door", said("Behind the door that says MECHANICAL"));
   await at("house", "frontdoor");
   check("after quest 4 the front door still opens on the yard", host.gotos[0] === "FrontYardScene:house");
+
+  console.log("Quest 5: Bring Back Hot Water");
+  await at("basement", "enter");
+  check("basement revisit intro names the door and the headlamp", said("MECHANICAL") && said("headlamp") && state.flags.seenBasementQ5);
+  check("MECHANICAL door is shut before Dad tries it", mechDoorLocked());
+  await at("basement", "door:mechanical");
+  check("door was painted shut: opens, step defeat-tank", !mechDoorLocked() && step() === "defeat-tank" && said("painted shut"));
+  await at("mechanical", "enter");
+  check("dark room intro, no headlamp yet", state.flags.seenMechanical && said("camping bin"));
+  await at("mechanical", "tank");
+  check("no headlamp: Dad cannot find the Tank, no battle", host.battles.length === 0 && said("forehead"));
+  await at("basement", "chest:camping-bin");
+  check("camping bin gives the headlamp once", state.player.inventory.includes("headlamp") && state.openedChestIds.includes("basement:camping-bin"));
+  await at("basement", "chest:camping-bin");
+  check("camping bin second time", said("no stakes") && state.player.inventory.filter((id) => id === "headlamp").length === 1);
+
+  host.nextOutcome = "defeat";
+  await at("mechanical", "tank");
+  check("first look at the Tank asks for the manual and the drain", state.flags.tankSeen && state.flags.manualAsked && said("always a manual") && said("drain it first"));
+  check("Tank defeat wakes Dad in the living room", host.battles[0] === "the-tank" && host.gotos[0] === "NeighborhoodScene:recliner" && !state.flags.tankDefeated);
+  host.nextOutcome = "victory";
+
+  await at("house", "wife");
+  check("wife hints at the crawlspace boxes", said("crawlspace"));
+  await at("archive", "enter");
+  check("archive intro", state.flags.seenArchive && said("archive"));
+  await at("archive", "important-box");
+  check("IMPORTANT box gives the Owner's Manual", state.flags.foundManual && state.player.inventory.includes("owners-manual"));
+  await at("archive", "important-box");
+  check("IMPORTANT box once", state.player.inventory.filter((id) => id === "owners-manual").length === 1 && said("Zip drive"));
+  await at("mechanical", "drain-valve");
+  check("drain valve: 10 feet of hose is not enough, no battle", host.battles.length === 0 && said("Thirty feet") && state.flags.drainAsked);
+  await at("basement", "coffee-can");
+  check("coffee can gives the hose coupler once asked", state.player.inventory.includes("hose-coupler") && said("Female to female"));
+  await at("mechanical", "drain-valve");
+  check("coupler but no long hose: still no battle", host.battles.length === 0 && said("Archive"));
+  await at("archive", "hose-reel");
+  check("hose reel gives the old garden hose", state.player.inventory.includes("old-garden-hose") && state.flags.foundOldHose);
+  await at("archive", "hose-reel");
+  check("hose reel once", state.player.inventory.filter((id) => id === "old-garden-hose").length === 1 && said("empty hose reel"));
+  host.nextOutcome = "defeat";
+  await at("mechanical", "drain-valve");
+  check("drain valve defeat: not drained", host.battles[0] === "corroded-drain-valve" && !state.flags.tankDrained);
+  host.nextOutcome = "victory";
+  await at("mechanical", "drain-valve");
+  check("drain valve beaten: the Tank is drained", state.flags.tankDrained && said("runs clear"));
+  await at("mechanical", "drain-valve");
+  check("drained: no second valve fight", host.battles.length === 0 && said("Righty tighty"));
+
+  await at("mechanical", "tank");
+  check("Tank fight opens the manual and sloshes hollow", host.battles[0] === "the-tank" && said("opens the Owner's Manual") && said("Hollow") && !said("always a manual"));
+  check("Tank victory: step return-to-wife-water", state.flags.tankDefeated && step() === "return-to-wife-water");
+  await at("mechanical", "tank");
+  check("after the Tank: no second fight", host.battles.length === 0 && said("Hot water"));
+  await at("house", "wife");
+  check("wife finishes quest 5", state.flags.hotWaterFixed && state.completedQuestIds.includes("hot-water") && said("WiFi"));
+  snap(6);
+  await at("house", "wife");
+  check("wife after quest 5 just checks in", said("forty-minute shower"));
 
   console.log("Quest 3 from an old save that finished quest 2");
   {
@@ -367,6 +435,28 @@ async function main(): Promise<void> {
     check("quest 3 save: front door still drives to Dome Hepot", host.gotos[0] === "HDCutScene");
     await at("house", "wife");
     check("wife starts quest 4 on an old save", state.quest.questId === "clean-gutters" && step() === "check-gutters");
+  }
+
+  console.log("Quest 5 from an old save that finished quest 4");
+  {
+    Object.assign(state, createInitialGameState());
+    state.flags.guttersFixed = true;
+    state.flags.hydraDefeated = true;
+    state.completedQuestIds = ["fix-dryer", "fix-bathroom", "reclaim-lawn", "clean-gutters"];
+    state.quest = { questId: "clean-gutters", activeStepId: "return-to-wife-gutters", completedStepIds: ["return-to-wife-gutters"] };
+    await at("house", "wife");
+    check("wife starts quest 5 on an old save", state.quest.questId === "hot-water" && step() === "open-mechanical" && said("socks"));
+  }
+
+  console.log("MECHANICAL door before quest 5");
+  {
+    Object.assign(state, createInitialGameState());
+    await at("basement", "door:mechanical");
+    check("door stays shut during quest 1", mechDoorLocked() && said("not going to start today"));
+    await at("basement", "chest:camping-bin");
+    check("camping bin gives nothing before quest 5", !state.player.inventory.includes("headlamp") && said("Not today"));
+    await at("basement", "coffee-can");
+    check("coffee can gives nothing before quest 5", !state.player.inventory.includes("hose-coupler"));
   }
 
   console.log("Back door before quest 3");
@@ -428,6 +518,7 @@ async function main(): Promise<void> {
   check("unlocking with the plunger in hand goes to inspect-toilet", !bathroomLocked() && step() === "inspect-toilet" && state.quest.completedStepIds.includes("find-plunger"));
 
   checkBossPhases();
+  checkTank();
   checkDevJump();
   checkDevCode();
 
@@ -513,6 +604,58 @@ function checkBossPhases(): void {
 }
 
 /** The dev menu code: exact sequence, time window, gestures. */
+/** The Tank: pressure counter, the manual, the boiling phase, and Call Dave. */
+function checkTank(): void {
+  console.log("The Tank and Call Dave");
+  const tank = { ...getEnemy("the-tank"), dodgeChance: 0 };
+  const blast = tank.pressure!.attack.message;
+  const turns = (s: GameState, n: number) => {
+    const battle = new BattleManager();
+    battle.start({ ...tank, initiative: { ...tank.initiative, baseAmbushChance: 0, maxAmbushChance: 0 } }, s);
+    const out: string[] = [];
+    for (let i = 0; i < n; i++) { s.player.hp = 999; out.push(battle.useEnemyTurn(s).message); }
+    return { out, battle };
+  };
+  const s = createInitialGameState();
+  Object.assign(s.player, { level: 14, maxHp: 999, hp: 999 });
+  const plain = turns(s, 10).out;
+  check("relief valve blast on turns 5 and 10 only", plain.map((m, i) => (m.includes(blast) ? i + 1 : 0)).filter(Boolean).join(",") === "5,10", plain.join(" | "));
+  check("warning line the turn before the blast", plain[3].includes("whistle") && !plain[2].includes("whistle"));
+  const gauge = turns(s, 3).battle.pressureGauge;
+  check("enemy panel shows the counter", gauge === "PRESSURE 3/5", String(gauge));
+
+  const m = createInitialGameState();
+  Object.assign(m.player, { level: 14, maxHp: 999, hp: 999 });
+  m.player.inventory.push("owners-manual");
+  const read = turns(m, 12);
+  check("with the manual: no blast and no counter", read.out.every((msg) => !msg.includes(blast)) && read.battle.pressureGauge === undefined);
+  const drained = createInitialGameState();
+  drained.flags.tankDrained = true;
+  const softer = resolveEnemy(tank, drained);
+  check("drained: softer Tank, blast still on", softer.defenseScale < 1 && softer.heroDamageScale > 1 && softer.pressure !== undefined);
+
+  // Boiling phase at 40%: the blast comes every 4 turns from then on.
+  const b = createInitialGameState();
+  Object.assign(b.player, { level: 25, strength: 400, maxHp: 999, hp: 999 });
+  const battle = new BattleManager();
+  battle.start({ ...tank, hp: 1000, initiative: { ...tank.initiative, baseAmbushChance: 0, maxAmbushChance: 0 } }, b);
+  let phase: string | undefined;
+  for (let i = 0; i < 40 && !phase; i++) phase = battle.useFight(b).phases?.[0]?.texture;
+  const after: number[] = [];
+  for (let i = 1; i <= 8; i++) { b.player.hp = 999; if (battle.useEnemyTurn(b).message.includes(blast)) after.push(i); }
+  check("boiling phase swaps the art and speeds up the blast", phase === "the-tank-hot" && after.join(",") === "4,8", `${phase} ${after.join(",")}`);
+
+  const dave = createInitialGameState();
+  Object.assign(dave.player, { level: 13 });
+  check("Call Dave needs Dave's favor (the drone)", !getUnlockedDadSkills(13, dave).some((skill) => skill.id === "call-dave"));
+  dave.flags.droneReturned = true;
+  check("Call Dave at LV13 after the drone", getUnlockedDadSkills(13, dave).some((skill) => skill.id === "call-dave") && !getUnlockedDadSkills(12, dave).some((skill) => skill.id === "call-dave"));
+  const hit = new BattleManager();
+  dave.player.dadPoints = 50;
+  hit.start({ ...tank, initiative: { ...tank.initiative, baseAmbushChance: 0, maxAmbushChance: 0 } }, dave);
+  check("Call Dave uses its own lines", /Dave/.test(hit.useDadSkill(dave, "call-dave").message));
+}
+
 function checkDevCode(): void {
   console.log("Dev menu code");
   const feed = (code: CodeToken[], tokens: CodeToken[], gap = 200) => {

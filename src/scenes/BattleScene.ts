@@ -368,7 +368,7 @@ export class BattleScene extends Phaser.Scene {
   // ── Dad Skills picker ──────────────────────────────────────────────────────
 
   private openSkills(): void {
-    this.skillChoices = getUnlockedDadSkills(this.state.player.level);
+    this.skillChoices = getUnlockedDadSkills(this.state.player.level, this.state);
     this.phase = "skill";
     // Keep the cursor on the last skill used while Dad can still afford it,
     // otherwise start on the first affordable one.
@@ -501,7 +501,8 @@ export class BattleScene extends Phaser.Scene {
     const status = statusLabel(this.state, "\n");
     // Love points and XP live in the menu; the battle panel keeps what a fight needs.
     setPixelText(this.statusText, `${p.name || "DAD"}\nLV ${p.level}\nHP ${snap.heroHp}/${snap.heroMaxHp}\nDP ${p.dadPoints}/${p.maxDadPoints}${status ? `\n${status.split("\n")[0]}` : ""}`);
-    setPixelText(this.enemyText, `${snap.enemy.name}\nHP ${snap.enemyHp}/${snap.enemyMaxHp}`);
+    const gauge = this.battle.pressureGauge;
+    setPixelText(this.enemyText, `${snap.enemy.name}\nHP ${snap.enemyHp}/${snap.enemyMaxHp}${gauge ? `\n${gauge}` : ""}`);
     this.enemySprite.setAlpha(snap.enemyHp <= 0 ? 0.25 : 1);
   }
 

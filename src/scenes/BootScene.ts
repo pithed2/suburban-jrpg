@@ -81,6 +81,21 @@ export class BootScene extends Phaser.Scene {
     this.load.image("downspout-hydra-p2", `${V14}/downspout_hydra_p2.png`);
     this.load.image("downspout-hydra-p3", `${V14}/downspout_hydra_p3.png`);
     this.load.image("downspout-hydra-world", `${V14}/downspout_hydra_world.png`);
+    // Quest 5. PLACEHOLDER cards (scripts/art/quest5_art.py) until Andy's v1.4 art lands.
+    // To swap one in: put Andy's PNG in v14/ and change its path here. The key stays.
+    const Q5 = "/assets-active/enemies/placeholder";
+    this.load.image("rust-flake", `${V14}/rust_flake.png`); // Andy, 2026-12-09
+    this.load.image("pilot-light-imp", `${V14}/pilot_light_imp.png`); // Andy, 2026-12-09
+    this.load.image("flue-backdraft", `${Q5}/flue_backdraft.png`);
+    this.load.image("rotten-egg-wisp", `${Q5}/rotten_egg_wisp.png`);
+    this.load.image("anode-rod-wyrm", `${Q5}/anode_rod_wyrm.png`);
+    this.load.image("warm-spot", `${Q5}/warm_spot.png`);
+    this.load.image("sediment-golem", `${Q5}/sediment_golem.png`);
+    this.load.image("corroded-drain-valve", `${Q5}/corroded_drain_valve.png`);
+    this.load.image("the-tank", `${Q5}/the_tank.png`);
+    this.load.image("the-tank-hot", `${Q5}/the_tank_hot.png`);
+    this.load.image("the-tank-world", `${Q5}/the_tank_world.png`);
+    this.load.spritesheet("mechanical-tiles", "/assets-active/tilesets/mechanical_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("utility-tiles", "/assets-active/tilesets/utility_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("store-tiles", "/assets-active/tilesets/store_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("house-tiles", "/assets-active/tilesets/house_16x16.png", { frameWidth: 16, frameHeight: 16 });

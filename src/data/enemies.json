@@ -1924,5 +1924,580 @@
         "banter": "downspoutHydraScooped"
       }
     ]
+  },
+  {
+    "id": "rust-flake",
+    "name": "Rust Flake",
+    "battleTexture": "rust-flake",
+    "level": 12,
+    "hp": 88,
+    "attack": 40,
+    "agility": 18,
+    "dodgeChance": 0.03,
+    "xpReward": 52,
+    "cashReward": 30,
+    "emotionalMeaning": "Eleven years of neglect, one flake at a time",
+    "attackPattern": [
+      {
+        "message": "flakes off onto Dad's arm",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 30
+      },
+      {
+        "message": "scrapes like old sandpaper",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      },
+      {
+        "message": "gets in Dad's eye",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad knocks the rust loose. Orange dust everywhere.",
+        "effectLabel": "flaked",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 22,
+        "message": "The flake does not care. It is rust.",
+        "effectLabel": "crumbles"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.08,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.2,
+      "ambushMessage": "A Rust Flake peels off a pipe and turns around."
+    },
+    "drops": [
+      {
+        "item": "cold-coffee",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "pilot-light-imp",
+    "name": "Pilot Light Imp",
+    "battleTexture": "pilot-light-imp",
+    "level": 12,
+    "hp": 76,
+    "attack": 40,
+    "agility": 34,
+    "dodgeChance": 0.22,
+    "xpReward": 58,
+    "cashReward": 34,
+    "emotionalMeaning": "Flickers. Never quite goes out",
+    "attackPattern": [
+      {
+        "message": "flickers into Dad's eyebrows",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 30
+      },
+      {
+        "message": "ignites with a soft whump",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "dances out of reach, then singes",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 29
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad swings at the flame. Part of the flame was there.",
+        "effectLabel": "flickered",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The imp gutters, then grins.",
+        "effectLabel": "flickers"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.12,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.24,
+      "ambushMessage": "A little blue flame hops out of the furnace grate."
+    }
+  },
+  {
+    "id": "flue-backdraft",
+    "name": "Flue Backdraft",
+    "battleTexture": "flue-backdraft",
+    "level": 13,
+    "hp": 110,
+    "attack": 42,
+    "agility": 22,
+    "dodgeChance": 0.05,
+    "xpReward": 66,
+    "cashReward": 38,
+    "emotionalMeaning": "The exhaust is supposed to go UP the vent pipe",
+    "attackPattern": [
+      {
+        "message": "puffs soot in Dad's face",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "comes back down the vent pipe the wrong way",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      },
+      {
+        "message": "blows warm, stale air at Dad",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad swings through the soot cloud. Now Dad is sooty.",
+        "effectLabel": "scattered",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The backdraft puffs right back.",
+        "effectLabel": "puffed"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.1,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.22,
+      "ambushMessage": "The vent pipe coughs. A cloud of soot comes down instead of up."
+    }
+  },
+  {
+    "id": "sediment-golem",
+    "name": "Sediment Golem",
+    "battleTexture": "sediment-golem",
+    "level": 13,
+    "hp": 150,
+    "attack": 44,
+    "agility": 14,
+    "dodgeChance": 0.02,
+    "xpReward": 70,
+    "cashReward": 42,
+    "emotionalMeaning": "Made of 11 years of minerals",
+    "attackPattern": [
+      {
+        "message": "slams down a fist of limescale",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      },
+      {
+        "message": "shakes off a cloud of grit",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 31
+      },
+      {
+        "message": "settles onto Dad's foot",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 28,
+        "message": "Dad chips at the mineral crust. A chunk falls off.",
+        "effectLabel": "chipped",
+        "damageByWeapon": {
+          "pipe-wrench": 32
+        }
+      },
+      "dadSkill": {
+        "damage": 22,
+        "message": "Minerals do not have feelings. Or ears.",
+        "effectLabel": "unmoved"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.06,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.18,
+      "ambushMessage": "The floor grinds. A pile of white crust stands up."
+    }
+  },
+  {
+    "id": "rotten-egg-wisp",
+    "name": "Rotten Egg Wisp",
+    "battleTexture": "rotten-egg-wisp",
+    "level": 14,
+    "hp": 118,
+    "attack": 46,
+    "agility": 26,
+    "dodgeChance": 0.06,
+    "xpReward": 74,
+    "cashReward": 44,
+    "emotionalMeaning": "The smell they add to gas so you notice. Dad noticed",
+    "attackPattern": [
+      {
+        "message": "drifts up Dad's nose",
+        "damage": 32,
+        "damageMin": 31,
+        "damageMax": 33
+      },
+      {
+        "message": "smells exactly like a hard-boiled egg left in a car",
+        "damage": 33,
+        "damageMin": 32,
+        "damageMax": 34
+      },
+      {
+        "message": "lingers. It always lingers",
+        "damage": 31,
+        "damageMin": 30,
+        "damageMax": 32
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad waves his arms at the smell. It moves. It comes back.",
+        "effectLabel": "wafted",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "Dad holds his breath and tries anyway.",
+        "effectLabel": "held breath"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.1,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.22,
+      "ambushMessage": "Dad sniffs. Is that... eggs? Why does the basement smell like eggs?"
+    },
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.15
+    }
+  },
+  {
+    "id": "anode-rod-wyrm",
+    "name": "Anode Rod Wyrm",
+    "battleTexture": "anode-rod-wyrm",
+    "level": 15,
+    "hp": 170,
+    "attack": 48,
+    "agility": 28,
+    "dodgeChance": 0.04,
+    "xpReward": 104,
+    "cashReward": 62,
+    "emotionalMeaning": "It gave its life to protect the tank. It wants that back",
+    "attackPattern": [
+      {
+        "message": "coils around Dad's leg",
+        "damage": 35,
+        "damageMin": 34,
+        "damageMax": 36
+      },
+      {
+        "message": "strikes with its hex-nut head",
+        "damage": 36,
+        "damageMin": 35,
+        "damageMax": 37
+      },
+      {
+        "message": "sheds corroded scale",
+        "damage": 34,
+        "damageMin": 33,
+        "damageMax": 35
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad wrenches at the coil. Magnesium flakes fly.",
+        "effectLabel": "bent",
+        "damageByWeapon": {
+          "pipe-wrench": 34
+        }
+      },
+      "dadSkill": {
+        "damage": 26,
+        "message": "The wyrm sacrificed itself once. It is not doing that again.",
+        "effectLabel": "pitted"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.12,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.24,
+      "ambushMessage": "A long, pitted rod uncoils from the dark."
+    },
+    "drops": [
+      {
+        "item": "grilled-bratwurst",
+        "chance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "warm-spot",
+    "name": "Warm Spot",
+    "battleTexture": "warm-spot",
+    "level": 12,
+    "hp": 14,
+    "attack": 8,
+    "agility": 52,
+    "dodgeChance": 0.55,
+    "xpReward": 320,
+    "cashReward": 110,
+    "emotionalMeaning": "Every Midwestern basement has one",
+    "attackPattern": [
+      {
+        "message": "is pleasantly warm at Dad",
+        "damage": 8,
+        "damageMin": 8,
+        "damageMax": 8
+      },
+      {
+        "message": "radiates smugly",
+        "damage": 8,
+        "damageMin": 8,
+        "damageMax": 8
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 11,
+        "message": "Dad steps on the warm spot. It is nice. He swings anyway.",
+        "effectLabel": "stepped on",
+        "damageByWeapon": {
+          "pipe-wrench": 15
+        }
+      },
+      "dadSkill": {
+        "damage": 8,
+        "message": "The Warm Spot drifts a little to the left.",
+        "effectLabel": "drifted"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.02,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.13999999999999999,
+      "ambushMessage": "Dad stops. This one spot on the floor is warm. Why is it warm?"
+    },
+    "skillMultiplier": {
+      "*": 0.25
+    },
+    "fleeChance": 0.3,
+    "fleeMessage": "The Warm Spot drifts under a duct and is gone. It is cold here now."
+  },
+  {
+    "id": "corroded-drain-valve",
+    "name": "Corroded Drain Valve",
+    "battleTexture": "corroded-drain-valve",
+    "level": 14,
+    "hp": 370,
+    "attack": 46,
+    "agility": 20,
+    "dodgeChance": 0.04,
+    "xpReward": 280,
+    "cashReward": 160,
+    "emotionalMeaning": "Nobody has turned it since 2014. It has forgotten how",
+    "attackPattern": [
+      {
+        "message": "refuses to turn. Dad's knuckles pay for it",
+        "damage": 34,
+        "damageMin": 33,
+        "damageMax": 36
+      },
+      {
+        "message": "spits a jet of rusty water",
+        "damage": 35,
+        "damageMin": 34,
+        "damageMax": 37
+      },
+      {
+        "message": "drips on Dad's sock. Just the one sock",
+        "damage": 33,
+        "damageMin": 32,
+        "damageMax": 35
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 28,
+        "message": "Dad leans on the valve handle with his whole body.",
+        "effectLabel": "cranked",
+        "damageByWeapon": {
+          "pipe-wrench": 32
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The valve does not care about Dad's feelings.",
+        "effectLabel": "stuck"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.06,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.18,
+      "ambushMessage": "Dad grabs the drain valve. The drain valve grabs back."
+    },
+    "boss": true,
+    "music": "boss",
+    "banter": "drainValve",
+    "inflicts": {
+      "status": "wobbly",
+      "chance": 0.15
+    },
+    "phases": [
+      {
+        "atHpFraction": 0.4,
+        "message": "The handle gives a quarter turn. Brown water dribbles out.\nThe valve is losing.",
+        "attackPattern": [
+          {
+            "message": "dribbles",
+            "damage": 28,
+            "damageMin": 27,
+            "damageMax": 30
+          },
+          {
+            "message": "squeaks in protest",
+            "damage": 29,
+            "damageMin": 28,
+            "damageMax": 31
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-tank",
+    "name": "The Tank",
+    "battleTexture": "the-tank",
+    "level": 15,
+    "hp": 440,
+    "attack": 52,
+    "agility": 24,
+    "dodgeChance": 0.04,
+    "xpReward": 520,
+    "cashReward": 260,
+    "emotionalMeaning": "Forty gallons. Eleven years. One bad attitude",
+    "attackPattern": [
+      {
+        "message": "rumbles and spits scalding water",
+        "damage": 29,
+        "damageMin": 28,
+        "damageMax": 31
+      },
+      {
+        "message": "clanks its burner door at Dad",
+        "damage": 30,
+        "damageMin": 29,
+        "damageMax": 32
+      },
+      {
+        "message": "glares with its pressure gauge",
+        "damage": 28,
+        "damageMin": 27,
+        "damageMax": 30
+      }
+    ],
+    "actionResponses": {
+      "fight": {
+        "damage": 30,
+        "message": "Dad hits the tank. It rings like a church bell.",
+        "effectLabel": "clang",
+        "damageByWeapon": {
+          "two-hands": 6,
+          "leaf-blower": 24,
+          "flat-edge-spade": 22,
+          "pipe-wrench": 36
+        }
+      },
+      "dadSkill": {
+        "damage": 24,
+        "message": "The Tank is forty gallons of not listening.",
+        "effectLabel": "sloshed"
+      }
+    },
+    "initiative": {
+      "baseAmbushChance": 0.03,
+      "levelAdvantageBonus": 0.03,
+      "maxAmbushChance": 0.15,
+      "ambushMessage": "The Tank's burner lights with a WHUMP. It knew Dad was coming."
+    },
+    "boss": true,
+    "music": "boss-tank",
+    "banter": "theTank",
+    "pressure": {
+      "every": 5,
+      "gauge": "PRESSURE",
+      "warn": "The Tank shudders. The relief valve starts to whistle.",
+      "attack": {
+        "message": "opens its relief valve. RELIEF VALVE BLAST",
+        "damage": 54,
+        "damageMin": 52,
+        "damageMax": 56
+      }
+    },
+    "phases": [
+      {
+        "atHpFraction": 0.4,
+        "texture": "the-tank-hot",
+        "pressureEvery": 4,
+        "message": "The burner roars. The Tank glows at the seams.\nThe pressure builds faster now."
+      }
+    ],
+    "modifiers": [
+      {
+        "when": {
+          "items": [
+            "owners-manual"
+          ]
+        },
+        "startMessage": "Dad opens the Owner's Manual to page 14. He turns the T&P valve a quarter turn.\nThe Tank sighs like an old man sitting down.\nMANUAL: no Relief Valve Blast.",
+        "noPressure": true,
+        "banter": "theTankManual"
+      },
+      {
+        "when": {
+          "flags": [
+            "tankDrained"
+          ]
+        },
+        "startMessage": "No sediment left. The Tank rings hollow when it moves.\nDRAINED: the Tank is softer and Dad hits harder.",
+        "defenseScale": 0.6,
+        "heroDamageScale": 1.3
+      }
+    ]
   }
 ]

@@ -5,6 +5,11 @@
 export const W = 1; // wall
 export const F = 2; // floor (walkable)
 export const X = 3; // exit tile — triggers return to NeighborhoodScene
+export const M = 4; // doorway into the Mechanical Room (quest 5)
+
+/** The MECHANICAL door (a locked-door hotspot in basement.json) and the doorway past it. */
+export const MECH_DOOR: [number, number] = [42, 6];
+export const MECH_EXIT: [number, number] = [42, 5];
 
 // 49 x 33 so the sump pit (east) and crawlspace (south) keep one brick tile
 // between their floor and the outer edge. At 48 x 32 they ran into it.
@@ -52,6 +57,10 @@ function buildBasementMap(): number[][] {
   h(27, 23, 35);
   room(14, 25, 22, 30);   // crawlspace
   v(14, 23, 24);          // crawlspace back door to the shelf room
+
+  // Quest 5: the MECHANICAL door in the old furnace room's north wall.
+  map[MECH_DOOR[1]][MECH_DOOR[0]] = F;
+  map[MECH_EXIT[1]][MECH_EXIT[0]] = M;
 
   return map;
 }

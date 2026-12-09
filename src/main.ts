@@ -13,6 +13,8 @@ import { HardwareStoreScene } from "./scenes/HardwareStoreScene";
 import { NameEntryScene } from "./scenes/NameEntryScene";
 import { NeighborhoodScene } from "./scenes/NeighborhoodScene";
 import { RoofScene } from "./scenes/RoofScene";
+import { MechanicalRoomScene } from "./scenes/MechanicalRoomScene";
+import { ArchiveScene } from "./scenes/ArchiveScene";
 import { StoryIntroScene } from "./scenes/StoryIntroScene";
 import { TileRoomScene } from "./scenes/TileRoomScene";
 import { TitleScene } from "./scenes/TitleScene";
@@ -45,7 +47,7 @@ const config: Phaser.Types.Core.GameConfig = {
     height: SCREEN.h,
     zoom: currentZoom(),
   },
-  scene: [BootScene, TitleScene, NameEntryScene, StoryIntroScene, NeighborhoodScene, BasementScene, GarageScene, TileRoomScene, HDCutScene, HardwareStoreScene, BathroomScene, BackyardScene, TunnelScene, FrontYardScene, DaveGarageScene, RoofScene, BattleScene, DevMenuScene],
+  scene: [BootScene, TitleScene, NameEntryScene, StoryIntroScene, NeighborhoodScene, BasementScene, GarageScene, TileRoomScene, HDCutScene, HardwareStoreScene, BathroomScene, BackyardScene, TunnelScene, FrontYardScene, DaveGarageScene, RoofScene, MechanicalRoomScene, ArchiveScene, BattleScene, DevMenuScene],
 };
 
 logger.info("starting game", { width: SCREEN.w, height: SCREEN.h, touch: SCREEN.touch, zoom: currentZoom() });

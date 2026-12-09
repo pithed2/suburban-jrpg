@@ -87,6 +87,37 @@
   },
   "hotspots": [
     {
+      "id": "door:mechanical",
+      "col": 42,
+      "row": 6,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "mechDoorOpen"
+        ]
+      }
+    },
+    {
+      "id": "chest:camping-bin",
+      "col": 36,
+      "row": 24,
+      "radius": 1.6,
+      "solid": true,
+      "chest": {
+        "id": "basement:camping-bin",
+        "frame": 4
+      }
+    },
+    {
+      "id": "coffee-can",
+      "col": 21,
+      "row": 26,
+      "radius": 1.4,
+      "solid": true
+    },
+    {
       "id": "coil",
       "col": 32,
       "row": 19,
@@ -972,6 +1003,73 @@
               [
                 "SYSTEM",
                 "Into the bag. {menu} > EQUIP to compare and wield it."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "door:mechanical": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A steel door. A sign: MECHANICAL."
+              ],
+              [
+                "NARRATOR",
+                "Dad has never opened this door. He is not going to start today."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "chest:camping-bin": [
+      {
+        "when": {
+          "opened": [
+            "basement:camping-bin"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The camping bin. A tent with no stakes. Stakes with no tent."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The camping bin. Dad's from the one trip. A tent, a lantern with no batteries, a headlamp."
+              ],
+              [
+                "NARRATOR",
+                "Not today. Today is not a camping day."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "coffee-can": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Washers, nipples, a thing. Dad shakes it. It sounds expensive."
               ]
             ]
           }

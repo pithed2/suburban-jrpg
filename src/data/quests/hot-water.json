@@ -1,0 +1,519 @@
+{
+  "id": "hot-water",
+  "title": "Bring Back Hot Water",
+  "countdownLabel": "8 DAYS UNTIL ARRIVAL",
+  "devJump": {
+    "start": {
+      "level": 12,
+      "weapon": "leaf-blower",
+      "armor": "good-hoodie",
+      "inventory": [
+        "leftover-pizza",
+        "energy-drink",
+        "cold-coffee"
+      ],
+      "cash": 150,
+      "completedSteps": [
+        "talk-to-wife-water"
+      ],
+      "step": "open-mechanical"
+    },
+    "done": {
+      "flags": {
+        "seenBasementQ5": true,
+        "mechDoorOpen": true,
+        "foundHeadlamp": true,
+        "seenMechanical": true,
+        "tankSeen": true,
+        "manualAsked": true,
+        "seenArchive": true,
+        "foundManual": true,
+        "drainAsked": true,
+        "foundOldHose": true,
+        "foundCoupler": true,
+        "tankDrained": true,
+        "tankDefeated": true,
+        "hotWaterFixed": true
+      },
+      "openChests": [
+        "basement:camping-bin"
+      ],
+      "items": [
+        "headlamp",
+        "owners-manual",
+        "old-garden-hose",
+        "hose-coupler"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "talk-to-wife-water",
+      "label": "Talk to wife"
+    },
+    {
+      "id": "open-mechanical",
+      "label": "Find the water heater"
+    },
+    {
+      "id": "defeat-tank",
+      "label": "Fix the water heater"
+    },
+    {
+      "id": "return-to-wife-water",
+      "label": "Return to wife"
+    }
+  ],
+  "defeat": {
+    "lines": [
+      [
+        "WIFE",
+        "You smell like a basement. Like the BOTTOM of a basement."
+      ]
+    ],
+    "hints": [
+      {
+        "when": {
+          "notItems": [
+            "headlamp"
+          ]
+        },
+        "text": "You can't fix what you can't see. Your headlamp is in the camping bin. By the sump."
+      },
+      {
+        "when": {
+          "notItems": [
+            "owners-manual"
+          ],
+          "flags": [
+            "tankSeen"
+          ]
+        },
+        "text": "Did you read the manual? The old owner kept every manual. Crawlspace. Behind the furnace."
+      },
+      {
+        "when": {
+          "notItems": [
+            "pipe-wrench"
+          ]
+        },
+        "text": "Dome Hepot has a Pipe Wrench. A big one. You've been looking at it for years."
+      },
+      {
+        "when": {
+          "notFlags": [
+            "tankDrained"
+          ],
+          "flags": [
+            "tankSeen"
+          ]
+        },
+        "text": "Your video guy drained his first. Our hose is ten feet. You'll need more hose. And one of those brass things."
+      },
+      {
+        "when": {
+          "notItems": [
+            "reading-glasses"
+          ]
+        },
+        "text": "Get reading glasses. You squint at the TV. You squint at me."
+      },
+      {
+        "text": "The deep pipes on the left are mean. Get stronger before the tank. Pack bratwurst."
+      }
+    ]
+  },
+  "events": {
+    "house:wife": [
+      {
+        "when": {
+          "flags": [
+            "hotWaterFixed"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "I took a forty-minute shower. I'm not sorry."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "tankDefeated"
+          ]
+        },
+        "do": [
+          {
+            "complete": "return-to-wife-water"
+          },
+          {
+            "set": {
+              "hotWaterFixed": true
+            }
+          },
+          {
+            "hud": "HOT WATER"
+          },
+          {
+            "say": [
+              [
+                "DAD",
+                "Hot water."
+              ],
+              [
+                "WIFE",
+                "I know. I heard you yell 'HOT WATER' from the basement. Twice."
+              ],
+              [
+                "DAD",
+                "I read the manual."
+              ],
+              [
+                "WIFE",
+                "...You read a MANUAL?"
+              ],
+              [
+                "DAD",
+                "Page 14. And some of 15."
+              ],
+              [
+                "WIFE",
+                "Who are you?"
+              ],
+              [
+                "NARRATOR",
+                "That night the whole house showers. Hot. Long. Happy."
+              ],
+              [
+                "NARRATOR",
+                "Then the TV stops. The phones stop. The kid comes downstairs like someone has died."
+              ],
+              [
+                "KID",
+                "The WiFi is down."
+              ],
+              [
+                "DAD",
+                "...Honey? Where's the router?"
+              ],
+              [
+                "NARRATOR",
+                "TO BE CONTINUED."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          },
+          {
+            "completeQuest": "hot-water"
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "notFlags": [
+            "mechDoorOpen"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "The water heater is in the basement. Behind the door that says MECHANICAL."
+              ],
+              [
+                "DAD",
+                "I know where it is."
+              ],
+              [
+                "WIFE",
+                "You've never opened that door."
+              ],
+              [
+                "DAD",
+                "...I know where it IS."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "tankSeen"
+          ],
+          "notItems": [
+            "owners-manual"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "Did you look for the manual? The old owner labeled EVERYTHING."
+              ],
+              [
+                "WIFE",
+                "There's a whole crawlspace of boxes behind the furnace."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "WIFE",
+                "My shower was forty degrees. I timed it. With a thermometer."
+              ],
+              [
+                "WIFE",
+                "Please."
+              ]
+            ]
+          },
+          {
+            "checkIn": true
+          }
+        ]
+      }
+    ],
+    "basement:enter": [
+      {
+        "when": {
+          "notFlags": [
+            "seenBasementQ5"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "seenBasementQ5": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The basement. Dad has been here before. The dust bunnies look at him and look away."
+              ],
+              [
+                "DAD'S BRAIN",
+                "The water heater isn't out here. It's behind the door in the old furnace room. The one that says MECHANICAL."
+              ],
+              [
+                "DAD'S BRAIN",
+                "And it'll be dark in there. The camping bin by the sump has our headlamp."
+              ]
+            ]
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "basement:door:mechanical": [
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "MECHANICAL. Dad grabs the handle. It does not turn. Dad pulls. Nothing."
+              ],
+              [
+                "NARRATOR",
+                "Dad puts his shoulder into it. CRACK. Paint flakes off the frame. It was never locked."
+              ],
+              [
+                "NARRATOR",
+                "It was painted shut. In 2014. By Dad."
+              ],
+              [
+                "DAD'S BRAIN",
+                "We will not be telling anyone that."
+              ]
+            ]
+          },
+          {
+            "set": {
+              "mechDoorOpen": true
+            }
+          },
+          {
+            "complete": "open-mechanical"
+          },
+          {
+            "step": "defeat-tank"
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "basement:chest:camping-bin": [
+      {
+        "when": {
+          "opened": [
+            "basement:camping-bin"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The camping bin. A tent with no stakes. Stakes with no tent."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "open": "basement:camping-bin"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The camping bin. From the one trip. A tent, a lantern, a bag of marshmallows from 2019."
+              ],
+              [
+                "NARRATOR",
+                "And a headlamp. Dad clicks it. It works. He is amazed."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND THE HEADLAMP!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "Light. In the Mechanical Room we see three tiles instead of one. That's not much. It's three times more."
+              ]
+            ]
+          },
+          {
+            "give": "headlamp"
+          },
+          {
+            "set": {
+              "foundHeadlamp": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "basement:coffee-can": [
+      {
+        "when": {
+          "items": [
+            "hose-coupler"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The coffee can of brass things. Dad already took the good thing."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "flags": [
+            "drainAsked"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Dad dumps it out. Washers. Elbows. A thing."
+              ],
+              [
+                "NARRATOR",
+                "And a hose coupler. Female to female. Dad is not going to make a joke. He makes the joke."
+              ],
+              [
+                "SYSTEM",
+                "YOU FOUND THE HOSE COUPLER!"
+              ],
+              [
+                "DAD'S BRAIN",
+                "Ten feet of hose. A coupler. Now we need more hose."
+              ]
+            ]
+          },
+          {
+            "give": "hose-coupler"
+          },
+          {
+            "set": {
+              "foundCoupler": true
+            }
+          },
+          {
+            "save": true
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "A coffee can of brass fittings. Washers, elbows, a thing. Dad shakes it. It sounds expensive."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "homedepot:buy:headlamp": [
+      {
+        "do": [
+          {
+            "set": {
+              "foundHeadlamp": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
