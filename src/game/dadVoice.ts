@@ -130,7 +130,8 @@ export function pickDadText(used: number[]): { lines: [string, string][] } {
     [kid, reply],
     ["DAD (TEXT)", `${punch} ${dadTextRules.signoff}`],
   ];
-  if (random() < dadTextRules.reactionChance) lines.push([kid, pickFresh(dadJokes.reactions)]);
+  // Reactions are written for the kids ("Mom says stop.").
+  if (to !== "wife" && random() < dadTextRules.reactionChance) lines.push([kid, pickFresh(dadJokes.reactions)]);
   return { lines };
 }
 
