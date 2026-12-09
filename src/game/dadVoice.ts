@@ -1,5 +1,6 @@
 import { dialogue } from "./content";
 import { random } from "./engine/rng";
+import dadJokes from "../data/dadJokes.json";
 
 type DadDialogue = Record<string, Record<string, string[]>>;
 type DadBrainDialogue = Record<string, string[]>;
@@ -61,12 +62,13 @@ export function getEnemyBanter(enemyKey: string): string {
 
 /**
  * Returns a Dad combat reaction line for the given mood.
- * 30% of the time pulls a movie quote from any context instead,
+ * 30% of the time pulls a short movie quote (movieQuotes.battle) instead,
  * keeping the battle banter fresh across longer fights.
  */
 export function getDadCombatLine(mood: string): string {
   if (random() < 0.3) {
-    if (allMovieQuotes.length > 0) return pickFresh(allMovieQuotes);
+    const pool = movieQuotes?.battle?.length ? movieQuotes.battle : allMovieQuotes;
+    if (pool.length > 0) return pickFresh(pool);
   }
   return getDadLine("toEnemy", mood);
 }
@@ -78,6 +80,7 @@ export function getDadCombatLine(mood: string): string {
  *   "findItem"   — Dad opens a chest / picks up an item
  *   "deadEnd"    — Dad explores a dead-end corridor
  *   "ambush"     — Dad gets hit before he can act
+ *   "battle"     — short one-liners mixed into combat reactions
  *   "longSpeech" — Dad launches into an extended Princess Bride monologue
  */
 export function getDadMovieQuote(context: string): string {
@@ -88,3 +91,53 @@ export function getDadMovieQuote(context: string): string {
   }
   return pickFresh(pool);
 }
+
+// ── Dad jokes ───────────────────────────────────────────────────────────────
+// src/data/dadJokes.json: texts Dad sends Noah and Emma in the field, and the
+// one-liners the Dad Joke skill tells in battle.
+
+export interface DadTextRules {
+  afterQuest: string;
+  minMinutes: number;
+  minRooms: number;
+  chance: number;
+  reactionChance: number;
+  signoff: string;
+}
+
+export const dadTextRules = dadJokes.textRules as DadTextRules;
+const dadTexts = dadJokes.texts as [string, string, string, string][];
+
+/** A one-liner for the Dad Joke battle skill. */
+export function getBattleDadJoke(): string {
+  return dadJokes.battle.length ? pickFresh(dadJokes.battle) : "";
+}
+
+/**
+ * Picks the next text joke. `used` is the saved list of joke indexes already
+ * sent; every joke is sent once before any repeats. Mutates `used`.
+ */
+export function pickDadText(used: number[]): { lines: [string, string][] } {
+  // New cycle: forget all but the last one, so it can't come up twice in a row.
+  if (used.length >= dadTexts.length) used.splice(0, used.length - 1);
+  const open = dadTexts.map((_, i) => i).filter((i) => !used.includes(i));
+  const index = open[Math.floor(random() * open.length)];
+  used.push(index);
+  const [setup, reply, punch, to] = dadTexts[index];
+  const kid = `${to.toUpperCase()} (TEXT)`;
+  const lines: [string, string][] = [
+    ["DAD (TEXT)", setup],
+    [kid, reply],
+    ["DAD (TEXT)", `${punch} ${dadTextRules.signoff}`],
+  ];
+  if (random() < dadTextRules.reactionChance) lines.push([kid, pickFresh(dadJokes.reactions)]);
+  return { lines };
+}
+
+export interface DadMilestoneText {
+  flag: string;
+  lines: [string, string][];
+}
+
+/** Fixed texts sent once, right after a story flag (a boss win) is set. */
+export const dadMilestoneTexts = (dadJokes.milestones ?? []) as DadMilestoneText[];
