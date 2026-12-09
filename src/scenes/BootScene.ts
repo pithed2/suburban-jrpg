@@ -87,9 +87,9 @@ export class BootScene extends Phaser.Scene {
     this.load.image("rust-flake", `${V14}/rust_flake.png`); // Andy, 2026-12-09
     this.load.image("pilot-light-imp", `${V14}/pilot_light_imp.png`); // Andy, 2026-12-09
     this.load.image("flue-backdraft", `${V14}/flue_backdraft.png`); // Andy, 2026-12-09
-    this.load.image("rotten-egg-wisp", `${Q5}/rotten_egg_wisp.png`);
-    this.load.image("anode-rod-wyrm", `${Q5}/anode_rod_wyrm.png`);
-    this.load.image("warm-spot", `${Q5}/warm_spot.png`);
+    this.load.image("rotten-egg-wisp", `${V14}/rotten_egg_wisp.png`); // Andy, 2026-12-09
+    this.load.image("anode-rod-wyrm", `${V14}/anode_rod_wyrm.png`); // Andy, 2026-12-09
+    this.load.image("warm-spot", `${V14}/warm_spot.png`); // Andy, 2026-12-09
     this.load.image("sediment-golem", `${Q5}/sediment_golem.png`);
     this.load.image("corroded-drain-valve", `${Q5}/corroded_drain_valve.png`);
     this.load.image("the-tank", `${Q5}/the_tank.png`);

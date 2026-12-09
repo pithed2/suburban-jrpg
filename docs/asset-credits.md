@@ -41,6 +41,9 @@ Confirm and expand license/source notes before wider distribution.
 - `public/assets-active/enemies/v14/rust_flake.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
 - `public/assets-active/enemies/v14/pilot_light_imp.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
 - `public/assets-active/enemies/v14/flue_backdraft.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
+- `public/assets-active/enemies/v14/warm_spot.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
+- `public/assets-active/enemies/v14/rotten_egg_wisp.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
+- `public/assets-active/enemies/v14/anode_rod_wyrm.png` (48x48): quest 5 enemy, by Andy, 2026-12-09.
 - `public/assets-active/enemies/placeholder/*.png`: PLACEHOLDER cards for the other quest 5 enemies, the Corroded Drain Valve and The Tank, from `scripts/art/quest5_art.py`. Not art. Replace each with Andy's v1.4 PNG (see `BootScene`).
 - `public/assets-active/tilesets/mechanical_16x16.png`: Mechanical Room, Crawlspace Archive and the basement MECHANICAL door.
 - Source: `scripts/art/quest5_art.py` (pixel grids, NES palette).
