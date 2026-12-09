@@ -1,5 +1,5 @@
 {
-  "_note": "Dad's texts to Noah and Emma (field) and Dad Joke skill one-liners (battle). texts: [setup, kid reply, punchline, noah|emma]. Rules tune how often texts fire.",
+  "_note": "Dad's texts to Noah, Emma and his wife (field) and Dad Joke skill one-liners (battle). texts: [setup, kid reply, punchline, noah|emma|wife]. Rules tune how often texts fire.",
   "textRules": {
     "afterQuest": "fix-dryer",
     "minMinutes": 8,
@@ -166,9 +166,9 @@
       "emma"
     ],
     [
-      "Em. All the cows are lying down in the field.",
-      "ok",
-      "Must be pasture bedtime.",
+      "Hey. Get off your phone and go to bed already. Can't you see the cows are asleep in the field?",
+      "What??",
+      "Yeah, it's pasture bedtime.",
       "emma"
     ],
     [
@@ -188,6 +188,12 @@
       "is he ok",
       "Grounded him. He's conducting himself much better.",
       "noah"
+    ],
+    [
+      "Hey, did you hear the scandal that the Pope said they'll be making nun's outfits out of hemp?",
+      "...why are you like this.",
+      "Quite the media frenzy over nuns with marijuana habits.",
+      "wife"
     ]
   ],
   "reactions": [
