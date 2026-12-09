@@ -385,7 +385,7 @@
     "id": "gutter-scoop",
     "name": "Gutter Scoop",
     "kind": "key",
-    "description": "Dave's orange gutter scoop. Shaped exactly like a gutter. The Downspout Hydra fears it.",
-    "special": "Weakens the Downspout Hydra"
+    "description": "Dave's orange gutter scoop. Shaped exactly like a gutter. Scoops leaves. The Downspout Hydra fears it.",
+    "special": "Clears gutter leaves. Weakens the Downspout Hydra"
   }
 ]

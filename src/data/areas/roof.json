@@ -174,6 +174,82 @@
   },
   "hotspots": [
     {
+      "id": "leaves:gutter-west",
+      "col": 14,
+      "row": 20,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "leavesGutterWest",
+          "hydraDefeated"
+        ],
+        "not": {
+          "questsDone": [
+            "clean-gutters"
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaves:gutter-east",
+      "col": 26,
+      "row": 20,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "leavesGutterEast",
+          "hydraDefeated"
+        ],
+        "not": {
+          "questsDone": [
+            "clean-gutters"
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaves:downspout",
+      "col": 33,
+      "row": 29,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "leavesDownspout",
+          "hydraDefeated"
+        ],
+        "not": {
+          "questsDone": [
+            "clean-gutters"
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaves:eave",
+      "col": 16,
+      "row": 40,
+      "adjacent": true,
+      "solid": true,
+      "door": true,
+      "when": {
+        "notFlags": [
+          "leavesEave",
+          "hydraDefeated"
+        ],
+        "not": {
+          "questsDone": [
+            "clean-gutters"
+          ]
+        }
+      }
+    },
+    {
       "id": "hydra",
       "col": 34,
       "row": 40,
@@ -388,7 +464,7 @@
               ],
               [
                 "DAD'S BRAIN",
-                "The clog is where the downspout starts. Bottom corner. Follow the gutter."
+                "The gutters are full of leaves. All of them come out before the downspout. Bottom corner. Follow the gutter."
               ]
             ]
           },
@@ -401,7 +477,7 @@
                 "complete": "climb-roof"
               },
               {
-                "step": "defeat-hydra"
+                "step": "scoop-leaves"
               }
             ]
           },
@@ -563,6 +639,36 @@
         ]
       },
       {
+        "when": {
+          "not": {
+            "flags": [
+              "leavesGutterWest",
+              "leavesGutterEast",
+              "leavesDownspout",
+              "leavesEave"
+            ]
+          }
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The downspout is packed with wet leaves. Something in there breathes."
+              ],
+              [
+                "NARRATOR",
+                "It does not get up. The gutters feeding it are still full. It is not hungry yet."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Clear every gutter first. Then the water comes here. Then it comes out."
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "do": [
           {
             "say": [
@@ -633,10 +739,6 @@
                   [
                     "NARRATOR",
                     "Water rushes down the downspout. Far below, the waterfall on the front step stops."
-                  ],
-                  [
-                    "speaker",
-                    "voice"
                   ]
                 ]
               },
@@ -647,6 +749,262 @@
                 "goto": "FrontYardScene",
                 "spawn": "roof"
               }
+            ]
+          }
+        ]
+      }
+    ],
+    "leaves:gutter-west": [
+      {
+        "when": {
+          "notItems": [
+            "gutter-scoop"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet leaves, packed into the gutter like a mattress. Water backs up behind them."
+              ],
+              [
+                "DAD",
+                "I'm not putting my hand in that."
+              ],
+              [
+                "DAD'S BRAIN",
+                "You need a scoop. Dave has a scoop. Dave has everything that's ours."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "set": {
+              "leavesGutterWest": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad scoops a gutter's worth of black leaves over the edge. They land on the hedge with a slap."
+              ]
+            ]
+          },
+          {
+            "run": "leaves-count"
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "leaves:gutter-east": [
+      {
+        "when": {
+          "notItems": [
+            "gutter-scoop"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet leaves, packed into the gutter like a mattress. Water backs up behind them."
+              ],
+              [
+                "DAD",
+                "I'm not putting my hand in that."
+              ],
+              [
+                "DAD'S BRAIN",
+                "You need a scoop. Dave has a scoop. Dave has everything that's ours."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "set": {
+              "leavesGutterEast": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "The scoop goes in. A tennis ball comes out. Then a lot of leaves. Then a smell."
+              ]
+            ]
+          },
+          {
+            "run": "leaves-count"
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "leaves:downspout": [
+      {
+        "when": {
+          "notItems": [
+            "gutter-scoop"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet leaves, packed into the gutter like a mattress. Water backs up behind them."
+              ],
+              [
+                "DAD",
+                "I'm not putting my hand in that."
+              ],
+              [
+                "DAD'S BRAIN",
+                "You need a scoop. Dave has a scoop. Dave has everything that's ours."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "set": {
+              "leavesDownspout": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad scoops the leaves out of the gutter run. The water behind them starts to move."
+              ]
+            ]
+          },
+          {
+            "run": "leaves-count"
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "leaves:eave": [
+      {
+        "when": {
+          "notItems": [
+            "gutter-scoop"
+          ]
+        },
+        "do": [
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Wet leaves, packed into the gutter like a mattress. Water backs up behind them."
+              ],
+              [
+                "DAD",
+                "I'm not putting my hand in that."
+              ],
+              [
+                "DAD'S BRAIN",
+                "You need a scoop. Dave has a scoop. Dave has everything that's ours."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "set": {
+              "leavesEave": true
+            }
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "Dad scoops the eave gutter clean. Something in the pile was alive. It isn't now. It left."
+              ]
+            ]
+          },
+          {
+            "run": "leaves-count"
+          },
+          {
+            "save": true
+          }
+        ]
+      }
+    ],
+    "leaves-count": [
+      {
+        "when": {
+          "flags": [
+            "leavesGutterWest",
+            "leavesGutterEast",
+            "leavesDownspout",
+            "leavesEave"
+          ]
+        },
+        "do": [
+          {
+            "set": {
+              "guttersCleaned": true
+            }
+          },
+          {
+            "hud": "GUTTERS CLEAR"
+          },
+          {
+            "say": [
+              [
+                "NARRATOR",
+                "That's the last pile. Every gutter on the house runs clear."
+              ],
+              [
+                "NARRATOR",
+                "Every gutter but one. All that water goes to the downspout. The downspout gurgles. Then it growls."
+              ],
+              [
+                "DAD'S BRAIN",
+                "Bottom corner. Whatever is in that downspout knows we're coming now."
+              ]
+            ]
+          },
+          {
+            "complete": "scoop-leaves"
+          },
+          {
+            "step": "defeat-hydra"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": [
+              [
+                "DAD'S BRAIN",
+                "More leaves down the line. The water can't get to the downspout until all of them are out."
+              ]
             ]
           }
         ]

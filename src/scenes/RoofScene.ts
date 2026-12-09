@@ -5,6 +5,9 @@
  * with a gutter run down to the Downspout boss room in the bottom right
  * corner. Level 3 (deep zone): the chimney peak, where Dave's son's drone is.
  *
+ * Four leaf piles block the gutters until Dad scoops them with Dave's Gutter
+ * Scoop; the Hydra will not fight until all four are gone.
+ *
  * This file only draws the map and handles exits. Hotspots, encounters and
  * quest beats live in src/data/areas/roof.json.
  */
@@ -24,13 +27,20 @@ const ROWS = MAP.length;
 const COLS = MAP[0].length;
 const HYDRA: [number, number] = [34, 40];
 const DRONE: [number, number] = [33, 3];
+/** Leaf piles that block the gutters until Dad scoops them (roof.json `leaves:*` door hotspots). */
+const LEAF_PILES: Array<[string, number, number]> = [
+  ["leaves:gutter-west", 14, 20],
+  ["leaves:gutter-east", 26, 20],
+  ["leaves:downspout", 33, 29],
+  ["leaves:eave", 16, 40],
+];
 
 export class RoofScene extends Phaser.Scene {
   private mover!: GridMover;
   private kit!: FieldKit;
   private hydra!: Phaser.GameObjects.Image;
   private drone!: Phaser.GameObjects.Image;
-  private leaves: Phaser.GameObjects.Image[] = [];
+  private leaves: Array<{ id: string; image: Phaser.GameObjects.Image }> = [];
 
   constructor() { super("RoofScene"); }
 
@@ -60,6 +70,7 @@ export class RoofScene extends Phaser.Scene {
       delta,
       (c, r) => this.canWalkTo(c, r),
       (c, r) => this.onLand(c, r),
+      (c, r) => this.kit.bump(c, r),
     );
   }
 
@@ -95,7 +106,7 @@ export class RoofScene extends Phaser.Scene {
     this.tile(25, 7, GUTTER.vent);
     this.tile(20, 16, GUTTER.vent);
     this.tile(HYDRA[0], HYDRA[1] + 1, GUTTER.downspoutHole);
-    this.leaves = [[14, 20], [26, 20], [33, 29], [16, 40]].map(([c, r]) => this.tile(c, r, GUTTER.leafPile));
+    this.leaves = LEAF_PILES.map(([id, c, r]) => ({ id, image: this.tile(c, r, GUTTER.leafPile) }));
     this.drone = this.tile(DRONE[0], DRONE[1], GUTTER.drone);
     // Boss on the field: Andy's 16x16 map sprite at native size.
     // 32x32 sprite on a 16 px tile: feet on the tile's bottom edge, body rises above it.
@@ -106,7 +117,7 @@ export class RoofScene extends Phaser.Scene {
     const flags = this.kit.state.flags;
     this.hydra?.setVisible(!flags.hydraDefeated);
     this.drone?.setVisible(!flags.foundDrone);
-    for (const pile of this.leaves) pile.setVisible(!flags.hydraDefeated);
+    for (const pile of this.leaves) pile.image.setVisible(this.kit.isDoorLocked(pile.id));
   }
 
   private canWalkTo(col: number, row: number): boolean {

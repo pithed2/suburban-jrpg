@@ -37,6 +37,8 @@ import { stashSpareGear } from "./gear";
 import { PlayerStatsPanel } from "./PlayerStatsPanel";
 import { tickFieldStatus } from "./status";
 import { getQuest, getQuestStepLabel } from "./quests";
+import { dadMilestoneTexts, dadTextRules, pickDadText } from "./dadVoice";
+import { random } from "./engine/rng";
 import { getGameState, onGameSaved, saveGameState } from "./session";
 import type { GameState } from "./state";
 import { SCREEN } from "./screen";
@@ -44,6 +46,9 @@ import { addPixelText, setPixelText } from "./uiText";
 import type { BattleSceneData } from "../scenes/BattleScene";
 
 const TILE = 16;
+
+/** Field rooms started since the page loaded. The first one (load/continue) never gets a text. */
+let roomsThisSession = 0;
 const OPEN_CHEST_FRAME = 12;
 
 export interface FieldMover {
@@ -157,6 +162,15 @@ export class FieldKit implements ScriptHost {
       this.resolveSay = undefined;
     });
 
+    roomsThisSession += 1;
+    if (!this.state.dadTexts) {
+      // Older saves: bosses already beaten don't get a late text.
+      const milestones = dadMilestoneTexts.filter((text) => this.state.flags[text.flag]).map((text) => text.flag);
+      this.state.dadTexts = { msSince: 0, roomsSince: 0, used: [], milestones };
+    }
+    this.state.dadTexts.milestones ??= [];
+    if (roomsThisSession > 1) this.state.dadTexts.roomsSince += 1;
+
     // Remember the room (and the door Dad came in by) so Continue resumes here.
     const entry = scene.sys.settings.data as { spawn?: string } | undefined;
     this.state.location = { scene: scene.scene.key, ...(entry?.spawn ? { spawn: entry.spawn } : {}) };
@@ -172,8 +186,11 @@ export class FieldKit implements ScriptHost {
   enter(): void {
     const stored = this.area.home ? stashSpareGear(this.state) : [];
     if (stored.length) saveGameState(this.state);
-    void this.run("enter").then(() => {
-      if (stored.length === 0 || this.leaving) return;
+    void this.run("enter").then(async (ran) => {
+      if (this.leaving) return;
+      if (await this.sendMilestoneText()) return;
+      if (!ran && stored.length === 0) return this.maybeTextKid();
+      if (stored.length === 0) return;
       const names = stored.map((item) => item.name).join(", ");
       return this.runActions([{ say: [["SYSTEM", `Home. Spare gear goes to the Shed: ${names}.`]] }]);
     });
@@ -184,6 +201,7 @@ export class FieldKit implements ScriptHost {
    */
   update(delta: number): boolean {
     this.dialogueBox.update(delta);
+    if (this.state.dadTexts) this.state.dadTexts.msSince += delta;
     const showQuest = this.questKey.isDown;
     this.questBox.setVisible(showQuest);
     this.questText.setVisible(showQuest);
@@ -396,6 +414,40 @@ export class FieldKit implements ScriptHost {
   }
 
   // ── Internals ──────────────────────────────────────────────────────────────
+
+  /**
+   * A boss win sends a fixed text (dadJokes.json milestones) on the next room
+   * entry, which is right after the fight. Resolves true when one was sent.
+   */
+  private async sendMilestoneText(): Promise<boolean> {
+    const log = this.state.dadTexts;
+    if (!log || !this.isIdle) return false;
+    const text = dadMilestoneTexts.find((entry) => this.state.flags[entry.flag] && !log.milestones.includes(entry.flag));
+    if (!text) return false;
+    log.milestones.push(text.flag);
+    log.msSince = 0;
+    log.roomsSince = 0;
+    await this.runActions([{ say: text.lines }]);
+    return true;
+  }
+
+  /**
+   * Dad texts the kid a dad joke now and then (src/data/dadJokes.json).
+   * Only on a plain room entry (no enter event ran), after quest 1, and only
+   * once enough play time and rooms have passed since the last one.
+   */
+  private maybeTextKid(): Promise<void> | void {
+    const log = this.state.dadTexts;
+    const rules = dadTextRules;
+    if (!log || roomsThisSession <= 1 || !this.isIdle) return;
+    if (!this.state.completedQuestIds.includes(rules.afterQuest)) return;
+    if (log.roomsSince < rules.minRooms || log.msSince < rules.minMinutes * 60_000) return;
+    if (random() >= rules.chance) return;
+    const { lines } = pickDadText(log.used);
+    log.msSince = 0;
+    log.roomsSince = 0;
+    return this.runActions([{ say: lines }]);
+  }
 
   private flashSaved(): void {
     const parts = [this.savedToast, this.savedToastBack].filter((part) => part?.active);
