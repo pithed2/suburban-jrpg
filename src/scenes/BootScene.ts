@@ -83,18 +83,17 @@ export class BootScene extends Phaser.Scene {
     this.load.image("downspout-hydra-world", `${V14}/downspout_hydra_world.png`);
     // Quest 5. PLACEHOLDER cards (scripts/art/quest5_art.py) until Andy's v1.4 art lands.
     // To swap one in: put Andy's PNG in v14/ and change its path here. The key stays.
-    const Q5 = "/assets-active/enemies/placeholder";
     this.load.image("rust-flake", `${V14}/rust_flake.png`); // Andy, 2026-12-09
     this.load.image("pilot-light-imp", `${V14}/pilot_light_imp.png`); // Andy, 2026-12-09
-    this.load.image("flue-backdraft", `${Q5}/flue_backdraft.png`);
-    this.load.image("rotten-egg-wisp", `${Q5}/rotten_egg_wisp.png`);
-    this.load.image("anode-rod-wyrm", `${Q5}/anode_rod_wyrm.png`);
-    this.load.image("warm-spot", `${Q5}/warm_spot.png`);
-    this.load.image("sediment-golem", `${Q5}/sediment_golem.png`);
-    this.load.image("corroded-drain-valve", `${Q5}/corroded_drain_valve.png`);
-    this.load.image("the-tank", `${Q5}/the_tank.png`);
-    this.load.image("the-tank-hot", `${Q5}/the_tank_hot.png`);
-    this.load.image("the-tank-world", `${Q5}/the_tank_world.png`);
+    this.load.image("flue-backdraft", `${V14}/flue_backdraft.png`); // Andy, 2026-12-09
+    this.load.image("rotten-egg-wisp", `${V14}/rotten_egg_wisp.png`); // Andy, 2026-12-09
+    this.load.image("anode-rod-wyrm", `${V14}/anode_rod_wyrm.png`); // Andy, 2026-12-09
+    this.load.image("warm-spot", `${V14}/warm_spot.png`); // Andy, 2026-12-09
+    this.load.image("sediment-golem", `${V14}/sediment_golem.png`); // Andy, 2026-12-09
+    this.load.image("corroded-drain-valve", `${V14}/corroded_drain_valve.png`); // Andy, 2026-12-09
+    this.load.image("the-tank", `${V14}/the_tank.png`); // Andy, 2026-12-09
+    this.load.image("the-tank-hot", `${V14}/the_tank_hot.png`); // Andy, 2026-12-09
+    this.load.image("the-tank-world", `${V14}/the_tank_world.png`); // Andy, 2026-12-09
     this.load.spritesheet("mechanical-tiles", "/assets-active/tilesets/mechanical_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("utility-tiles", "/assets-active/tilesets/utility_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("store-tiles", "/assets-active/tilesets/store_16x16.png", { frameWidth: 16, frameHeight: 16 });
