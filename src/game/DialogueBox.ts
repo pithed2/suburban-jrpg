@@ -41,6 +41,8 @@ const PORTRAIT_KEYS: Record<string, string> = {
   "NARRATOR": "portrait-narrator",
   "DAD'S BRAIN": "portrait-dads-brain",
   "KID": "portrait-kid",
+  "DAD (TEXT)": "portrait-dad",
+  "KID (TEXT)": "portrait-kid",
   "MRS. OKAFOR": "portrait-okafor",
   "CLERK": "portrait-clerk",
   "DAVE": "portrait-dave",

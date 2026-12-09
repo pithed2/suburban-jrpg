@@ -1,4 +1,5 @@
 import { getItem, type EnemyActionResponse, type EnemyAttack, type EnemyDefinition, type EnemyModifier, type EnemyPhase } from "./content";
+import { getBattleDadJoke } from "./dadVoice";
 import { chooseDadSkill, getUnlockedDadSkills, type DadSkillDefinition } from "./dadSkills";
 import {
   applyExperienceAndLevelUps,
@@ -328,7 +329,10 @@ export class BattleManager {
       ? this.getWeaponBattleMessage(weapon, response.message)
       : response.message;
 
-    if (action === "dadSkill" && skill) {
+    if (action === "dadSkill" && skill?.id === "dad-joke") {
+      const joke = getBattleDadJoke();
+      message = joke ? `Dad uses Dad Joke!\n"${joke}"` : `Dad uses Dad Joke! ${message}`;
+    } else if (action === "dadSkill" && skill) {
       message = `Dad uses ${skill.name}! ${message}`;
     }
 

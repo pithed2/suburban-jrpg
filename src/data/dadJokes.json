@@ -1,0 +1,256 @@
+{
+  "_note": "Dad's texts to the kid (field) and Dad Joke skill one-liners (battle). Rules tune how often texts fire.",
+  "textRules": {
+    "afterQuest": "fix-dryer",
+    "minMinutes": 8,
+    "minRooms": 3,
+    "chance": 0.4,
+    "reactionChance": 0.33,
+    "signoff": "Bada Boom! Dad Rules!"
+  },
+  "texts": [
+    [
+      "Hey son. I was a little chilly, so I sat in the corner for a bit.",
+      "What? Why?",
+      "Because it's usually 90 degrees there."
+    ],
+    [
+      "Son. Someone passed out on the Ferris wheel at the fair today.",
+      "omg are they ok",
+      "EMTs on site say they're slowly coming around."
+    ],
+    [
+      "Hey son. Your great-grandpa had the heart of a lion.",
+      "aw",
+      "And a lifetime ban from the zoo."
+    ],
+    [
+      "Son. Somebody stole my Microsoft Office.",
+      "??",
+      "I will find them. You have my Word."
+    ],
+    [
+      "Hey son. I got fired from the orange juice factory.",
+      "You don't work there",
+      "Couldn't concentrate."
+    ],
+    [
+      "Son. Just saw a guy fall off a 40-foot ladder.",
+      "OMG",
+      "He's fine. He was on the bottom step."
+    ],
+    [
+      "Hey son. A truck full of VapoRub tipped over on the highway.",
+      "?",
+      "No congestion for 8 hours."
+    ],
+    [
+      "Son. Bought the world's worst thesaurus.",
+      "why",
+      "Not only is it awful, it's awful."
+    ],
+    [
+      "Hey son. The guy who invented autocorrect died.",
+      "rip",
+      "Restaurant in peace."
+    ],
+    [
+      "Son. Asked the librarian for books on paranoia.",
+      "ok",
+      "She whispered, 'They're right behind you.'"
+    ],
+    [
+      "Hey son. Guy selling a radio for a buck. Volume stuck on max.",
+      "ok?",
+      "Couldn't turn it down."
+    ],
+    [
+      "Son. Dave next door broke his leg in two places.",
+      "is he ok",
+      "Told him to stop going to those places."
+    ],
+    [
+      "Hey son. Accidentally swallowed some food coloring.",
+      "DAD",
+      "Doc says I'm fine. Feel like I dyed a little inside."
+    ],
+    [
+      "Son. Just found out I'm colorblind.",
+      "since when",
+      "Came right out of the purple."
+    ],
+    [
+      "Hey son. Mrs. Okafor got a job at the mirror factory.",
+      "ok",
+      "It's something she can really see herself doing."
+    ],
+    [
+      "Son. Two guys walk into a bar.",
+      "and?",
+      "The third one ducked."
+    ],
+    [
+      "Hey son. Cop pulled me over and said 'papers.'",
+      "??",
+      "I said 'scissors, I win' and drove off."
+    ],
+    [
+      "Son. Went to buy camouflage pants today.",
+      "ok",
+      "Couldn't find any."
+    ],
+    [
+      "Hey son. The guy who invented throat lozenges died.",
+      "That's sad??",
+      "No coffin at the funeral."
+    ],
+    [
+      "Son. Guy at work fell into the upholstery machine.",
+      "is he ok",
+      "Fully recovered."
+    ],
+    [
+      "Hey son. Spent all night wondering where the sun went.",
+      "Why",
+      "Then it dawned on me."
+    ],
+    [
+      "Son. Just quit my job at the helium factory.",
+      "why",
+      "Refuse to be spoken to in that tone."
+    ],
+    [
+      "Son. Your mom sang me Happy Birthday in 40 seconds flat.",
+      "so?",
+      "Happy 40-second birthday to me."
+    ],
+    [
+      "Hey son. Need anything from the store?",
+      "a bookmark",
+      "Son. You're 12. Your name is Brian."
+    ],
+    [
+      "Son. Uncle Rick got to name his sister's twins.",
+      "uh oh",
+      "A girl, Denise. A boy, Denephew."
+    ],
+    [
+      "Hey son. Ordered a dozen bees. They sent 13.",
+      "why would you order bees",
+      "The last one was a freebie."
+    ],
+    [
+      "Son. All the cows are lying down in the field.",
+      "ok",
+      "Must be pasture bedtime."
+    ],
+    [
+      "Hey son. Guy got hurt playing peek-a-boo.",
+      "how",
+      "Took him straight to the I.C.U."
+    ],
+    [
+      "Son. Landlord asked why the heating bill is so high.",
+      "We don't have a landlord",
+      "Told him my door is always open."
+    ],
+    [
+      "Hey son. The dog was chewing on the extension cords.",
+      "is he ok",
+      "Grounded him. He's conducting himself much better."
+    ]
+  ],
+  "reactions": [
+    "Muting this chat.",
+    "Mom says stop.",
+    "k",
+    "I showed my friends. They laughed. At you.",
+    "Reported.",
+    "That's not even good.",
+    "...ok that one was kind of good.",
+    "Who taught you to text.",
+    "Bada boom is not a real thing.",
+    "Screenshotting this for your eulogy."
+  ],
+  "battle": [
+    "I used to be a banker. Lost interest.",
+    "My therapist says I'm obsessed with revenge. We'll see about that.",
+    "I have a fear of speed bumps. Slowly getting over it.",
+    "Sued the airline for losing my bags. Lost my case.",
+    "My wife says I never listen. I think that's what she said.",
+    "I used to play piano by ear. Now I use my hands.",
+    "Velcro. What a rip-off.",
+    "I invented a new word. Plagiarism.",
+    "Not saying I'm Batman. Nobody's seen us in a room together.",
+    "Light travels faster than sound. That's why you seemed bright.",
+    "I'd make a joke about sodium, but Na.",
+    "A termite walks into a bar. 'Is the bar tender here?'",
+    "If at first you don't succeed, skydiving is not for you.",
+    "The early bird gets the worm. The second mouse gets the cheese.",
+    "I'm on a whiskey diet. Lost three days already.",
+    "Bought a donkey. Heard you get a kick out of it.",
+    "Asked the gym guy to teach me splits. I can't make Tuesdays.",
+    "Walk a mile in someone's shoes. Now you're a mile away with shoes.",
+    "What genre are national anthems? Country.",
+    "Why does Dracula go for the neck? He's a neck romancer.",
+    "I'm Buzz Aldrin. Second man on the moon. Neil before me.",
+    "Dry-erase boards. Truly remarkable.",
+    "Karl Marx's sister Onya invented the starting pistol.",
+    "What has five toes and isn't your foot? My foot.",
+    "How do you win over a farm girl? A tractor.",
+    "The dog and the tree talked for hours. Mostly bark."
+  ],
+  "milestones": [
+    {
+      "flag": "clogBossDefeated",
+      "lines": [
+        [
+          "DAD (TEXT)",
+          "Hey man, I cleared your handy work on the toilet."
+        ],
+        [
+          "KID (TEXT)",
+          "...that wasn't me."
+        ],
+        [
+          "DAD (TEXT)",
+          "I had a joke about it, but it was kind of crappy. Bada Boom! Dad Rules!"
+        ]
+      ]
+    },
+    {
+      "flag": "moleKingDefeated",
+      "lines": [
+        [
+          "DAD (TEXT)",
+          "Son. Just evicted the Mole King from the backyard."
+        ],
+        [
+          "KID (TEXT)",
+          "The WHAT"
+        ],
+        [
+          "DAD (TEXT)",
+          "Guy kept trying to undermine me. Bada Boom! Dad Rules!"
+        ]
+      ]
+    },
+    {
+      "flag": "hydraDefeated",
+      "lines": [
+        [
+          "DAD (TEXT)",
+          "Hey son. Gutters are clean. Fought a three-headed downspout up there."
+        ],
+        [
+          "KID (TEXT)",
+          "are you ok??"
+        ],
+        [
+          "DAD (TEXT)",
+          "Little drained. Bada Boom! Dad Rules!"
+        ]
+      ]
+    }
+  ]
+}

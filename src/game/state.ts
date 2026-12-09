@@ -49,6 +49,19 @@ export interface GameState {
   openedChestIds: string[];
   completedQuestIds: string[];
   location?: SavedLocation;
+  /** Dad's joke texts to the kid (see FieldKit.maybeTextKid). */
+  dadTexts?: DadTextLog;
+}
+
+export interface DadTextLog {
+  /** Play time since the last text, in ms. */
+  msSince: number;
+  /** Rooms entered since the last text. */
+  roomsSince: number;
+  /** Indexes into dadJokes.json texts already sent this cycle. */
+  used: number[];
+  /** Milestone flags (dadJokes.json milestones) whose text was already sent. */
+  milestones: string[];
 }
 
 export function createInitialGameState(): GameState {
