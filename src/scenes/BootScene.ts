@@ -86,7 +86,7 @@ export class BootScene extends Phaser.Scene {
     const Q5 = "/assets-active/enemies/placeholder";
     this.load.image("rust-flake", `${V14}/rust_flake.png`); // Andy, 2026-12-09
     this.load.image("pilot-light-imp", `${V14}/pilot_light_imp.png`); // Andy, 2026-12-09
-    this.load.image("flue-backdraft", `${Q5}/flue_backdraft.png`);
+    this.load.image("flue-backdraft", `${V14}/flue_backdraft.png`); // Andy, 2026-12-09
     this.load.image("rotten-egg-wisp", `${Q5}/rotten_egg_wisp.png`);
     this.load.image("anode-rod-wyrm", `${Q5}/anode_rod_wyrm.png`);
     this.load.image("warm-spot", `${Q5}/warm_spot.png`);

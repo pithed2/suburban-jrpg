@@ -387,7 +387,6 @@ def card(size: int, words: list[str], seed: int) -> Image.Image:
 
 
 CARDS = [
-    ("flue_backdraft", 48, ["FLUE", "BACK", "DRAFT"]),
     ("rotten_egg_wisp", 48, ["ROTTEN", "EGG", "WISP"]),
     ("anode_rod_wyrm", 48, ["ANODE", "WYRM"]),
     ("warm_spot", 48, ["WARM", "SPOT"]),
