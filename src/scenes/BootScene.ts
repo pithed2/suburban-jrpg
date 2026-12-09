@@ -77,6 +77,9 @@ export class BootScene extends Phaser.Scene {
     this.load.image("lost-frisbee", `${V14}/lost_frisbee.png`);
     // Downspout Hydra (Andy, 2026-12-08): 96x96 battle sprite and a 16x16 boss-room map sprite.
     this.load.image("downspout-hydra", `${V14}/downspout_hydra.png`);
+    // Phase art (Andy, 2026-12-09): left head gone at 60%, right head gone at 30%.
+    this.load.image("downspout-hydra-p2", `${V14}/downspout_hydra_p2.png`);
+    this.load.image("downspout-hydra-p3", `${V14}/downspout_hydra_p3.png`);
     this.load.image("downspout-hydra-world", `${V14}/downspout_hydra_world.png`);
     this.load.spritesheet("utility-tiles", "/assets-active/tilesets/utility_16x16.png", { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet("store-tiles", "/assets-active/tilesets/store_16x16.png", { frameWidth: 16, frameHeight: 16 });

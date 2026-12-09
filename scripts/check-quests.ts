@@ -299,7 +299,11 @@ async function main(): Promise<void> {
   await at("frontyard", "ladder");
   check("placed ladder: straight up, no lines", host.gotos[0] === "RoofScene" && host.lines.length === 0);
   await at("roof", "enter");
-  check("roof intro sets step defeat-hydra", state.flags.enteredRoof && step() === "defeat-hydra");
+  check("roof intro sets step scoop-leaves", state.flags.enteredRoof && step() === "scoop-leaves");
+  await at("roof", "leaves:gutter-west");
+  check("no scoop: leaves stay put", !state.flags.leavesGutterWest && said("not putting my hand in that"));
+  await at("roof", "hydra");
+  check("Hydra will not fight while the gutters are full", host.battles.length === 0 && said("not hungry yet"));
   await at("frontyard", "car");
   check("the car still drives to Dome Hepot", host.gotos[0] === "HDCutScene");
 
@@ -311,6 +315,15 @@ async function main(): Promise<void> {
   check("Dave trades the drone for the Gutter Scoop", state.flags.hasGutterScoop && state.player.inventory.includes("gutter-scoop") && !state.player.inventory.includes("teen-drone") && said("ladder was yours"));
   await at("frontyard", "son");
   check("reward is given once", state.player.inventory.filter((id) => id === "gutter-scoop").length === 1 && said("400 pictures"));
+
+  await at("roof", "leaves:gutter-west");
+  check("scoop clears a leaf pile", state.flags.leavesGutterWest && said("More leaves down the line") && step() === "scoop-leaves");
+  await at("roof", "leaves:gutter-east");
+  await at("roof", "leaves:downspout");
+  await at("roof", "hydra");
+  check("one pile left: still no Hydra", host.battles.length === 0 && said("not hungry yet"));
+  await at("roof", "leaves:eave");
+  check("last pile clears the gutters, step defeat-hydra", state.flags.guttersCleaned && said("last pile") && step() === "defeat-hydra" && state.quest.completedStepIds.includes("scoop-leaves"));
 
   host.nextOutcome = "defeat";
   await at("roof", "hydra");
@@ -474,7 +487,7 @@ function checkDevJump(): void {
   check("jump to a quest with no data returns nothing", buildQuestJumpState(quests.length + 1) === undefined);
 }
 
-/** Mid-fight phases: the Hydra loses its left head, then grows it back. */
+/** Mid-fight phases: the Hydra loses its left head, then its right head (and drinks 40 HP). */
 function checkBossPhases(): void {
   console.log("Boss phases");
   const hydra = { ...getEnemy("downspout-hydra"), dodgeChance: 0 };
@@ -488,14 +501,14 @@ function checkBossPhases(): void {
     const before = battle.getSnapshot(s).enemyHp;
     const result = battle.useFight(s);
     for (const phase of result.phases ?? []) {
-      seen.push(phase.heal ? "regrow" : "knockoff");
+      seen.push(`${phase.texture ?? "-"}${phase.heal ? "+heal" : ""}`);
       if (phase.heal) healed = battle.getSnapshot(s).enemyHp > result.enemyHp && result.enemyHp < before;
     }
     if (result.victory) break;
     s.player.hp = 999;
   }
-  check("Hydra knocks off a head, then regrows it, once each", seen.join(",") === "knockoff,regrow", seen.join(","));
-  check("regrow heals the Hydra", healed);
+  check("Hydra loses the left head, then the right head, once each, with the phase art", seen.join(",") === "downspout-hydra-p2,downspout-hydra-p3+heal", seen.join(","));
+  check("losing the right head heals the Hydra", healed);
   check("Hydra attacks name the head", hydra.attackPattern.every((attack) => attack.actor?.includes("Head")));
 }
 

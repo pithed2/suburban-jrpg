@@ -1877,30 +1877,32 @@
             "damageMin": 31,
             "damageMax": 35
           }
-        ]
+        ],
+        "texture": "downspout-hydra-p2"
       },
       {
         "atHpFraction": 0.3,
+        "texture": "downspout-hydra-p3",
         "heal": 40,
-        "message": "Something squelches. The Left Head grows back, wetter and angrier.\nThe Hydra gets 40 HP back.",
+        "message": "Dad knocks the Right Head off! It rolls down the roof and over the edge.\nThe Middle Head drinks the water backed up in the stumps.\nThe Hydra gets 40 HP back.",
         "attackPattern": [
           {
-            "actor": "The New Left Head",
-            "message": "sloshes with fresh resentment",
+            "actor": "The Middle Head",
+            "message": "clogs with everything it has",
             "damage": 39,
             "damageMin": 37,
             "damageMax": 41
           },
           {
             "actor": "The Middle Head",
-            "message": "clogs",
+            "message": "spits a nine-year-old tennis ball",
             "damage": 37,
             "damageMin": 35,
             "damageMax": 39
           },
           {
-            "actor": "All three heads",
-            "message": "gush at once",
+            "actor": "The Middle Head",
+            "message": "gushes the whole downspout",
             "damage": 41,
             "damageMin": 39,
             "damageMax": 43

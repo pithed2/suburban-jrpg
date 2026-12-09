@@ -32,7 +32,11 @@
         "hasGutterScoop": true,
         "hydraDefeated": true,
         "guttersCleaned": true,
-        "guttersFixed": true
+        "guttersFixed": true,
+        "leavesGutterWest": true,
+        "leavesGutterEast": true,
+        "leavesDownspout": true,
+        "leavesEave": true
       },
       "openChests": [
         "davesgarage:cooler",
@@ -60,6 +64,10 @@
     {
       "id": "climb-roof",
       "label": "Climb onto the roof"
+    },
+    {
+      "id": "scoop-leaves",
+      "label": "Scoop the gutter leaves"
     },
     {
       "id": "defeat-hydra",
@@ -96,6 +104,22 @@
           ]
         },
         "text": "Dave's kid lost a drone on the chimney peak. Dave would pay us back. Dave has a scoop."
+      },
+      {
+        "when": {
+          "flags": [
+            "hasGutterScoop"
+          ],
+          "not": {
+            "flags": [
+              "leavesGutterWest",
+              "leavesGutterEast",
+              "leavesDownspout",
+              "leavesEave"
+            ]
+          }
+        },
+        "text": "The downspout won't budge while the gutters are full. Scoop every pile. There's one on the eave by the wasps."
       },
       {
         "when": {
